@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
+import { AparicionGsap } from "@/components/animacion/aparicion-gsap";
 import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { EncabezadoSeccion } from "@/components/encabezado-seccion";
 import { CintaSeccion } from "@/components/layout/cinta-seccion";
 import { FormularioBuscador } from "@/components/formulario-buscador";
 import { FranjaRespaldo } from "@/components/franja-respaldo";
+import { CtaAsesoria } from "@/components/portada/cta-asesoria";
+import { HistoriaCultivo } from "@/components/portada/historia-cultivo";
+import { ProductosDestacados } from "@/components/portada/productos-destacados";
+import { ServiciosPortada } from "@/components/portada/servicios-portada";
+import { VisualHero } from "@/components/portada/visual-hero";
 import { TarjetaVideo } from "@/components/tarjeta-video";
 import { UltimasNoticias } from "@/components/ultimas-noticias";
 import { BotonEnlace } from "@/components/ui/boton-enlace";
-import { TarjetaProducto } from "@/components/ui/tarjeta-producto";
 import { TarjetaCultivo } from "@/components/ui/tarjeta-cultivo";
 import {
   anchoContenedor,
-  clasePanelFormulario,
   clasesMainPortada,
   idContenidoPrincipal,
 } from "@/lib/clases-sitio";
@@ -149,6 +152,23 @@ export default async function HomePage() {
     resumen: noticia.resumen,
   }));
 
+  const productosPortada = productosDestacados.docs.map((producto) => {
+    const medio = primeraImagen(producto.galeria);
+    return {
+      slug: producto.slug,
+      nombre: producto.nombre,
+      resumen: producto.resumen,
+      imagen: medio
+        ? {
+            url: medio.url ?? "",
+            alt: medio.alt,
+            width: medio.width,
+            height: medio.height,
+          }
+        : null,
+    };
+  });
+
   const hayDestacados =
     cultivosDestacados.docs.length > 0 || productosDestacados.docs.length > 0;
 
@@ -161,84 +181,76 @@ export default async function HomePage() {
             <div className={styles.capaHoja} aria-hidden="true" />
             <div className={`${anchoContenedor} ${styles.heroGrid}`}>
               <div className={styles.contenidoHero}>
-                <p className={styles.etiquetaMarca}>Grovelab</p>
+                <p className={`${styles.etiquetaMarca} ${styles.entra}`}>
+                  Grovelab
+                </p>
                 <h1
                   id="portada-titular"
-                  className="mt-2 font-titular text-h1 font-bold leading-[var(--token-interlineado-h1)] tracking-tight text-marca"
+                  className={`${styles.entra} ${styles.orden1} mt-3 font-titular text-h1 font-bold leading-[var(--token-interlineado-h1)] tracking-tight text-marca`}
                 >
                   {titular}
                 </h1>
-                <p className="mt-4 max-w-prose font-texto text-lg font-normal leading-relaxed text-texto/90">
+                <p
+                  className={`${styles.entra} ${styles.orden2} mt-5 max-w-prose font-texto text-lg font-normal leading-relaxed text-texto/85`}
+                >
                   {subtitulo}
                 </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {hayCultivos ? (
-                    <BotonEnlace href="/cultivos" variante="primario">
-                      Ver cultivos
-                    </BotonEnlace>
-                  ) : (
-                    <BotonEnlace href="/productos" variante="primario">
-                      Ver productos
-                    </BotonEnlace>
-                  )}
-                  <BotonEnlace href="/contacto" variante="secundario">
+                <div className={styles.acciones}>
+                  <BotonEnlace
+                    href={hayCultivos ? "/cultivos" : "/productos"}
+                    variante="primario"
+                    className={`${styles.cta} ${styles.entra} ${styles.orden3}`}
+                  >
+                    {hayCultivos ? "Ver cultivos" : "Ver productos"}
+                    <svg
+                      className={styles.flecha}
+                      viewBox="0 0 16 16"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M3 8h10M9 4l4 4-4 4" />
+                    </svg>
+                  </BotonEnlace>
+                  <BotonEnlace
+                    href="/contacto"
+                    variante="secundario"
+                    className={`${styles.cta} ${styles.entra} ${styles.orden4}`}
+                  >
                     Contactar
                   </BotonEnlace>
                 </div>
               </div>
-              <div className={styles.decoracionHero} aria-hidden="true">
-                <div className={styles.manchaHero} />
+              <div className={styles.decoracionHero}>
+                <VisualHero />
               </div>
             </div>
           </section>
         </CintaSeccion>
 
         <CintaSeccion tono="verde" borde="surco">
-          <section className={sitio.seccionEnCinta} aria-labelledby="historia-titulo">
-            <EncabezadoSeccion
-              id="historia-titulo"
-              destacado="Nuestra historia"
-              titulo="Del suelo a la cosecha"
-              descripcion="Formulaciones pensadas para cada etapa del cultivo, con asesoría técnica de campo."
-            />
-            <div className={`mt-8 ${styles.pasos}`}>
-              {pasosHistoria.map((paso) => (
-                <article key={paso.numero} className={styles.paso}>
-                  <span className={styles.pasoNumero} aria-hidden="true">
-                    {paso.numero}
-                  </span>
-                  <h3 className="font-titular text-lg text-marca">{paso.titulo}</h3>
-                  <p className="mt-2 text-sm leading-relaxed">{paso.texto}</p>
-                </article>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {hayCultivos ? (
-                <BotonEnlace href="/cultivos" variante="secundario">
-                  Explorar cultivos
-                </BotonEnlace>
-              ) : (
-                <BotonEnlace href="/productos" variante="secundario">
-                  Explorar productos
-                </BotonEnlace>
-              )}
-            </div>
-          </section>
+          <HistoriaCultivo
+            pasos={pasosHistoria}
+            acciones={
+              <BotonEnlace
+                href={hayCultivos ? "/cultivos" : "/productos"}
+                variante="secundario"
+              >
+                {hayCultivos ? "Explorar cultivos" : "Explorar productos"}
+              </BotonEnlace>
+            }
+          />
         </CintaSeccion>
 
         <CintaSeccion tono="crema" borde="surco">
-          <section
-            className={sitio.seccionEnCinta}
-            aria-labelledby="buscador-titulo"
-          >
-            <div className={`${clasePanelFormulario} w-full max-w-3xl mx-auto`}>
+          <section aria-labelledby="buscador-titulo">
+            <AparicionGsap>
               <FormularioBuscador
                 cultivos={opcionesCultivos}
                 plagas={opcionesPlagas}
                 categorias={opcionesCategorias}
                 mostrarEnlaceCultivos={hayCultivos}
               />
-            </div>
+            </AparicionGsap>
           </section>
         </CintaSeccion>
 
@@ -318,41 +330,9 @@ export default async function HomePage() {
           </CintaSeccion>
         ) : null}
 
-        {productosDestacados.docs.length > 0 ? (
+        {productosPortada.length > 0 ? (
           <CintaSeccion tono="crema" borde="surco">
-            <section
-              className={sitio.seccionEnCinta}
-              aria-labelledby="productos-destacados"
-            >
-              <EncabezadoSeccion
-                id="productos-destacados"
-                titulo="Productos destacados"
-              />
-              <ul className={`mt-8 ${styles.tarjetas}`}>
-                {productosDestacados.docs.map((producto) => {
-                  const medio = primeraImagen(producto.galeria);
-                  return (
-                    <li key={producto.id}>
-                      <TarjetaProducto
-                        slug={producto.slug}
-                        nombre={producto.nombre}
-                        resumen={producto.resumen}
-                        imagen={
-                          medio
-                            ? {
-                                url: medio.url ?? "",
-                                alt: medio.alt,
-                                width: medio.width,
-                                height: medio.height,
-                              }
-                            : null
-                        }
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+            <ProductosDestacados productos={productosPortada} />
           </CintaSeccion>
         ) : null}
 
@@ -366,38 +346,7 @@ export default async function HomePage() {
 
         {servicios.length > 0 ? (
           <CintaSeccion tono="verde" borde="surco">
-            <section
-              className={sitio.seccionEnCinta}
-              aria-labelledby="servicios-portada"
-            >
-              <EncabezadoSeccion
-                id="servicios-portada"
-                titulo="Servicios"
-                descripcion="Importación, asesoría y registro para llevar la formulación a tu campo."
-              />
-              <ul className={`mt-8 ${styles.tarjetas}`}>
-                {servicios.map((servicio) => (
-                  <li key={servicio.titulo} className={sitio.tarjetaPlana}>
-                    <h3 className="font-titular text-lg text-marca">
-                      {servicio.titulo}
-                    </h3>
-                    {servicio.descripcion ? (
-                      <p className="mt-2 text-sm leading-relaxed">
-                        {servicio.descripcion}
-                      </p>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6">
-                <Link
-                  href="/servicios"
-                  className="font-medium text-marca underline-offset-4 hover:underline"
-                >
-                  Ver todos los servicios
-                </Link>
-              </p>
-            </section>
+            <ServiciosPortada servicios={servicios} />
           </CintaSeccion>
         ) : null}
 
@@ -420,24 +369,7 @@ export default async function HomePage() {
           </CintaSeccion>
         ) : null}
 
-        <CintaSeccion tono="marca">
-          <section className={sitio.ctaPortada}>
-            <h2 className="font-titular text-h2 font-semibold leading-[var(--token-interlineado-h2)] tracking-tight">¿Necesitas asesoría?</h2>
-            <p className="mx-auto mt-3 max-w-md leading-relaxed text-fondo/95">
-              Cuéntanos tu cultivo y te orientamos con el producto adecuado.
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <BotonEnlace href="/contacto" variante="sobreMarca">
-                Ir a contacto
-              </BotonEnlace>
-              {hayZonas ? (
-                <BotonEnlace href="/zonas-comerciales" variante="sobreMarca">
-                  Ver asesores por zona
-                </BotonEnlace>
-              ) : null}
-            </div>
-          </section>
-        </CintaSeccion>
+        <CtaAsesoria hayZonas={hayZonas} />
       </main>
     </TransicionPagina>
   );

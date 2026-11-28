@@ -1,0 +1,382 @@
+/**
+ * Escena del hero («amanecer en el campo»). Todo decorativo y de solo CSS.
+ * Estructura: cada capa tiene un contenedor que recibe el parallax de scroll
+ * y, dentro, el elemento que recibe la entrada o el movimiento propio, para
+ * que dos animaciones nunca compitan por el mismo `transform`.
+ * Solo se anima `transform`, `opacity` y `stroke-dashoffset` (el trazo del tallo).
+ */
+
+.visual {
+  position: relative;
+  width: min(100%, 23rem);
+  margin-inline: auto 0;
+  /* El contorno y la etiqueta sobresalen del marco: se reserva su espacio. */
+  padding: 0 var(--token-espacio-4) var(--token-espacio-4) 0;
+}
+
+/* Arco decorativo desplazado, detrás del marco. */
+.contorno {
+  position: absolute;
+  inset: var(--token-espacio-4) 0 0 var(--token-espacio-4);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 35%, transparent);
+  border-radius: 999px 999px var(--token-radio-l) var(--token-radio-l);
+}
+
+.marco {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 999px 999px var(--token-radio-l) var(--token-radio-l);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 22%, var(--token-color-superficie));
+  box-shadow: var(--token-sombra-m);
+  background: var(--token-color-superficie);
+}
+
+.cielo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--token-color-superficie) 0%,
+    color-mix(in srgb, var(--token-color-acento) 14%, var(--token-color-superficie)) 62%,
+    color-mix(in srgb, var(--token-color-acento) 24%, var(--token-color-superficie)) 100%
+  );
+}
+
+.capa {
+  position: absolute;
+  inset: 0;
+  /* Las capas cubren todo el marco: solo el sol y el brote reciben el puntero (ver «Respuesta al puntero»). */
+  pointer-events: none;
+}
+
+/* ——— Sol ——— */
+
+.capaSol {
+  pointer-events: none;
+}
+
+.solEntrada {
+  position: absolute;
+  top: 15%;
+  right: 16%;
+  width: 34%;
+  aspect-ratio: 1;
+}
+
+.sol {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 34%,
+    color-mix(in srgb, var(--token-color-acento) 30%, var(--token-color-superficie)),
+    color-mix(in srgb, var(--token-color-acento) 62%, var(--token-color-superficie)) 100%
+  );
+  box-shadow: 0 0 var(--token-espacio-16)
+    color-mix(in srgb, var(--token-color-acento) 38%, transparent);
+}
+
+/* ——— Relieve (colinas y surcos) ——— */
+
+.relieve {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  display: block;
+}
+
+.colinasLejos {
+  height: 56%;
+  fill: color-mix(in srgb, var(--token-color-exito) 28%, var(--token-color-fondo-banda));
+}
+
+.colinasMedias {
+  height: 46%;
+  fill: color-mix(in srgb, var(--token-color-exito) 52%, var(--token-color-fondo-banda));
+}
+
+.surcos {
+  height: 26%;
+}
+
+.surcoAtras {
+  fill: color-mix(in srgb, var(--token-color-marca) 70%, var(--token-color-texto));
+}
+
+.surcoFrente {
+  fill: color-mix(in srgb, var(--token-color-acento) 38%, var(--token-color-texto));
+}
+
+/* ——— Brote ——— */
+
+.brote {
+  position: absolute;
+  bottom: 14%;
+  left: 31%;
+  width: 38%;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 100%;
+}
+
+.tallo {
+  fill: none;
+  stroke: var(--token-color-marca);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hoja {
+  transform-box: fill-box;
+}
+
+.hojaIzquierda {
+  fill: var(--token-color-exito);
+  transform-origin: 100% 100%;
+}
+
+.hojaDerecha {
+  fill: var(--token-color-marca);
+  transform-origin: 0% 100%;
+}
+
+.yema {
+  fill: color-mix(in srgb, var(--token-color-exito) 55%, var(--token-color-marca));
+  transform-origin: 50% 100%;
+}
+
+/* ——— Etiqueta de vidrio, acotada a esta pieza ——— */
+
+.etiqueta {
+  position: absolute;
+  left: calc(-1 * var(--token-espacio-8));
+  bottom: var(--token-espacio-10);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  padding: var(--token-espacio-2) var(--token-espacio-4);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--token-color-superficie) 60%, var(--token-color-marca));
+  background: color-mix(in srgb, var(--token-color-superficie) 78%, transparent);
+  box-shadow: var(--token-sombra-m);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  font-family: var(--token-font-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  white-space: nowrap;
+}
+
+.etiquetaIcono {
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ——— Movimiento ——— */
+
+@keyframes visual-entra {
+  from {
+    opacity: 0;
+    transform: translateY(var(--token-espacio-4)) scale(0.97);
+  }
+}
+
+@keyframes visual-sube {
+  from {
+    opacity: 0;
+    transform: translateY(var(--token-espacio-8));
+  }
+}
+
+@keyframes visual-flota {
+  50% {
+    transform: translateY(calc(-1 * var(--token-espacio-2)));
+  }
+}
+
+@keyframes visual-mece {
+  from {
+    transform: rotate(-1.5deg);
+  }
+
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes visual-dibuja {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes visual-brota {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contorno {
+    animation: visual-entra calc(var(--token-movimiento-base) * 3) var(--token-curva-salida) both;
+  }
+
+  .marco {
+    animation: visual-entra calc(var(--token-movimiento-base) * 2) var(--token-curva-salida) 60ms both;
+  }
+
+  .solEntrada {
+    animation: visual-sube calc(var(--token-movimiento-base) * 4) var(--token-curva-salida)
+      calc(var(--token-movimiento-base) * 2) both;
+  }
+
+  .sol {
+    animation: visual-flota 9s ease-in-out calc(var(--token-movimiento-base) * 10) infinite;
+  }
+
+  .tallo {
+    animation: visual-dibuja calc(var(--token-movimiento-base) * 4) var(--token-curva-salida)
+      calc(var(--token-movimiento-base) * 2) both;
+  }
+
+  .hoja {
+    animation: visual-brota calc(var(--token-movimiento-base) * 2) var(--token-curva-salida) both;
+  }
+
+  .hojaIzquierda {
+    animation-delay: calc(var(--token-movimiento-base) * 4);
+  }
+
+  .hojaDerecha {
+    animation-delay: calc(var(--token-movimiento-base) * 5);
+  }
+
+  .yema {
+    animation-delay: calc(var(--token-movimiento-base) * 6);
+  }
+
+  .brote {
+    animation: visual-mece 6s ease-in-out calc(var(--token-movimiento-base) * 10) infinite alternate;
+  }
+
+  .etiqueta {
+    animation: visual-entra calc(var(--token-movimiento-base) * 2) var(--token-curva-salida)
+      calc(var(--token-movimiento-base) * 4) both;
+  }
+}
+
+/*
+ * Respuesta al puntero: el sol se agranda apenas y el brote se inclina hacia un
+ * lado con las hojas abriéndose un poco. Se usan las propiedades individuales
+ * `scale`, `rotate` y `translate`, que se suman al `transform` de las animaciones
+ * de flotar y mecer sin pisarlas. Solo con puntero real y sin movimiento reducido.
+ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sol,
+  .brote {
+    pointer-events: auto;
+    transition:
+      scale calc(var(--token-movimiento-base) * 2) var(--token-curva-salida),
+      rotate calc(var(--token-movimiento-base) * 2) var(--token-curva-salida),
+      translate calc(var(--token-movimiento-base) * 2) var(--token-curva-salida);
+  }
+
+  .hoja {
+    transition: rotate calc(var(--token-movimiento-base) * 2) var(--token-curva-salida);
+  }
+
+  .sol:hover {
+    scale: 1.07;
+    translate: 0 calc(-1 * var(--token-espacio-1));
+  }
+
+  .brote:hover {
+    scale: 1.03;
+    rotate: 2.5deg;
+  }
+
+  .brote:hover .hojaIzquierda {
+    rotate: -7deg;
+  }
+
+  .brote:hover .hojaDerecha {
+    rotate: 7deg;
+  }
+}
+
+/* Parallax por scroll: solo en escritorio y donde el navegador lo soporta. */
+@media (min-width: 52rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .capaSol,
+    .capaLejos,
+    .capaMedia {
+      animation: linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 70vh;
+    }
+
+    .capaSol {
+      animation-name: visual-parallax-sol;
+    }
+
+    .capaLejos {
+      animation-name: visual-parallax-lejos;
+    }
+
+    .capaMedia {
+      animation-name: visual-parallax-media;
+    }
+  }
+}
+
+@keyframes visual-parallax-sol {
+  to {
+    transform: translateY(var(--token-espacio-12));
+  }
+}
+
+@keyframes visual-parallax-lejos {
+  to {
+    transform: translateY(var(--token-espacio-6));
+  }
+}
+
+@keyframes visual-parallax-media {
+  to {
+    transform: translateY(var(--token-espacio-3));
+  }
+}
+
+/* Con menos movimiento: escena completa y quieta, sin vidrio translúcido. */
+@media (prefers-reduced-motion: reduce) {
+  .contorno,
+  .marco,
+  .solEntrada,
+  .sol,
+  .tallo,
+  .hoja,
+  .brote,
+  .etiqueta,
+  .capaSol,
+  .capaLejos,
+  .capaMedia {
+    animation: none !important;
+  }
+
+  .etiqueta {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--token-color-superficie);
+  }
+}

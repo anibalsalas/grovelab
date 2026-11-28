@@ -1,0 +1,199 @@
+/**
+ * Pie del sitio. Fondo «cálido» (mismo token que las franjas crema): el borde «surco»
+ * del CTA de la portada usa ese color, así el pie continúa la franja sin costura.
+ * Contraste de enlaces: marca sobre fondo-banda-alt ≈ 4.5:1 (ver tokens.css).
+ */
+
+.pie {
+  background: var(--token-color-fondo-banda-alt);
+  color: var(--token-color-texto);
+  font-size: 0.875rem;
+}
+
+.cuerpo {
+  display: grid;
+  gap: var(--token-espacio-10) var(--token-espacio-8);
+  padding-block: var(--token-espacio-12) var(--token-espacio-8);
+}
+
+@media (min-width: 40rem) {
+  .cuerpo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .marca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
+    gap: var(--token-espacio-12);
+  }
+
+  .marca {
+    grid-column: auto;
+  }
+}
+
+/* ——— Marca ——— */
+
+.logo {
+  display: inline-block;
+  border-radius: var(--token-radio-s);
+}
+
+.frase {
+  margin-top: var(--token-espacio-4);
+  max-width: 20rem;
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-marca);
+}
+
+.contactar {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  gap: var(--token-espacio-2);
+  margin-top: var(--token-espacio-4);
+  border-radius: var(--token-radio-m);
+  border: 1px solid var(--token-color-marca);
+  padding-inline: var(--token-espacio-5);
+  font-weight: 600;
+  color: var(--token-color-marca);
+  transition: background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.contactar:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
+}
+
+/* ——— Columnas ——— */
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+/* Línea «surco» antes de cada título. */
+.titulo::before {
+  content: "";
+  width: var(--token-espacio-6);
+  height: var(--token-grosor-surco);
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.lista {
+  margin: var(--token-espacio-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.enlace,
+.enlaceDato {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  gap: var(--token-espacio-2);
+  border-radius: var(--token-radio-s);
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: var(--token-espacio-1);
+  transition: text-decoration-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.enlace:hover,
+.enlaceDato:hover {
+  text-decoration-color: currentColor;
+}
+
+/* La flecha aparece al señalar el enlace; sin puntero fino queda oculta. */
+.flecha {
+  width: var(--token-espacio-3);
+  height: var(--token-espacio-3);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.enlace .flecha {
+  opacity: 0;
+  translate: calc(-1 * var(--token-espacio-2)) 0;
+  transition:
+    opacity var(--token-movimiento-base) var(--token-curva-salida),
+    translate var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.enlace:hover .flecha,
+.enlace:focus-visible .flecha {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.contactar .flecha {
+  transition: translate var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.contactar:hover .flecha {
+  translate: var(--token-espacio-1) 0;
+}
+
+.dato {
+  padding-block: var(--token-espacio-2);
+  line-height: 1.6;
+}
+
+.enlaceMapa {
+  display: inline-block;
+  border-radius: var(--token-radio-s);
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-underline-offset: var(--token-espacio-1);
+}
+
+/* ——— Barra inferior ——— */
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--token-espacio-2) var(--token-espacio-6);
+  padding-block: var(--token-espacio-5);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 20%, transparent);
+  color: color-mix(in srgb, var(--token-color-texto) 85%, transparent);
+}
+
+.enlaceBase {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  border-radius: var(--token-radio-s);
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-underline-offset: var(--token-espacio-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactar,
+  .enlace,
+  .enlaceDato,
+  .enlace .flecha,
+  .contactar .flecha {
+    transition: none;
+  }
+}

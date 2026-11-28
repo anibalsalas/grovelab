@@ -1,35 +1,91 @@
-.contenedor {
-  width: 100%;
-  max-width: 42rem;
-  margin-inline: auto;
+/**
+ * Buscador de la portada: encabezado a un lado, panel de filtros al otro.
+ * Microinteracciones solo con CSS (color, borde, anillo de foco, flecha del botón).
+ */
+
+.composicion {
+  display: grid;
+  gap: var(--token-espacio-8);
+  align-items: center;
 }
 
-.formulario {
+@media (min-width: 56rem) {
+  .composicion {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--token-espacio-14);
+  }
+
+  .sinIntro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intro {
+  position: relative;
+}
+
+.sinIntro .intro {
+  display: contents;
+}
+
+/* Lupa que termina en brote: decorativa, casi invisible. */
+.motivo {
+  display: none;
+  width: var(--token-espacio-16);
+  height: var(--token-espacio-16);
+  margin-top: var(--token-espacio-8);
+  fill: none;
+  stroke: color-mix(in srgb, var(--token-color-marca) 38%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motivo path:last-child {
+  fill: color-mix(in srgb, var(--token-color-exito) 18%, transparent);
+}
+
+@media (min-width: 56rem) {
+  .motivo {
+    display: block;
+  }
+}
+
+.panel {
+  position: relative;
   display: grid;
   gap: var(--token-espacio-4);
+  padding: var(--token-espacio-5);
+  border-radius: var(--token-radio-l);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+  background: var(--token-color-superficie);
+  box-shadow: var(--token-sombra-m);
 }
 
-@media (min-width: 48rem) {
-  .formulario {
-    grid-template-columns: repeat(3, 1fr);
+/* Línea «surco» en el borde superior del panel. */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--token-espacio-8) auto;
+  height: var(--token-grosor-surco);
+  border-radius: 999px;
+  background: var(--token-color-acento);
+}
+
+@media (min-width: 40rem) {
+  .panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: var(--token-espacio-8);
   }
 
-  .campoAncho {
-    grid-column: 1 / -1;
-  }
-
+  .campoAncho,
   .acciones {
     grid-column: 1 / -1;
   }
 }
 
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--token-espacio-3);
-  padding-top: var(--token-espacio-4);
-  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 15%, transparent);
+.campo {
+  display: block;
 }
 
 .etiqueta {
@@ -37,4 +93,137 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--token-color-texto);
+  transition: color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.campo:focus-within .etiqueta {
+  color: var(--token-color-marca);
+}
+
+.envoltura {
+  position: relative;
+  display: block;
+}
+
+.icono {
+  position: absolute;
+  top: 50%;
+  left: var(--token-espacio-3);
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+  translate: 0 -50%;
+  fill: none;
+  stroke: color-mix(in srgb, var(--token-color-texto) 55%, transparent);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.envoltura:focus-within .icono {
+  stroke: var(--token-color-marca);
+}
+
+.control {
+  display: block;
+  width: 100%;
+  min-height: var(--token-espacio-12);
+  margin-top: var(--token-espacio-2);
+  padding: var(--token-espacio-2) var(--token-espacio-3);
+  border-radius: var(--token-radio-m);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 30%, transparent);
+  background: var(--token-color-fondo);
+  color: var(--token-color-texto);
+  transition:
+    border-color var(--token-movimiento-base) var(--token-curva-salida),
+    box-shadow var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.envoltura .control {
+  margin-top: var(--token-espacio-2);
+}
+
+.controlConIcono {
+  padding-left: calc(var(--token-espacio-3) + var(--token-espacio-5) + var(--token-espacio-2));
+}
+
+.control:hover {
+  border-color: color-mix(in srgb, var(--token-color-marca) 60%, transparent);
+  background: var(--token-color-superficie);
+}
+
+.control:focus-visible {
+  border-color: var(--token-color-marca);
+  background: var(--token-color-superficie);
+  box-shadow: 0 0 0 var(--token-espacio-1)
+    color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--token-espacio-3) var(--token-espacio-4);
+  padding-top: var(--token-espacio-4);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 15%, transparent);
+}
+
+.enviar {
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-8);
+  gap: var(--token-espacio-2);
+  font-weight: 600;
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.flecha {
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.enlace {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  border-radius: var(--token-radio-m);
+  padding-inline: var(--token-espacio-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: var(--token-espacio-1);
+  transition: text-decoration-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.enlace:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .enviar:hover {
+    transform: translateY(calc(-1 * var(--token-espacio-1) / 2));
+  }
+
+  .enviar:hover .flecha {
+    transform: translateX(var(--token-espacio-1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etiqueta,
+  .icono,
+  .control,
+  .enviar,
+  .flecha,
+  .enlace {
+    transition: none;
+  }
 }

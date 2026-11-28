@@ -1,0 +1,97 @@
+/**
+ * Productos destacados: la rejilla se compone según la cantidad real publicada
+ * (`data-cantidad`, de 1 a 6). Celular: una columna.
+ */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--token-espacio-3) var(--token-espacio-6);
+}
+
+.verTodos {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  border-radius: var(--token-radio-m);
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--token-color-marca) 35%, transparent);
+  text-underline-offset: var(--token-espacio-1);
+  transition: text-decoration-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.verTodos:hover {
+  text-decoration-color: currentColor;
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-5);
+  margin: var(--token-espacio-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elemento {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+@media (min-width: 40rem) {
+  .rejilla[data-cantidad="2"],
+  .rejilla[data-cantidad="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rejilla[data-cantidad="5"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rejilla[data-cantidad="6"],
+  .rejilla[data-cantidad="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* En dos columnas, la primera ocupa el ancho completo para no dejar huecos. */
+  .rejilla[data-cantidad="3"] .elemento:first-child,
+  .rejilla[data-cantidad="5"] .elemento:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    gap: var(--token-espacio-6);
+  }
+
+  /* 3: una grande a la izquierda ocupando las dos filas. */
+  .rejilla[data-cantidad="3"] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, auto);
+  }
+
+  .rejilla[data-cantidad="3"] .elemento:first-child {
+    grid-column: auto;
+    grid-row: 1 / 3;
+  }
+
+  /* 5: la primera ocupa dos de tres columnas; las otras cuatro completan sin huecos. */
+  .rejilla[data-cantidad="5"],
+  .rejilla[data-cantidad="6"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rejilla[data-cantidad="5"] .elemento:first-child {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verTodos {
+    transition: none;
+  }
+}
