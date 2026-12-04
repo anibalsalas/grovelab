@@ -5,6 +5,7 @@ import {
   lecturaPublicaOEditor,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { campoSlug } from "../lib/campo-slug.ts";
 import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 export const Cultivos: CollectionConfig = {
@@ -36,14 +37,7 @@ export const Cultivos: CollectionConfig = {
       label: "Nombre",
       required: true,
     },
-    {
-      name: "slug",
-      type: "text",
-      label: "Slug",
-      required: true,
-      unique: true,
-      index: true,
-    },
+    campoSlug(),
     {
       name: "resumen",
       type: "textarea",

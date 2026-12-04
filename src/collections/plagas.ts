@@ -5,6 +5,7 @@ import {
   lecturaPublicaOEditor,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { campoSlug } from "../lib/campo-slug.ts";
 import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 export const Plagas: CollectionConfig = {
@@ -36,13 +37,6 @@ export const Plagas: CollectionConfig = {
       label: "Nombre",
       required: true,
     },
-    {
-      name: "slug",
-      type: "text",
-      label: "Slug",
-      required: true,
-      unique: true,
-      index: true,
-    },
+    campoSlug(),
   ],
 };

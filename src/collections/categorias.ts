@@ -5,6 +5,7 @@ import {
   lecturaPublicaOEditor,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { campoSlug } from "../lib/campo-slug.ts";
 import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 export const Categorias: CollectionConfig = {
@@ -36,17 +37,7 @@ export const Categorias: CollectionConfig = {
       label: "Nombre",
       required: true,
     },
-    {
-      name: "slug",
-      type: "text",
-      label: "Slug",
-      required: true,
-      unique: true,
-      index: true,
-      admin: {
-        description: "URL en /productos (filtro por categoría).",
-      },
-    },
+    campoSlug("Se usa en /productos (filtro por categoría)."),
     {
       name: "orden",
       type: "number",

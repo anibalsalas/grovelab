@@ -5,6 +5,7 @@ import {
   escrituraPanel,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { resolverAlt } from "../lib/alt-imagen.ts";
 import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 const TIPOS_PERMITIDOS = [
@@ -64,6 +65,24 @@ export const Medios: CollectionConfig = {
   },
   hooks: {
     ...hooksRevalidar,
+    // Si el administrador no escribe el texto alternativo de una imagen, se completa con el nombre del archivo.
+    beforeValidate: [
+      ({ data, req, originalDoc }) => {
+        if (!data) {
+          return data;
+        }
+        const guardado = originalDoc as
+          | { alt?: unknown; mimeType?: string; filename?: string }
+          | undefined;
+        const alt = resolverAlt({
+          alt: data.alt,
+          altGuardado: guardado?.alt,
+          mimetype: req.file?.mimetype ?? guardado?.mimeType,
+          nombreArchivo: req.file?.name ?? data.filename ?? guardado?.filename,
+        });
+        return alt === undefined ? data : { ...data, alt };
+      },
+    ],
     beforeOperation: [
       ({ operation, req }) => {
         if (operation !== "create" && operation !== "update") {
@@ -99,7 +118,7 @@ export const Medios: CollectionConfig = {
       label: "Texto alternativo",
       admin: {
         description:
-          "Describe la imagen para accesibilidad. No hace falta en PDF.",
+          "Describe la imagen para accesibilidad. Si lo dejas vacío se completa con el nombre del archivo; escribe uno mejor si puedes (por ejemplo, «Envase de Adetex 1 L»). No hace falta en PDF.",
       },
     },
   ],
