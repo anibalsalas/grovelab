@@ -1,13 +1,38 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** Abre la primera ficha de producto publicada. */
+/** Formulario «Agregar a mi pedido» de la ficha (la ficha tiene otros `status` y bloques fuera de él). */
+function formularioAgregar(page: Page) {
+  return page.locator("form", {
+    has: page.getByRole("button", { name: "Agregar a mi pedido" }),
+  });
+}
+
+/** Filas del pedido guardadas en el navegador. */
+async function filasGuardadas(page: Page) {
+  const guardado = await page.evaluate(() =>
+    window.localStorage.getItem("grovelab.pedido.v1"),
+  );
+  return (
+    JSON.parse(guardado ?? "{}") as {
+      filas?: { slug: string; presentacion: string; cantidad: number }[];
+    }
+  ).filas ?? [];
+}
+
+/**
+ * Abre la primera ficha de producto publicada y espera a que el formulario de agregar esté listo.
+ * Va a la dirección del primer enlace en vez de hacer clic: un clic antes de que el catálogo
+ * termine de cargar a veces no navega y dejaba la prueba esperando en /productos.
+ */
 async function abrirPrimeraFicha(page: Page) {
   await page.goto("/productos");
   const enlace = page.locator('a[href^="/productos/"]').first();
   await expect(enlace).toBeVisible();
-  await enlace.click();
+  const direccion = await enlace.getAttribute("href");
+  expect(direccion).toBeTruthy();
+  await page.goto(direccion ?? "/productos");
   await expect(
-    page.getByRole("heading", { name: "Agregar a mi pedido" }),
+    page.getByRole("button", { name: "Agregar a mi pedido" }),
   ).toBeVisible();
 }
 
@@ -25,7 +50,9 @@ test.describe("Mi pedido: ficha y cabecera", () => {
     await page.getByRole("button", { name: "Aumentar cantidad" }).click();
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
 
-    await expect(page.getByRole("status")).toContainText(/Agregaste .* × 2\./);
+    await expect(formularioAgregar(page).getByRole("status")).toContainText(
+      /Agregaste .* × 2\./,
+    );
     await expect(
       page.getByRole("link", { name: "Mi pedido, 1 producto" }),
     ).toBeVisible();
@@ -58,32 +85,61 @@ test.describe("Mi pedido: ficha y cabecera", () => {
     expect(filas[0]?.cantidad).toBe(2);
   });
 
-  test("sin elegir presentación (si hay varias) pide elegir y no agrega", async ({
+  test("la primera presentación viene marcada y se agrega la que se elija", async ({
     page,
   }) => {
     await abrirPrimeraFicha(page);
     const radios = page.getByRole("radio");
+    await expect(radios.first()).toBeChecked();
     test.skip(
       (await radios.count()) < 2,
-      "El primer producto tiene una sola presentación y viene marcada.",
+      "El primer producto tiene una sola presentación.",
     );
 
+    // Se elige la segunda: la primera deja de estar marcada y se agrega la elegida.
+    const segunda = radios.nth(1);
+    const etiqueta = await segunda.getAttribute("aria-label");
+    await segunda.check();
+    await expect(segunda).toBeChecked();
+    await expect(radios.first()).not.toBeChecked();
+
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
-    // Se acota al formulario: Next.js tiene su propio role="alert" para anunciar rutas.
-    await expect(page.locator("form").getByRole("alert")).toHaveText(
-      "Elige una presentación.",
-    );
-    await expect(page.getByRole("link", { name: /^Mi pedido,/ })).toHaveCount(0);
+    await expect(
+      page.getByRole("link", { name: "Mi pedido, 1 producto" }),
+    ).toBeVisible();
+    const filas = await filasGuardadas(page);
+    expect(filas).toHaveLength(1);
+    expect(filas[0]?.presentacion).toBe(etiqueta);
   });
 
-  test("una cantidad fuera de rango se rechaza con un mensaje", async ({ page }) => {
+  test("una cantidad vacía o fuera de rango se corrige sola y nunca se guarda inválida", async ({
+    page,
+  }) => {
     await abrirPrimeraFicha(page);
-    await page.getByRole("radio").first().check();
-    await page.getByRole("textbox", { name: "Cantidad" }).fill("");
+    const campo = formularioAgregar(page).getByRole("textbox", { name: "Cantidad" });
+
+    // Vacío: al salir del campo vuelve a la cantidad anterior.
+    await campo.fill("");
+    await campo.blur();
+    await expect(campo).toHaveValue("1");
+
+    // Cero: se acota al mínimo.
+    await campo.fill("0");
+    await campo.press("Enter");
+    await expect(campo).toHaveValue("1");
+
+    // Demasiado grande: solo admite cuatro dígitos y se acota al máximo (9999).
+    await campo.fill("99999");
+    await campo.press("Enter");
+    await expect(campo).toHaveValue("9999");
+
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
-    await expect(page.locator("form").getByRole("alert")).toContainText(
-      "cantidad entre 1 y 9999",
-    );
+    await expect(
+      page.getByRole("link", { name: "Mi pedido, 1 producto" }),
+    ).toBeVisible();
+    const filas = await filasGuardadas(page);
+    expect(filas).toHaveLength(1);
+    expect(filas[0]?.cantidad).toBe(9999);
   });
 
   test("un pedido guardado con formato roto se ignora sin errores", async ({

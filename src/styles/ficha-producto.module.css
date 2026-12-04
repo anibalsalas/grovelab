@@ -1,6 +1,16 @@
+/* Tablas de la ficha de producto (dosis y composición) y chips. Todo con var(--token-*). */
+
 .tablaDosisContenedor {
   margin-top: var(--token-espacio-4);
   overflow-x: auto;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+}
+
+.tablaDosisContenedor:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
 }
 
 .tablaDosis {
@@ -14,16 +24,35 @@
 .tablaDosis thead th {
   position: sticky;
   top: 0;
-  background: var(--token-color-fondo);
+  background: color-mix(in srgb, var(--token-color-marca) 8%, var(--token-color-superficie));
   border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 25%, transparent);
-  padding: var(--token-espacio-2) var(--token-espacio-4) var(--token-espacio-2) 0;
+  padding: var(--token-espacio-3) var(--token-espacio-4);
   font-weight: 600;
+  color: var(--token-color-marca);
 }
 
+.tablaDosis tbody th,
 .tablaDosis tbody td {
   border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 12%, transparent);
-  padding: var(--token-espacio-2) var(--token-espacio-4) var(--token-espacio-2) 0;
+  padding: var(--token-espacio-3) var(--token-espacio-4);
   vertical-align: top;
+}
+
+/* El cultivo es el encabezado de su fila (lectores de pantalla), pero se ve como dato. */
+.tablaDosis tbody th {
+  font-weight: 600;
+  color: var(--token-color-texto);
+}
+
+.tablaDosis tbody tr:last-child th,
+.tablaDosis tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .tablaDosis tbody tr:hover {
+    background: color-mix(in srgb, var(--token-color-marca) 5%, transparent);
+  }
 }
 
 /* Composición: dos columnas, cabe en 360 px sin desplazar. */
@@ -34,6 +63,96 @@
 
 .tablaComposicion td:last-child {
   font-variant-numeric: tabular-nums;
+}
+
+/* Buscador por cultivo. */
+.busquedaDosis {
+  display: grid;
+  gap: var(--token-espacio-2);
+  max-width: 24rem;
+  margin-top: var(--token-espacio-4);
+}
+
+.etiquetaBusqueda {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+}
+
+.campoBusqueda {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-fondo);
+  padding: 0 var(--token-espacio-3);
+}
+
+.campoBusqueda:focus-within {
+  border-color: var(--token-color-marca);
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 1px;
+}
+
+.campoBusqueda svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  fill: none;
+  stroke: var(--token-color-marca);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.campoBusqueda input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--token-color-texto);
+}
+
+/* El anillo de foco lo dibuja el contenedor (:focus-within). */
+.campoBusqueda input:focus-visible {
+  outline: none;
+}
+
+.resultadosDosis {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+.sinResultadosDosis {
+  display: grid;
+  justify-items: start;
+  gap: var(--token-espacio-2);
+  margin-top: var(--token-espacio-4);
+  border: 1px dashed color-mix(in srgb, var(--token-color-marca) 30%, transparent);
+  border-radius: var(--token-radio-m);
+  padding: var(--token-espacio-5);
+  font-size: 0.9375rem;
+}
+
+.sinResultadosDosis p {
+  margin: 0;
+}
+
+.limpiarBusqueda {
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
 .chip {

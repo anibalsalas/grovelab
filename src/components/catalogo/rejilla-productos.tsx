@@ -22,6 +22,12 @@ const ESCALON_S = 0.04;
 
 type RejillaProductosProps = {
   productos: ProductoCatalogo[];
+  /**
+   * Las primeras tarjetas cargan sus imágenes de inmediato y con prioridad alta (primera pantalla
+   * del catálogo). En una rejilla que está más abajo en la página, como «Productos relacionados»
+   * de la ficha, hay que desactivarlo: compite con la imagen principal (LCP).
+   */
+  priorizarImagenes?: boolean;
 };
 
 /**
@@ -33,7 +39,10 @@ type RejillaProductosProps = {
  * - cada cambio revierte la animación anterior antes de empezar la nueva (sin estados viejos);
  * - con `prefers-reduced-motion` no se crea ninguna animación.
  */
-export function RejillaProductos({ productos }: RejillaProductosProps) {
+export function RejillaProductos({
+  productos,
+  priorizarImagenes = true,
+}: RejillaProductosProps) {
   const raiz = useRef<HTMLUListElement>(null);
   const clave = productos.map((producto) => producto.id).join(",");
 
@@ -81,7 +90,15 @@ export function RejillaProductos({ productos }: RejillaProductosProps) {
         <li key={producto.id} data-aparece>
           <TarjetaProductoCatalogo
             producto={producto}
-            carga={indice < 4 ? "alta" : indice < MAX_ANIMADAS ? "inmediata" : undefined}
+            carga={
+              !priorizarImagenes
+                ? undefined
+                : indice < 4
+                  ? "alta"
+                  : indice < MAX_ANIMADAS
+                    ? "inmediata"
+                    : undefined
+            }
           />
         </li>
       ))}
