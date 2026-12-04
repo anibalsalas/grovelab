@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { CatalogoProductos } from "@/components/catalogo/catalogo-productos";
+import { CatalogoRespaldo } from "@/components/catalogo/catalogo-respaldo";
 import { CintaSeccion } from "@/components/layout/cinta-seccion";
 import { EncabezadoPagina } from "@/components/ui/encabezado-pagina";
 import { EstadoVacio } from "@/components/ui/estado-vacio";
@@ -15,7 +17,8 @@ import { hayCultivosPublicados } from "@/lib/hay-cultivos-publicados.ts";
 import { getPayloadClient } from "@/lib/payload-client";
 import { enlaceWhatsAppConsulta } from "@/lib/url-contacto.ts";
 
-export const dynamic = "force-dynamic";
+/** Pregenerada: se refresca al guardar en el panel y, como respaldo, cada hora (plan 05). */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Productos",
@@ -23,10 +26,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * Catálogo de productos. El servidor entrega todos los productos publicados una sola vez;
- * la búsqueda y los filtros (que llegan por la URL: `q`, `categoria`, `cultivo`, `plaga`,
- * `pagina`, también desde el buscador de Inicio) se resuelven en <CatalogoProductos>.
- * La primera respuesta HTML ya viene filtrada según la URL.
+ * Catálogo de productos. Página pregenerada: el servidor entrega todos los productos publicados
+ * una sola vez; la búsqueda y los filtros (que llegan por la URL: `q`, `categoria`, `cultivo`,
+ * `plaga`, `pagina`, también desde el buscador de Inicio) se resuelven en el navegador, en
+ * <CatalogoProductos>. El HTML inicial trae la primera página sin filtrar (<CatalogoRespaldo>).
  */
 export default async function ProductosPage() {
   const payload = await getPayloadClient();
@@ -55,7 +58,11 @@ export default async function ProductosPage() {
 
         <div className={`${anchoContenedor} py-6 sm:py-8`}>
           {productos.length > 0 ? (
-            <CatalogoProductos productos={productos} enlaceConsulta={enlaceConsulta} />
+            // `useSearchParams` (filtros en la URL) obliga a un <Suspense> para que la página sea
+            // estática; el respaldo ya trae los productos en el HTML.
+            <Suspense fallback={<CatalogoRespaldo productos={productos} />}>
+              <CatalogoProductos productos={productos} enlaceConsulta={enlaceConsulta} />
+            </Suspense>
           ) : (
             <EstadoVacio
               titulo="Aún no hay productos publicados"

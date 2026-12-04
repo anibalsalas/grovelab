@@ -5,6 +5,7 @@ import {
   lecturaPublicaOEditor,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 export const Categorias: CollectionConfig = {
   slug: "categorias",
@@ -21,6 +22,7 @@ export const Categorias: CollectionConfig = {
   versions: {
     drafts: true,
   },
+  hooks: hooksRevalidar,
   access: {
     create: escrituraPanel,
     delete: escrituraPanel,

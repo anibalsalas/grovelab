@@ -5,6 +5,7 @@ import {
   lecturaPublicaOEditor,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 export const Cultivos: CollectionConfig = {
   slug: "cultivos",
@@ -21,6 +22,7 @@ export const Cultivos: CollectionConfig = {
   versions: {
     drafts: true,
   },
+  hooks: hooksRevalidar,
   access: {
     create: escrituraPanel,
     delete: escrituraPanel,

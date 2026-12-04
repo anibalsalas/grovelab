@@ -5,7 +5,7 @@ import { anchoContenedor } from "@/lib/clases-sitio";
 import { hayCultivosPublicados } from "@/lib/hay-cultivos-publicados.ts";
 import { hayZonasPublicadas } from "@/lib/hay-zonas-publicadas.ts";
 import {
-  obtenerTextosSitio,
+  obtenerTextosSitioPublico,
   politicaPrivacidadPublica,
 } from "@/lib/obtener-textos-sitio.ts";
 import { enlaceWhatsAppGenerico } from "@/lib/url-contacto.ts";
@@ -62,7 +62,7 @@ export async function SiteFooter() {
   const anio = new Date().getFullYear();
   const enlaceWhatsapp = enlaceWhatsAppGenerico();
   const [textos, hayCultivos, hayZonas] = await Promise.all([
-    obtenerTextosSitio(),
+    obtenerTextosSitioPublico(),
     hayCultivosPublicados(),
     hayZonasPublicadas(),
   ]);

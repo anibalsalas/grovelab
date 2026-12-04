@@ -113,6 +113,32 @@ describe("calcularOpciones", () => {
   });
 });
 
+describe("filtro de cultivos derivado de las relaciones reales", () => {
+  // Arándano existe como cultivo, pero ningún producto publicado lo menciona: no hay opción.
+  it("no ofrece un cultivo sin productos publicados y limpia su parámetro de la URL", () => {
+    const opciones = calcularOpciones(catalogo, FILTROS_VACIOS);
+    expect(opciones.cultivo.map((o) => o.slug)).not.toContain("arandano");
+
+    const saneados = sanearFiltros(conFiltros({ cultivo: "arandano" }), opciones);
+    expect(saneados.cultivo).toBe("");
+    // Con el parámetro limpio se ve todo el catálogo, no una lista vacía.
+    expect(filtrarProductos(catalogo, saneados)).toHaveLength(3);
+  });
+
+  it("incorpora un cultivo en cuanto un producto publicado lo asocia, sin lista de exclusiones", () => {
+    const arandano = { slug: "arandano", nombre: "Arándano" };
+    const conArandano = indexarCatalogo([
+      ...catalogo.map((item) => item.producto),
+      producto(4, "Nuevo", { cultivos: [arandano] }),
+    ]);
+    const opciones = calcularOpciones(conArandano, FILTROS_VACIOS);
+    expect(opciones.cultivo.map((o) => [o.slug, o.total])).toContainEqual(["arandano", 1]);
+    expect(
+      filtrarProductos(conArandano, conFiltros({ cultivo: "arandano" })).map((p) => p.nombre),
+    ).toEqual(["Nuevo"]);
+  });
+});
+
 describe("sanearFiltros", () => {
   it("descarta valores que no existen en el catálogo y conserva los válidos", () => {
     const opciones = calcularOpciones(catalogo, FILTROS_VACIOS);

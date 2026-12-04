@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { escrituraPanel, ocultoParaVentas } from "../lib/acceso-contenido.ts";
+import { revalidarGlobalAlGuardar } from "../lib/hooks-revalidar.ts";
 
 export const TextosSitio: GlobalConfig = {
   slug: "textos-sitio",
@@ -10,6 +11,7 @@ export const TextosSitio: GlobalConfig = {
     description:
       "Checklist Grovelab: contacto (teléfono, correo, dirección, mapa); Nosotros (lead + bloques cortos); Servicios (lead + ítems); certificaciones solo si están confirmadas; política de privacidad antes de activar el formulario. Semilla local: npm run seed:textos-sitio.",
   },
+  hooks: { afterChange: [revalidarGlobalAlGuardar] },
   access: {
     read: () => true,
     update: escrituraPanel,

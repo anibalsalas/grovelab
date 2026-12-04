@@ -15,7 +15,7 @@ import {
 import { hayZonasPublicadas } from "@/lib/hay-zonas-publicadas.ts";
 import sitio from "@/styles/sitio.module.css";
 import {
-  obtenerTextosSitio,
+  obtenerTextosSitioPublico,
   politicaPrivacidadPublica,
 } from "@/lib/obtener-textos-sitio.ts";
 import estilos from "@/components/formulario-buscador.module.css";
@@ -43,7 +43,7 @@ export default async function ContactoPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const producto = parseProductoConsulta(params.producto);
   const [textos, hayZonas] = await Promise.all([
-    obtenerTextosSitio(),
+    obtenerTextosSitioPublico(),
     hayZonasPublicadas(),
   ]);
   const formularioActivo = Boolean(politicaPrivacidadPublica(textos));

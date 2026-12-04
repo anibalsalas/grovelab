@@ -5,6 +5,7 @@ import {
   escrituraPanel,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 const TIPOS_PERMITIDOS = [
   "image/jpeg",
@@ -62,6 +63,7 @@ export const Medios: CollectionConfig = {
     pasteURL: false,
   },
   hooks: {
+    ...hooksRevalidar,
     beforeOperation: [
       ({ operation, req }) => {
         if (operation !== "create" && operation !== "update") {

@@ -5,12 +5,13 @@ import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { EncabezadoPagina } from "@/components/ui/encabezado-pagina";
 import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
 import {
-  obtenerTextosSitio,
+  obtenerTextosSitioPublico,
   politicaPrivacidadPublica,
 } from "@/lib/obtener-textos-sitio.ts";
 import institucional from "@/styles/institucional.module.css";
 
-export const dynamic = "force-dynamic";
+/** Pregenerada: se refresca al guardar en el panel y, como respaldo, cada hora (plan 05). */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PrivacidadPage() {
-  const textos = await obtenerTextosSitio();
+  const textos = await obtenerTextosSitioPublico();
   const politica = politicaPrivacidadPublica(textos);
 
   if (!politica) {

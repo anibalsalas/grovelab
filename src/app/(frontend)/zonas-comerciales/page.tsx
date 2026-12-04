@@ -15,7 +15,8 @@ import { getPayloadClient } from "@/lib/payload-client";
 import { normalizarWhatsapp } from "@/lib/pedido/normalizar-whatsapp.ts";
 import sitio from "@/styles/sitio.module.css";
 
-export const dynamic = "force-dynamic";
+/** Pregenerada: se refresca al guardar en el panel y, como respaldo, cada hora (plan 05). */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Zonas comerciales",

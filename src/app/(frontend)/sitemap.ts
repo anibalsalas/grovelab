@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import {
-  obtenerTextosSitio,
+  obtenerTextosSitioPublico,
   politicaPrivacidadPublica,
 } from "@/lib/obtener-textos-sitio.ts";
 import { hayCultivosPublicados } from "@/lib/hay-cultivos-publicados.ts";
@@ -10,7 +10,8 @@ import { getPayloadClient } from "@/lib/payload-client";
 
 // Sin esto Next genera el sitemap una sola vez al compilar y no ve las
 // noticias ni los cultivos publicados después.
-export const dynamic = "force-dynamic";
+/** Pregenerada: se refresca al guardar en el panel y, como respaldo, cada hora (plan 05). */
+export const revalidate = 3600;
 
 const rutasEstaticas = [
   "",
@@ -27,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const payload = await getPayloadClient();
   const [textos, noticias, hayCultivos, hayZonas] = await Promise.all([
-    obtenerTextosSitio(),
+    obtenerTextosSitioPublico(),
     payload.find({
       overrideAccess: false,
       collection: "noticias",

@@ -1,5 +1,7 @@
 import { cache } from "react";
 
+import { conCacheSitio } from "@/lib/cache-sitio.ts";
+import { ETIQUETA_ENCABEZADO } from "@/lib/revalidar-sitio.ts";
 import { getPayloadClient } from "@/lib/payload-client";
 import { reintentarConsulta } from "@/lib/reintentar-consulta.ts";
 
@@ -14,13 +16,22 @@ import { reintentarConsulta } from "@/lib/reintentar-consulta.ts";
  * `cache` evita repetir la consulta cuando el layout y la página la piden en
  * la misma petición.
  */
-export const hayCultivosPublicados = cache(async (): Promise<boolean> => {
+async function consultar(): Promise<boolean> {
   const payload = await getPayloadClient();
-  const { totalDocs } = await reintentarConsulta(() =>
-    payload.count({
+  // `find` con un solo resultado y sin campos: más liviano que `count` (medido, plan 05).
+  const { docs } = await reintentarConsulta(() =>
+    payload.find({
       collection: "cultivos",
       where: { _status: { equals: "published" } },
+      limit: 1,
+      pagination: false,
+      depth: 0,
+      select: {},
     }),
   );
-  return totalDocs > 0;
-});
+  return docs.length > 0;
+}
+
+const consultarEnCache = conCacheSitio("hay-cultivos", ETIQUETA_ENCABEZADO, consultar);
+
+export const hayCultivosPublicados = cache(consultarEnCache);

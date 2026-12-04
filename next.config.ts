@@ -23,4 +23,38 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(nextConfig);
+const configuracionConPayload = withPayload(nextConfig);
+const cabecerasDePayload = configuracionConPayload.headers;
+
+/**
+ * `withPayload` agrega a TODAS las rutas `Accept-CH`, `Vary` y `Critical-CH: Sec-CH-Prefers-Color-Scheme`
+ * para que el panel elija su tema claro u oscuro. En las páginas públicas no sirve, y `Critical-CH`
+ * hace que Chrome reinicie la primera petición con esa pista: Lighthouse lo mide como una
+ * redirección que cuesta ~1,1 s (plan 05). Se dejan solo en `/admin`.
+ * Depende de la forma de `withPayload` 3.92.0 (versión fija en package.json): al actualizar
+ * Payload, comprobar que las rutas públicas no vuelvan a enviar `Critical-CH`.
+ */
+const PISTAS_DE_TEMA = [
+  { key: "Accept-CH", value: "Sec-CH-Prefers-Color-Scheme" },
+  { key: "Vary", value: "Sec-CH-Prefers-Color-Scheme" },
+  { key: "Critical-CH", value: "Sec-CH-Prefers-Color-Scheme" },
+];
+
+const esPistaDeTema = (cabecera: { key: string; value: string }) =>
+  PISTAS_DE_TEMA.some((p) => p.key === cabecera.key && p.value === cabecera.value);
+
+const config: NextConfig = {
+  ...configuracionConPayload,
+  async headers() {
+    const reglas = (await cabecerasDePayload?.()) ?? [];
+    return [
+      ...reglas.map((regla) => ({
+        ...regla,
+        headers: regla.headers.filter((cabecera) => !esPistaDeTema(cabecera)),
+      })),
+      { source: "/admin/:path*", headers: PISTAS_DE_TEMA },
+    ];
+  },
+};
+
+export default config;

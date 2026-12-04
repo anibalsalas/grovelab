@@ -5,6 +5,7 @@ import {
   lecturaPublicaOEditor,
   ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
+import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 export const Plagas: CollectionConfig = {
   slug: "plagas",
@@ -21,6 +22,7 @@ export const Plagas: CollectionConfig = {
   versions: {
     drafts: true,
   },
+  hooks: hooksRevalidar,
   access: {
     create: escrituraPanel,
     delete: escrituraPanel,

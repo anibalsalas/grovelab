@@ -10,13 +10,19 @@ import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
 import { primeraImagen } from "@/lib/medio-populado.ts";
 import { nombreTransicionCultivo } from "@/lib/nombres-transicion.ts";
 import { getPayloadClient } from "@/lib/payload-client";
+import { slugsPublicados } from "@/lib/slugs-publicados.ts";
 import listado from "@/styles/listado.module.css";
 
-export const dynamic = "force-dynamic";
+/** Pregenerada: se refresca al guardar en el panel y, como respaldo, cada hora (plan 05). */
+export const revalidate = 3600;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateStaticParams() {
+  return slugsPublicados("cultivos");
+}
 
 export async function generateMetadata({
   params,

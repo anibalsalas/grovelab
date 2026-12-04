@@ -5,6 +5,7 @@ import {
   lecturaPublicaOEditor,
 } from "../lib/acceso-contenido.ts";
 import { normalizarWhatsapp } from "../lib/pedido/normalizar-whatsapp.ts";
+import { hooksRevalidar } from "../lib/hooks-revalidar.ts";
 
 export const ZonasComerciales: CollectionConfig = {
   slug: "zonas-comerciales",
@@ -22,6 +23,7 @@ export const ZonasComerciales: CollectionConfig = {
   versions: {
     drafts: true,
   },
+  hooks: hooksRevalidar,
   access: {
     create: escrituraPanel,
     delete: escrituraPanel,

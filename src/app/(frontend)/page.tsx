@@ -22,7 +22,7 @@ import {
 } from "@/lib/clases-sitio";
 import {
   certificacionesPublicadas,
-  obtenerTextosSitio,
+  obtenerTextosSitioPublico,
   serviciosPublicados,
 } from "@/lib/obtener-textos-sitio.ts";
 import { parsearUrlVideoIncrustado } from "@/lib/video-incrustado.ts";
@@ -34,7 +34,8 @@ import sitio from "@/styles/sitio.module.css";
 
 import styles from "./portada.module.css";
 
-export const dynamic = "force-dynamic";
+/** Pregenerada: se refresca al guardar en el panel y, como respaldo, cada hora (plan 05). */
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: { absolute: "Grovelab — Productos para el agro" },
@@ -74,7 +75,7 @@ export default async function HomePage() {
     ultimasNoticias,
     hayCultivos,
   ] = await Promise.all([
-    obtenerTextosSitio(),
+    obtenerTextosSitioPublico(),
     payload.find({
       overrideAccess: false,
       collection: "cultivos",

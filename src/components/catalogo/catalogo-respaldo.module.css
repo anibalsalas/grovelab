@@ -1,0 +1,4 @@
+/* Reserva el alto de la barra de búsqueda del catálogo interactivo (mismo token que catalogo.module.css). */
+.barra {
+  min-height: var(--token-espacio-12);
+}
