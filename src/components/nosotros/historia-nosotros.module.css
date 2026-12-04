@@ -1,0 +1,187 @@
+/** «Nuestra historia». CSS Module: rejilla asimétrica, columna fija y foto desplazada. */
+
+.seccion {
+  background: var(--token-color-fondo);
+  padding-block: var(--token-espacio-16);
+  scroll-margin-top: var(--token-espacio-16);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.75);
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-10);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--token-espacio-16);
+  }
+}
+
+/* ——— Columna del año ——— */
+
+.lateral {
+  border-left: var(--token-grosor-surco) solid var(--token-color-marca);
+  padding-left: var(--token-espacio-5);
+}
+
+@media (min-width: 56rem) {
+  .lateral {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .lateralFijo {
+    position: sticky;
+    top: calc(var(--token-espacio-16) + var(--token-espacio-8));
+  }
+}
+
+.rotuloAnio,
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.anio {
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h1) * 2.4);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--token-color-marca);
+}
+
+.fundador {
+  display: grid;
+  gap: var(--token-espacio-1);
+  margin-top: var(--token-espacio-5);
+  padding-top: var(--token-espacio-5);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 25%, transparent);
+}
+
+.fundadorNombre {
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-texto);
+}
+
+.fundadorRol {
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--token-color-texto) 75%, transparent);
+}
+
+/* ——— Relato ——— */
+
+.titulo {
+  margin-top: var(--token-espacio-2);
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h2);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-marca);
+}
+
+.entradilla {
+  margin-top: var(--token-espacio-6);
+  max-width: 34ch;
+  /* Inter: Fraunces solo se carga en 600/700 y en 400 se vería forzada. */
+  font-family: var(--token-font-texto);
+  font-size: calc(var(--token-font-tamano-h3) * 1.1);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--token-color-texto);
+  text-wrap: pretty;
+}
+
+@media (min-width: 56rem) {
+  .entradilla {
+    max-width: 40ch;
+  }
+}
+
+.resaltado {
+  font-weight: 600;
+  color: var(--token-color-marca);
+  background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--token-color-marca) 14%, transparent) 38%,
+      transparent 38%
+    );
+}
+
+.cuerpo {
+  display: grid;
+  gap: var(--token-espacio-10);
+  margin-top: var(--token-espacio-10);
+}
+
+@media (min-width: 56rem) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: var(--token-espacio-10) var(--token-espacio-12);
+  }
+
+  /* El segundo bloque de párrafos baja junto a la foto: lectura en zigzag. */
+  .cuerpo > .parrafos:last-child:not(:first-child) {
+    grid-column: 1;
+  }
+}
+
+.parrafos {
+  display: grid;
+  gap: var(--token-espacio-5);
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--token-color-texto) 90%, transparent);
+}
+
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 28rem;
+}
+
+@media (min-width: 56rem) {
+  .foto {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: calc(-1 * var(--token-espacio-16));
+  }
+}
+
+.marcoFoto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--token-radio-l);
+  border-bottom-right-radius: calc(var(--token-radio-l) * 10);
+  box-shadow: var(--token-sombra-m);
+}
+
+.imagen {
+  object-fit: cover;
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .marcoFoto:hover .imagen {
+    transform: scale(1.03);
+  }
+}

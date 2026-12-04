@@ -1,0 +1,132 @@
+/**
+ * Aviso de «cultivo sin productos publicados» (<dialog> nativo).
+ * Elección de estilos: CSS Module por el pseudoelemento ::backdrop y el estado [open].
+ * Solo se anima `opacity` y `transform`; con menos movimiento aparece sin animar.
+ */
+
+.dialogo {
+  width: min(32rem, calc(100vw - var(--token-espacio-8)));
+  max-height: calc(100dvh - var(--token-espacio-8));
+  margin: auto;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 25%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  color: var(--token-color-texto);
+  box-shadow: var(--token-sombra-m);
+  overflow: auto;
+}
+
+.dialogo::backdrop {
+  background: color-mix(in srgb, var(--token-color-texto) 55%, transparent);
+}
+
+.contenido {
+  position: relative;
+  padding: var(--token-espacio-8) var(--token-espacio-6) var(--token-espacio-6);
+}
+
+@media (min-width: 40rem) {
+  .contenido {
+    padding: var(--token-espacio-10) var(--token-espacio-10) var(--token-espacio-8);
+  }
+}
+
+.etiqueta {
+  margin-bottom: var(--token-espacio-2);
+  color: var(--token-color-acento);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.cerrar {
+  position: absolute;
+  top: var(--token-espacio-3);
+  right: var(--token-espacio-3);
+  display: grid;
+  place-items: center;
+  width: var(--token-espacio-11);
+  height: var(--token-espacio-11);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in srgb, var(--token-color-texto) 75%, transparent);
+  cursor: pointer;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.cerrar:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 10%, transparent);
+  color: var(--token-color-marca);
+}
+
+.cerrar svg {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-3);
+  margin-top: var(--token-espacio-6);
+}
+
+.principal,
+.secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-6);
+  border-radius: var(--token-radio-m);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.principal {
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+  box-shadow: var(--token-sombra-s);
+}
+
+.principal:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 86%, var(--token-color-texto));
+}
+
+.secundario {
+  border: 1px solid var(--token-color-marca);
+  color: var(--token-color-marca);
+}
+
+.secundario:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
+}
+
+.icono {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialogo[open] {
+    animation: dialogo-entra var(--token-movimiento-base) var(--token-curva-salida);
+  }
+
+  .principal:active,
+  .secundario:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes dialogo-entra {
+  from {
+    opacity: 0;
+    transform: translateY(var(--token-espacio-3));
+  }
+}

@@ -1,0 +1,268 @@
+/**
+ * Sección editorial de un servicio. CSS Module: dos columnas asimétricas que se alternan,
+ * marco de foto con una esquina en arco e insignia con el icono del
+ * servicio. El fondo de franja lo pone CintaSeccion. Texto sobre fondo claro: AA de sobra.
+ */
+
+.seccion {
+  padding-block: var(--token-espacio-16);
+  /* Deja libre la cabecera fija al llegar desde «Explorar servicios». */
+  scroll-margin-top: var(--token-espacio-12);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.5);
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-12);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--token-espacio-16);
+  }
+
+  .invertida {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .invertida .texto {
+    order: 2;
+  }
+
+  .invertida .visual {
+    order: 1;
+  }
+}
+
+/* ——— Texto ——— */
+
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.titulo {
+  margin-top: var(--token-espacio-2);
+  max-width: 20ch;
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h2) * 1.35);
+  font-weight: 700;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.015em;
+  color: var(--token-color-marca);
+  text-wrap: balance;
+}
+
+.descripcion {
+  margin-top: var(--token-espacio-5);
+  max-width: 60ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--token-color-texto) 92%, transparent);
+  text-wrap: pretty;
+}
+
+.pendiente {
+  margin-top: var(--token-espacio-5);
+  font-weight: 600;
+  color: var(--token-color-aviso);
+}
+
+.alcances {
+  display: grid;
+  gap: var(--token-espacio-4);
+  margin-top: var(--token-espacio-8);
+  padding-top: var(--token-espacio-6);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 25%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .alcances {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--token-espacio-5) var(--token-espacio-8);
+  }
+}
+
+.alcance {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--token-espacio-3);
+}
+
+.alcanceIcono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--token-espacio-11);
+  height: var(--token-espacio-11);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+  color: var(--token-color-marca);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.alcanceSvg {
+  width: var(--token-espacio-6);
+  height: var(--token-espacio-6);
+}
+
+.alcanceNombre {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--token-color-texto);
+}
+
+.alcanceDetalle {
+  display: block;
+  margin-top: var(--token-espacio-1);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--token-color-texto) 85%, transparent);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .alcance:hover .alcanceIcono {
+    transform: scale(1.08);
+  }
+}
+
+.beneficios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2) var(--token-espacio-6);
+  margin-top: var(--token-espacio-6);
+}
+
+.beneficio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  font-weight: 600;
+  color: var(--token-color-marca);
+}
+
+.beneficioIcono {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+  flex-shrink: 0;
+}
+
+.referencias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  margin-top: var(--token-espacio-5);
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--token-color-texto) 85%, transparent);
+}
+
+.referencia {
+  padding: var(--token-espacio-1) var(--token-espacio-3);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 30%, transparent);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--token-color-texto);
+}
+
+.cta {
+  margin-top: var(--token-espacio-8);
+}
+
+/* ——— Visual ——— */
+
+.visual {
+  position: relative;
+  /* Reserva el alto antes de cargar la imagen: sin salto de diseño. */
+  aspect-ratio: 4 / 4.6;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.marco {
+  position: absolute;
+  inset: 0 var(--token-espacio-6) var(--token-espacio-6) 0;
+  overflow: hidden;
+  border-radius: var(--token-radio-l);
+  /* Esquina en arco: la forma de hoja de la marca, en la esquina opuesta a la del hero. */
+  border-bottom-right-radius: calc(var(--token-radio-l) * 14);
+  box-shadow: var(--token-sombra-m);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--token-color-marca) 22%, var(--token-color-superficie)),
+    color-mix(in srgb, var(--token-color-acento) 14%, var(--token-color-superficie))
+  );
+}
+
+.invertida .marco {
+  inset: 0 0 var(--token-espacio-6) var(--token-espacio-6);
+  border-bottom-right-radius: var(--token-radio-l);
+  border-bottom-left-radius: calc(var(--token-radio-l) * 14);
+}
+
+.foto {
+  object-fit: cover;
+  transition: transform 600ms var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .marco:hover .foto {
+    transform: scale(1.04);
+  }
+}
+
+.panelIcono {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--token-color-marca) 70%, var(--token-color-texto));
+}
+
+.panelSvg {
+  width: 36%;
+  height: 36%;
+}
+
+.insignia {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--token-espacio-16);
+  height: var(--token-espacio-16);
+  border-radius: 50%;
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+  box-shadow: var(--token-sombra-m);
+}
+
+.invertida .insignia {
+  right: auto;
+  left: 0;
+}
+
+.insigniaSvg {
+  width: var(--token-espacio-8);
+  height: var(--token-espacio-8);
+}
+
+@media (max-width: 55.99rem) {
+  .visual {
+    max-width: 24rem;
+  }
+}

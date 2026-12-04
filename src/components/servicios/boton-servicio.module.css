@@ -1,0 +1,97 @@
+/**
+ * Botones de la página Servicios. CSS Module: cuatro variantes (dos para fondo claro,
+ * dos para fondo oscuro) con microinteracción solo de `transform`.
+ * Contraste: fondo sobre marca ≈ 5.3:1; texto sobre fondo ≈ 13:1; fondo sobre tinta ≈ 13:1.
+ */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-7);
+  border: 1px solid transparent;
+  border-radius: var(--token-radio-m);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    transform var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida),
+    border-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.solido {
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.solido:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 80%, var(--token-color-texto));
+}
+
+.contorno {
+  border-color: var(--token-color-marca);
+  color: var(--token-color-marca);
+}
+
+.contorno:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
+}
+
+.claro {
+  background: var(--token-color-fondo);
+  color: var(--token-color-texto);
+}
+
+.claro:hover {
+  background: var(--token-color-fondo-banda);
+}
+
+.claroContorno {
+  border-color: color-mix(in srgb, var(--token-color-fondo) 55%, transparent);
+  color: var(--token-color-fondo);
+}
+
+.claroContorno:hover {
+  background: color-mix(in srgb, var(--token-color-fondo) 12%, transparent);
+}
+
+/* Enlace de texto con flecha: para acciones secundarias dentro de filas. */
+.enlace {
+  justify-content: flex-start;
+  min-height: var(--token-espacio-11);
+  padding-inline: 0;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+}
+
+.enlace:hover {
+  text-decoration-color: currentColor;
+}
+
+.claro:focus-visible,
+.claroContorno:focus-visible {
+  outline-color: var(--token-color-fondo);
+}
+
+.icono {
+  flex-shrink: 0;
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .boton:hover {
+    transform: translateY(calc(-1 * var(--token-espacio-1) / 2));
+  }
+
+  .boton:hover .iconoFlecha {
+    transform: translateX(var(--token-espacio-1));
+  }
+}

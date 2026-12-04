@@ -1,0 +1,349 @@
+/**
+ * Buscador, filtros y cuadrícula del catálogo de cultivos.
+ * Elección de estilos: CSS Module (estados :has, [aria-pressed], listbox y regla de ocultación
+ * previa a GSAP que en utilidades quedarían ilegibles). Solo se anima `transform` y `opacity`.
+ */
+
+.explorador {
+  display: grid;
+  gap: var(--token-espacio-6);
+}
+
+/* ——— Búsqueda ——— */
+
+.busqueda {
+  max-width: 40rem;
+}
+
+.combo {
+  position: relative;
+}
+
+.campoCaja {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  padding: var(--token-espacio-1);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 30%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  box-shadow: var(--token-sombra-s);
+  transition:
+    border-color var(--token-movimiento-base) var(--token-curva-salida),
+    box-shadow var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.campoCaja:hover {
+  border-color: color-mix(in srgb, var(--token-color-marca) 55%, transparent);
+}
+
+.campoCaja:has(.entrada:focus-visible) {
+  border-color: var(--token-color-marca);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--token-color-marca) 24%, transparent);
+}
+
+.entrada {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-4);
+  border: 0;
+  background: transparent;
+  color: var(--token-color-texto);
+  font: inherit;
+  outline: none;
+}
+
+.entrada::placeholder {
+  color: color-mix(in srgb, var(--token-color-texto) 72%, transparent);
+}
+
+.entrada::-webkit-search-cancel-button {
+  display: none;
+}
+
+.borrar,
+.lupa {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.borrar {
+  width: var(--token-espacio-11);
+  height: var(--token-espacio-11);
+  border-radius: 50%;
+  background: transparent;
+  color: color-mix(in srgb, var(--token-color-texto) 75%, transparent);
+}
+
+.borrar:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 10%, transparent);
+  color: var(--token-color-marca);
+}
+
+.borrar svg {
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+}
+
+.lupa {
+  width: var(--token-espacio-12);
+  height: var(--token-espacio-12);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.lupa:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 86%, var(--token-color-texto));
+}
+
+.lupa svg {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+}
+
+.borrar:focus-visible,
+.lupa:focus-visible {
+  outline: 3px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+/* ——— Autocompletado ——— */
+
+.sugerencias {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--token-espacio-1));
+  z-index: 20;
+  margin: 0;
+  padding: var(--token-espacio-1);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 25%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  box-shadow: var(--token-sombra-m);
+  list-style: none;
+}
+
+.sugerencias[hidden] {
+  display: none;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  min-height: var(--token-espacio-11);
+  padding-inline: var(--token-espacio-4);
+  border-radius: var(--token-radio-m);
+  cursor: pointer;
+}
+
+.opcion:hover,
+.opcion[aria-selected="true"] {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, transparent);
+  color: var(--token-color-marca);
+}
+
+.opcion[aria-selected="true"] {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: -2px;
+}
+
+/* ——— Filtros y contador ——— */
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--token-espacio-3) var(--token-espacio-6);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2);
+}
+
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-11);
+  padding-inline: var(--token-espacio-4);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 35%, transparent);
+  border-radius: 999px;
+  background: var(--token-color-superficie);
+  color: var(--token-color-marca);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.filtro:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 10%, var(--token-color-superficie));
+}
+
+.filtro[aria-pressed="true"] {
+  border-color: var(--token-color-marca);
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.filtro:focus-visible {
+  outline: 3px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+.cifra {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.contador {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-texto);
+}
+
+.orden {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+/* ——— Cuadrícula (hasta cuatro columnas) ——— */
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--token-espacio-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--token-espacio-6);
+  }
+}
+
+@media (min-width: 70rem) {
+  .rejilla {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Mientras GSAP no toma el control, las tarjetas se ven normales. Solo si hay JavaScript y no
+ * se pidió menos movimiento se ocultan hasta su aparición; un respaldo las revela a los 4 s.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .rejilla:not([data-listo]) [data-tarjeta] {
+    opacity: 0;
+    animation: tarjeta-segura 0s linear 4s forwards;
+  }
+}
+
+@keyframes tarjeta-segura {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ——— Sin resultados ——— */
+
+.vacio {
+  padding: var(--token-espacio-8) var(--token-espacio-6);
+  border: 1px dashed color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.accionesVacio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-3);
+  margin-top: var(--token-espacio-6);
+}
+
+.principal,
+.secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-11);
+  padding-inline: var(--token-espacio-5);
+  border-radius: var(--token-radio-m);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.principal {
+  border: 1px solid var(--token-color-marca);
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.principal:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 86%, var(--token-color-texto));
+}
+
+.secundario {
+  border: 1px solid var(--token-color-marca);
+  background: transparent;
+  color: var(--token-color-marca);
+}
+
+.secundario:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
+}
+
+.principal:focus-visible,
+.secundario:focus-visible {
+  outline: 3px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+.icono {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lupa:active,
+  .borrar:active,
+  .filtro:active,
+  .principal:active,
+  .secundario:active {
+    transform: scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campoCaja,
+  .borrar,
+  .lupa,
+  .filtro,
+  .principal,
+  .secundario {
+    transition: none;
+  }
+}

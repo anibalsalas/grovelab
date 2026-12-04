@@ -1,0 +1,217 @@
+/**
+ * Cierre comercial de /cultivos. Misma composición que el cierre de la portada (franja de marca,
+ * arcos con parallax suave y borde «surco» hacia el pie). La franja la pone CintaSeccion.
+ * Contraste: texto crema sobre marca (≥ 5:1) en todo el degradado.
+ */
+
+.banda {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.contenido {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--token-espacio-14) calc(var(--token-espacio-14) + var(--token-surco-alto));
+}
+
+@media (min-width: 56rem) {
+  .contenido {
+    padding-block: var(--token-espacio-16) calc(var(--token-espacio-16) + var(--token-surco-alto));
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-8);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--token-espacio-16);
+  }
+}
+
+.acciones {
+  display: grid;
+  gap: var(--token-espacio-5);
+}
+
+.selector {
+  display: grid;
+  gap: var(--token-espacio-2);
+}
+
+.etiqueta {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.seleccion {
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-4);
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 70%, transparent);
+  border-radius: var(--token-radio-m);
+  background: color-mix(in srgb, var(--token-color-fondo) 12%, transparent);
+  color: var(--token-color-fondo);
+  font: inherit;
+}
+
+/* Las opciones se pintan con el color del sistema: texto oscuro sobre fondo claro. */
+.seleccion option {
+  background: var(--token-color-superficie);
+  color: var(--token-color-texto);
+}
+
+.seleccion:focus-visible {
+  outline: 3px solid var(--token-color-fondo);
+  outline-offset: 3px;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-3);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-6);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-fondo);
+  color: var(--token-color-marca);
+  box-shadow: var(--token-sombra-s);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.boton:hover {
+  background: color-mix(in srgb, var(--token-color-fondo) 90%, transparent);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--token-color-fondo);
+  outline-offset: 3px;
+}
+
+.botonContorno {
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 70%, transparent);
+  background: transparent;
+  color: var(--token-color-fondo);
+  box-shadow: none;
+}
+
+.botonContorno:hover {
+  background: color-mix(in srgb, var(--token-color-fondo) 14%, transparent);
+}
+
+.icono {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .boton:hover {
+    transform: translateY(calc(-1 * var(--token-espacio-1) / 2));
+  }
+
+  .boton:hover .icono {
+    transform: translateX(var(--token-espacio-1));
+  }
+}
+
+/* ——— Decoración ——— */
+
+.decoracion {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.arcoGrande,
+.arcoMedio {
+  position: absolute;
+  bottom: calc(-1 * var(--token-espacio-4));
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 22%, transparent);
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+}
+
+.arcoGrande {
+  right: calc(-1 * var(--token-espacio-12));
+  width: 16rem;
+  height: 19rem;
+  background: color-mix(in srgb, var(--token-color-fondo) 5%, transparent);
+}
+
+.arcoMedio {
+  right: var(--token-espacio-8);
+  width: 10rem;
+  height: 13rem;
+  border-color: color-mix(in srgb, var(--token-color-acento) 55%, var(--token-color-fondo));
+  opacity: 0.55;
+}
+
+@media (min-width: 56rem) {
+  .arcoGrande {
+    right: 6%;
+    width: 22rem;
+    height: 25rem;
+  }
+
+  .arcoMedio {
+    right: calc(6% + 6rem);
+    width: 14rem;
+    height: 17rem;
+  }
+}
+
+.resplandor {
+  position: absolute;
+  top: calc(-1 * var(--token-espacio-16));
+  right: 8%;
+  width: 20rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--token-color-acento) 38%, transparent),
+    transparent 68%
+  );
+}
+
+/* Borde «surco» hacia el pie (mismo color que el pie: la franja continúa sin costura). */
+.borde {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: var(--token-surco-alto);
+  background: var(--token-color-fondo-banda-alt);
+  pointer-events: none;
+}
+
+@supports (mask-repeat: repeat-x) or (-webkit-mask-repeat: repeat-x) {
+  .borde {
+    -webkit-mask: var(--token-surco-forma) repeat-x left bottom / var(--token-surco-periodo) 100%;
+    mask: var(--token-surco-forma) repeat-x left bottom / var(--token-surco-periodo) 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .icono {
+    transition: none;
+  }
+}

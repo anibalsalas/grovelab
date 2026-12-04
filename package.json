@@ -22,7 +22,8 @@
     "seed:admin": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-admin.ts",
     "seed:textos-sitio": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-textos-sitio.ts",
     "seed:catalogo-real": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-catalogo-real.ts",
-    "seed:productos-real": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-productos-real.ts"
+    "seed:productos-real": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-productos-real.ts",
+    "seed:fotos-cultivos": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-fotos-cultivos.ts"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",
