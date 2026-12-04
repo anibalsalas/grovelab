@@ -55,6 +55,70 @@
   }
 }
 
+/*
+ * Dosis en celular (< 40 rem): cada fila es una tarjeta. El cultivo es el título y cada dato lleva
+ * su etiqueta (viene del atributo data-etiqueta). La nota, con carencia y LMR, se lee completa sin
+ * desplazar. Solo afecta a la tabla de dosis; la de composición no usa esta clase.
+ */
+@media (max-width: 40rem) {
+  .tablaDosisTarjetas {
+    min-width: 0;
+  }
+
+  .tablaDosisTarjetas,
+  .tablaDosisTarjetas tbody,
+  .tablaDosisTarjetas tbody tr,
+  .tablaDosisTarjetas tbody th,
+  .tablaDosisTarjetas tbody td {
+    display: block;
+  }
+
+  /* Los encabezados siguen existiendo para los lectores de pantalla; solo se ocultan a la vista. */
+  .tablaDosisTarjetas thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tablaDosisTarjetas tbody tr {
+    padding: var(--token-espacio-3) var(--token-espacio-4);
+    border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 12%, transparent);
+  }
+
+  .tablaDosisTarjetas tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .tablaDosisTarjetas tbody th {
+    padding: 0 0 var(--token-espacio-1);
+    border-bottom: 0;
+    font-size: 1rem;
+  }
+
+  .tablaDosisTarjetas tbody td {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--token-espacio-3);
+    padding: var(--token-espacio-1) 0;
+    border-bottom: 0;
+  }
+
+  .tablaDosisTarjetas tbody td::before {
+    content: attr(data-etiqueta);
+    content: attr(data-etiqueta) / "";
+    font-weight: 600;
+    color: var(--token-color-marca);
+  }
+
+  /* Una nota vacía no muestra su etiqueta suelta. */
+  .tablaDosisTarjetas tbody td:empty {
+    display: none;
+  }
+}
+
 /* Composición: dos columnas, cabe en 360 px sin desplazar. */
 .tablaComposicion {
   min-width: 0;

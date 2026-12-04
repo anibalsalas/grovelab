@@ -97,33 +97,60 @@ export function TablaDosis({
           </button>
         </div>
       ) : (
-        // Región con foco: en pantallas angostas la tabla se desplaza por dentro y se
-        // puede recorrer con el teclado.
+        // Región con foco: si en algún ancho la tabla no cabe, se desplaza por dentro y se
+        // puede recorrer con el teclado. En celular (< 40 rem) cada fila se muestra como
+        // tarjeta (ver `tablaDosisTarjetas` en el CSS), así la nota se lee sin desplazar.
         <div
           className={ficha.tablaDosisContenedor}
           role="region"
-          aria-label="Tabla de dosis recomendadas, desplazable"
+          aria-label="Tabla de dosis recomendadas"
           tabIndex={0}
         >
-          <table className={`tabla-dosis ${ficha.tablaDosis}`}>
+          {/*
+            Los roles ARIA son explícitos a propósito: al convertir las filas en tarjetas con CSS
+            (display: block), algunos lectores de pantalla dejan de tratarlo como tabla.
+          */}
+          <table
+            className={`tabla-dosis ${ficha.tablaDosis} ${ficha.tablaDosisTarjetas}`}
+            role="table"
+          >
             <caption className="sr-only">
               Dosis recomendadas por cultivo y plaga
             </caption>
-            <thead>
-              <tr>
-                <th scope="col">Cultivo</th>
-                <th scope="col">Plaga</th>
-                <th scope="col">Dosis</th>
-                <th scope="col">Nota</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">
+                  Cultivo
+                </th>
+                <th scope="col" role="columnheader">
+                  Plaga
+                </th>
+                <th scope="col" role="columnheader">
+                  Dosis
+                </th>
+                <th scope="col" role="columnheader">
+                  Nota
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {visibles.map((fila) => (
-                <tr key={fila.id ?? `${fila.cultivo}-${fila.plaga}-${fila.dosis}`}>
-                  <th scope="row">{fila.cultivo}</th>
-                  <td>{fila.plaga}</td>
-                  <td>{fila.dosis}</td>
-                  <td>{fila.nota}</td>
+                <tr
+                  key={fila.id ?? `${fila.cultivo}-${fila.plaga}-${fila.dosis}`}
+                  role="row"
+                >
+                  <th scope="row" role="rowheader">
+                    {fila.cultivo}
+                  </th>
+                  <td role="cell" data-etiqueta="Plaga">
+                    {fila.plaga}
+                  </td>
+                  <td role="cell" data-etiqueta="Dosis">
+                    {fila.dosis}
+                  </td>
+                  <td role="cell" data-etiqueta="Nota">
+                    {fila.nota}
+                  </td>
                 </tr>
               ))}
             </tbody>
