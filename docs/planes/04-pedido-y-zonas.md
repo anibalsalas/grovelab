@@ -290,6 +290,12 @@ Pasos 1 a 8 construidos y verificados en la base de desarrollo. Cambios respecto
 
 No verificado: Lighthouse móvil (meta 10), el pedido de 20 filas en un celular real, un envío real a WhatsApp, y la revisión manual de los roles desde la interfaz del panel (se probó con la API local y usuarios temporales).
 
+### Verificación del paso 9 (2026-11-30)
+
+`npm run lint` (0 errores; se excluyó `.agents/**` por ser scripts de terceros), `typecheck`, `test` (60 de 60), `test:e2e` (41 pasan, 1 se omite sola: el formulario con política publicada, porque la base local no tiene política) y `build`: en verde.
+
+**Sigue pendiente (requiere persona o dispositivo):** revisión visual a 360 y 1440 px con `/revision-visual` (ficha, `/pedido` en sus cuatro estados, `/zonas-comerciales`, zoom al 200 %, movimiento reducido), Lighthouse móvil, el pedido de 20 filas en un celular real, un envío real a WhatsApp y la revisión de roles desde la interfaz del panel. `/zonas-comerciales` no se puede revisar sin al menos una zona publicada con datos confirmados por Grovelab.
+
 ### Para Grovelab (POR CONFIRMAR)
 
 1. **Zonas y asesores vigentes**: qué zonas siguen activas, qué cubre cada una, nombre y cargo del asesor. La colección está vacía; sin zonas publicadas, `/zonas-comerciales` no existe y el pedido sale al número general.
