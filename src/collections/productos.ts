@@ -3,6 +3,7 @@ import type { CollectionConfig } from "payload";
 import {
   escrituraPanel,
   lecturaPublicaOEditor,
+  ocultoParaVentas,
 } from "../lib/acceso-contenido.ts";
 
 export const Productos: CollectionConfig = {
@@ -13,6 +14,7 @@ export const Productos: CollectionConfig = {
   },
   admin: {
     group: "Catálogo",
+    hidden: ocultoParaVentas,
     useAsTitle: "nombre",
     defaultColumns: ["nombre", "categoria", "_status", "updatedAt"],
   },
@@ -169,6 +171,17 @@ export const Productos: CollectionConfig = {
       type: "checkbox",
       label: "Destacado en inicio",
       defaultValue: false,
+    },
+    {
+      name: "admitePedido",
+      type: "checkbox",
+      label: "Admite pedido",
+      defaultValue: true,
+      admin: {
+        position: "sidebar",
+        description:
+          "Si se apaga, la ficha muestra solo «Pedir información» y el producto no se puede agregar a «Mi pedido».",
+      },
     },
     {
       name: "dosis",

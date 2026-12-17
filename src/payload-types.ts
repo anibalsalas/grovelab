@@ -75,6 +75,8 @@ export interface Config {
     medios: Medio;
     noticias: Noticia;
     consultas: Consulta;
+    'zonas-comerciales': ZonasComerciale;
+    pedidos: Pedido;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +92,8 @@ export interface Config {
     medios: MediosSelect<false> | MediosSelect<true>;
     noticias: NoticiasSelect<false> | NoticiasSelect<true>;
     consultas: ConsultasSelect<false> | ConsultasSelect<true>;
+    'zonas-comerciales': ZonasComercialesSelect<false> | ZonasComercialesSelect<true>;
+    pedidos: PedidosSelect<false> | PedidosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -139,7 +143,7 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
-  role: 'administrador' | 'editor';
+  role: 'administrador' | 'editor' | 'ventas';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -271,6 +275,10 @@ export interface Producto {
       }[]
     | null;
   destacado?: boolean | null;
+  /**
+   * Si se apaga, la ficha muestra solo «Pedir información» y el producto no se puede agregar a «Mi pedido».
+   */
+  admitePedido?: boolean | null;
   dosis?:
     | {
         cultivo: number | Cultivo;
@@ -310,6 +318,88 @@ export interface Consulta {
   mensaje?: string | null;
   productoConsulta?: string | null;
   aceptoPolitica: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Cada zona con su asesor. Los datos salen de lo que Grovelab confirme por escrito; no se copian de la web antigua sin validar.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zonas-comerciales".
+ */
+export interface ZonasComerciale {
+  id: number;
+  nombre: string;
+  slug: string;
+  /**
+   * Departamentos o ciudades que atiende la zona, en el orden en que se muestran.
+   */
+  cobertura?:
+    | {
+        lugar: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Opcional. Sin nombre se muestra «Asesor comercial».
+   */
+  asesorNombre?: string | null;
+  /**
+   * Opcional (por ejemplo, RTC).
+   */
+  asesorCargo?: string | null;
+  /**
+   * Celular de 9 dígitos o con código de país (+51…). Solo se muestra en la web si marcas «Número autorizado para publicar».
+   */
+  whatsapp?: string | null;
+  /**
+   * Márcalo solo con autorización escrita de Grovelab y de la persona. Sin la marca, el número no sale del servidor y el pedido de esta zona va al número general.
+   */
+  numeroAutorizado?: boolean | null;
+  orden?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Solicitudes de cotización enviadas desde la web. No son ventas: no llevan precios. Contienen datos personales: solo administrador y ventas.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pedidos".
+ */
+export interface Pedido {
+  id: number;
+  estado: 'nuevo' | 'contactado' | 'cotizado' | 'cerrado' | 'descartado';
+  /**
+   * Solo la ve el equipo. No se muestra en la web.
+   */
+  notaInterna?: string | null;
+  /**
+   * Nombre y presentación se copiaron al enviar el pedido, para que no cambien si luego se edita el producto.
+   */
+  items?:
+    | {
+        producto?: (number | null) | Producto;
+        nombreProducto: string;
+        presentacion: string;
+        cantidad: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Vacío si se envió sin datos personales (sin política publicada).
+   */
+  nombre?: string | null;
+  telefono?: string | null;
+  zona?: (number | null) | ZonasComerciale;
+  ciudad?: string | null;
+  cultivo?: (number | null) | Cultivo;
+  hectareas?: number | null;
+  /**
+   * Solo se guarda el tipo de destino, no el número.
+   */
+  destino?: ('zona' | 'general') | null;
+  aceptoPolitica?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -368,6 +458,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'consultas';
         value: number | Consulta;
+      } | null)
+    | ({
+        relationTo: 'zonas-comerciales';
+        value: number | ZonasComerciale;
+      } | null)
+    | ({
+        relationTo: 'pedidos';
+        value: number | Pedido;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -505,6 +603,7 @@ export interface ProductosSelect<T extends boolean = true> {
         id?: T;
       };
   destacado?: T;
+  admitePedido?: T;
   dosis?:
     | T
     | {
@@ -559,6 +658,55 @@ export interface ConsultasSelect<T extends boolean = true> {
   telefono?: T;
   mensaje?: T;
   productoConsulta?: T;
+  aceptoPolitica?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "zonas-comerciales_select".
+ */
+export interface ZonasComercialesSelect<T extends boolean = true> {
+  nombre?: T;
+  slug?: T;
+  cobertura?:
+    | T
+    | {
+        lugar?: T;
+        id?: T;
+      };
+  asesorNombre?: T;
+  asesorCargo?: T;
+  whatsapp?: T;
+  numeroAutorizado?: T;
+  orden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pedidos_select".
+ */
+export interface PedidosSelect<T extends boolean = true> {
+  estado?: T;
+  notaInterna?: T;
+  items?:
+    | T
+    | {
+        producto?: T;
+        nombreProducto?: T;
+        presentacion?: T;
+        cantidad?: T;
+        id?: T;
+      };
+  nombre?: T;
+  telefono?: T;
+  zona?: T;
+  ciudad?: T;
+  cultivo?: T;
+  hectareas?: T;
+  destino?: T;
   aceptoPolitica?: T;
   updatedAt?: T;
   createdAt?: T;
