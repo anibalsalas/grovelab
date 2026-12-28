@@ -62,13 +62,16 @@ const RELLENOS_POR_TIPO: Record<TipoFichaSeo, readonly string[]> = {
 function fraseBase(datos: DatosFichaSeo): string {
   switch (datos.tipo) {
     case "producto": {
-      const contexto = [datos.categoria, ...(datos.cultivosRelacionados ?? [])].filter(
-        (valor): valor is string => Boolean(valor?.trim()),
-      );
-      const [primero, ...resto] = contexto;
-      return `${datos.nombre}, ${primero ? primero.toLowerCase() : "producto"} de Grovelab${
-        resto.length ? ` para ${resto.join(", ")}` : ""
-      }.`;
+      const categoria = datos.categoria?.trim() || null;
+      const cultivos = (datos.cultivosRelacionados ?? []).filter((valor) => valor?.trim());
+      // Como máximo 2 cultivos en el texto: un producto puede estar relacionado con
+      // decenas, y listarlos todos da una descripción ilegible (comprobado en /productos/pk-65).
+      const mostrados = cultivos.slice(0, 2);
+      const sobran = cultivos.length > mostrados.length;
+      const listaCultivos = mostrados.length
+        ? ` para ${mostrados.join(", ")}${sobran ? " y otros cultivos" : ""}`
+        : "";
+      return `${datos.nombre}, ${categoria ? categoria.toLowerCase() : "producto"} de Grovelab${listaCultivos}.`;
     }
     case "cultivo":
       return `Productos de Grovelab para el cultivo de ${datos.nombre.toLowerCase()}.`;

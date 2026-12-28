@@ -77,6 +77,37 @@ describe("descripcionSeo — sin resumen", () => {
   });
 });
 
+describe("descripcionSeo — producto con muchos cultivos relacionados", () => {
+  it("menciona como máximo 2 cultivos y no los lista todos (hallazgo real en /productos/pk-65)", () => {
+    const cultivos = [
+      "Arroz",
+      "Algodón",
+      "Alcachofa",
+      "Sandía",
+      "Melón",
+      "Zapallo",
+      "Espárrago",
+      "Frutales",
+      "Hortalizas",
+      "Maíz",
+      "Papa",
+      "Soya",
+      "Frijol",
+    ];
+    const descripcion = descripcionSeo({
+      tipo: "producto",
+      nombre: "PK 65",
+      categoria: "Fertilizante foliar",
+      cultivosRelacionados: cultivos,
+    });
+
+    expect(descripcion.length).toBeLessThanOrEqual(160);
+    expect(descripcion).toContain("Arroz");
+    expect(descripcion).not.toContain("Frijol");
+    expect(descripcion).toContain("otros cultivos");
+  });
+});
+
 describe("descripcionSeo — con resumen", () => {
   it("usa el resumen tal cual cuando ya mide entre 120 y 160", () => {
     const resumen =

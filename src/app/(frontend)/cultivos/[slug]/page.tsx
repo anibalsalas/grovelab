@@ -7,6 +7,8 @@ import { Migas } from "@/components/ui/migas";
 import { TarjetaProducto } from "@/components/ui/tarjeta-producto";
 import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
+import { obtenerCultivoPorSlug } from "@/lib/cultivos/obtener-cultivo-por-slug.ts";
+import { descripcionSeo, tituloSeo } from "@/lib/metadatos-seo.ts";
 import { primeraImagen } from "@/lib/medio-populado.ts";
 import { nombreTransicionCultivo } from "@/lib/nombres-transicion.ts";
 import { getPayloadClient } from "@/lib/payload-client";
@@ -28,21 +30,14 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const payload = await getPayloadClient();
-  const resultado = await payload.find({
-    overrideAccess: false,
-    collection: "cultivos",
-    limit: 1,
-    where: { slug: { equals: slug } },
-    depth: 0,
-  });
-  const cultivo = resultado.docs[0];
+  const cultivo = await obtenerCultivoPorSlug(slug);
   if (!cultivo) {
     return { title: "Cultivo no encontrado" };
   }
+  const datosSeo = { tipo: "cultivo" as const, nombre: cultivo.nombre, resumen: cultivo.resumen };
   return {
-    title: cultivo.nombre,
-    description: cultivo.resumen ?? undefined,
+    title: tituloSeo(datosSeo),
+    description: descripcionSeo(datosSeo),
   };
 }
 
@@ -50,14 +45,7 @@ export default async function CultivoPage({ params }: PageProps) {
   const { slug } = await params;
   const payload = await getPayloadClient();
 
-  const cultivoResult = await payload.find({
-    overrideAccess: false,
-    collection: "cultivos",
-    limit: 1,
-    where: { slug: { equals: slug } },
-    depth: 0,
-  });
-  const cultivo = cultivoResult.docs[0];
+  const cultivo = await obtenerCultivoPorSlug(slug);
   if (!cultivo) {
     notFound();
   }

@@ -5,7 +5,8 @@ import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { Migas } from "@/components/ui/migas";
 import { formatearFechaNoticia } from "@/lib/formatear-fecha.ts";
 import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
-import { getPayloadClient } from "@/lib/payload-client";
+import { descripcionSeo, tituloSeo } from "@/lib/metadatos-seo.ts";
+import { obtenerNoticiaPorSlug } from "@/lib/obtener-noticia.ts";
 import { slugsPublicados } from "@/lib/slugs-publicados.ts";
 import institucional from "@/styles/institucional.module.css";
 
@@ -22,35 +23,20 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const payload = await getPayloadClient();
-  const resultado = await payload.find({
-    overrideAccess: false,
-    collection: "noticias",
-    limit: 1,
-    where: { slug: { equals: slug } },
-    depth: 0,
-  });
-  const noticia = resultado.docs[0];
+  const noticia = await obtenerNoticiaPorSlug(slug);
   if (!noticia) {
     return { title: "Noticia no encontrada" };
   }
+  const datosSeo = { tipo: "noticia" as const, nombre: noticia.titulo, resumen: noticia.resumen };
   return {
-    title: noticia.titulo,
-    description: noticia.resumen ?? undefined,
+    title: tituloSeo(datosSeo),
+    description: descripcionSeo(datosSeo),
   };
 }
 
 export default async function NoticiaPage({ params }: PageProps) {
   const { slug } = await params;
-  const payload = await getPayloadClient();
-  const resultado = await payload.find({
-    overrideAccess: false,
-    collection: "noticias",
-    limit: 1,
-    where: { slug: { equals: slug } },
-    depth: 0,
-  });
-  const noticia = resultado.docs[0];
+  const noticia = await obtenerNoticiaPorSlug(slug);
 
   if (!noticia) {
     notFound();

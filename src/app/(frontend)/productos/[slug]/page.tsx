@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/tabla-composicion";
 import { TablaDosis, type FilaDosis } from "@/components/ui/tabla-dosis";
 import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
+import { descripcionSeo, tituloSeo } from "@/lib/metadatos-seo.ts";
 import { medioPopulado } from "@/lib/medio-populado.ts";
 import { obtenerProductoPorSlug } from "@/lib/obtener-producto.ts";
 import { nombreTransicionProducto } from "@/lib/nombres-transicion.ts";
@@ -131,12 +132,19 @@ export async function generateMetadata({
   if (!producto) {
     return { title: "Producto no encontrado" };
   }
+  const datosSeo = {
+    tipo: "producto" as const,
+    nombre: producto.nombre,
+    resumen: producto.resumen,
+    categoria: nombreRelacion(producto.categoria),
+    cultivosRelacionados: (producto.cultivos ?? []).flatMap((cultivo) => {
+      const nombre = nombreRelacion(cultivo);
+      return nombre ? [nombre] : [];
+    }),
+  };
   return {
-    title: producto.nombre,
-    // Sin resumen cargado, una descripción genérica es mejor que ninguna (SEO); no inventa datos del producto.
-    description:
-      producto.resumen ??
-      `Ficha de ${producto.nombre}, producto de Grovelab para el sector agrícola.`,
+    title: tituloSeo(datosSeo),
+    description: descripcionSeo(datosSeo),
   };
 }
 
