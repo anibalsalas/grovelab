@@ -22,19 +22,23 @@
     "seed:admin": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-admin.ts",
     "seed:textos-sitio": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-textos-sitio.ts",
     "seed:catalogo-real": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-catalogo-real.ts",
-    "seed:productos-real": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-productos-real.ts"
+    "seed:productos-real": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-productos-real.ts",
+    "seed:fotos-cultivos": "node --env-file=.env.local ./node_modules/payload/bin.js --disable-transpile run src/seed/seed-fotos-cultivos.ts"
   },
   "dependencies": {
+    "@gsap/react": "2.1.2",
     "@payloadcms/db-postgres": "3.92.0",
     "@payloadcms/next": "3.92.0",
     "@payloadcms/richtext-lexical": "3.92.0",
     "@payloadcms/storage-vercel-blob": "3.92.0",
     "@payloadcms/translations": "3.92.0",
     "graphql": "16.8.1",
-    "next": "16.4.3",
+    "gsap": "3.15.1",
+    "next": "16.4.6",
     "payload": "3.92.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "sharp": "0.35.5",
     "zod": "3.24.2"
   },
   "devDependencies": {
@@ -48,5 +52,9 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "5.0.5"
+  },
+  "overrides": {
+    "dompurify": "3.5.1",
+    "ws": "8.23.1"
   }
 }

@@ -1,0 +1,353 @@
+/* Bloque comercial de la ficha: presentación, cantidad, «Mi pedido» y WhatsApp.
+   Estilo en CSS Module (selectores de estado, @keyframes propios). Todo con var(--token-*).
+   Movimiento solo con transform y opacity; con prefers-reduced-motion queda estático. */
+
+.bloque {
+  display: grid;
+  gap: var(--token-espacio-5);
+}
+
+.etiqueta {
+  display: block;
+  margin: 0 0 var(--token-espacio-2);
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+}
+
+.grupo {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+/* Presentaciones: chips con radio nativo debajo (operable con teclado y lector de pantalla). */
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcion {
+  position: relative;
+}
+
+.opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcionTexto {
+  /*
+   * El radio (transparente) cubre el chip y recibe el clic. Sin esto, al pulsar, el `transform`
+   * de :active convierte el chip en capa superior: el mouseup cae en el chip, el clic no llega
+   * al radio y no se podía elegir otra presentación con ratón ni con toque.
+   */
+  pointer-events: none;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-fondo);
+  padding: 0 var(--token-espacio-4);
+  font-size: 0.9375rem;
+  color: var(--token-color-texto);
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    border-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.opcion:hover .opcionTexto {
+  border-color: var(--token-color-marca);
+}
+
+.opcion input:active + .opcionTexto {
+  transform: scale(0.96);
+}
+
+.opcion input:checked + .opcionTexto {
+  border-color: var(--token-color-marca);
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.opcion input:focus-visible + .opcionTexto {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+/* Botones de ancho completo. */
+.boton {
+  display: inline-flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--token-espacio-2);
+  border-radius: var(--token-radio-m);
+  padding: var(--token-espacio-2) var(--token-espacio-5);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    box-shadow var(--token-movimiento-base) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.boton svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.boton:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(0.98);
+}
+
+.botonSecundario {
+  border: 1px solid var(--token-color-marca);
+  background: transparent;
+  color: var(--token-color-marca);
+}
+
+.botonSecundario:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
+}
+
+.botonSecundario:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.botonSecundario .iconoBolsa {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* El verde de «éxito» del sitio lleva texto claro con contraste AA (≈ 6,5:1). */
+.botonWhatsApp {
+  border: 1px solid var(--token-color-exito);
+  background: var(--token-color-exito);
+  color: var(--token-color-fondo);
+  box-shadow: var(--token-sombra-s);
+}
+
+.botonWhatsApp:hover:not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--token-color-exito) 85%, var(--token-color-texto));
+  box-shadow: var(--token-sombra-m);
+}
+
+.botonWhatsApp[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.botonWhatsApp:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.aviso,
+.error,
+.estado {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.aviso {
+  color: var(--token-color-aviso);
+}
+
+.error {
+  color: var(--token-color-error);
+}
+
+.estado {
+  min-height: 1.3125rem;
+  color: var(--token-color-texto);
+}
+
+/* Mensajes que aparecen: ascenso corto y opacidad. */
+.estado:not(:empty),
+.error:not([hidden]) {
+  animation: entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+.enlace {
+  color: var(--token-color-marca);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Mismo aspecto que el enlace, pero es un botón que abre el carrito lateral. */
+.enlaceBoton {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- Mi pedido ------------------------------------------------------------------------ */
+
+.resumen {
+  display: grid;
+  gap: var(--token-espacio-3);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 22%, transparent);
+  padding-top: var(--token-espacio-5);
+}
+
+.resumenCabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--token-espacio-3);
+}
+
+.resumenTitulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--token-color-marca);
+}
+
+.resumenTotal {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+.vacio {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+.filas {
+  display: grid;
+  gap: var(--token-espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--token-espacio-2) var(--token-espacio-3);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 16%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  padding: var(--token-espacio-3);
+  animation: entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+.filaTexto {
+  display: grid;
+  min-width: 0;
+  gap: var(--token-espacio-1);
+}
+
+.filaNombre {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--token-color-texto);
+}
+
+.filaPresentacion {
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+.filaControles {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-1);
+}
+
+.quitar {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--token-radio-m);
+  background: transparent;
+  color: color-mix(in srgb, var(--token-color-texto) 75%, transparent);
+  cursor: pointer;
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.quitar svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quitar:hover {
+  background: color-mix(in srgb, var(--token-color-error) 10%, transparent);
+  color: var(--token-color-error);
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcionTexto,
+  .boton,
+  .quitar {
+    transition: none;
+  }
+
+  .opcion input:active + .opcionTexto,
+  .boton:active:not(:disabled, [aria-disabled="true"]) {
+    transform: none;
+  }
+
+  .fila,
+  .estado:not(:empty),
+  .error:not([hidden]) {
+    animation: none;
+  }
+}

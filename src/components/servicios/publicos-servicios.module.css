@@ -1,0 +1,168 @@
+/**
+ * Públicos. CSS Module: filas editoriales con la fila completa clicable (el enlace de consulta
+ * se extiende con `::after`), icono que se rellena al pasar y foto en arco con parallax suave.
+ */
+
+.seccion {
+  padding-block: var(--token-espacio-16);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.5);
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-10);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--token-espacio-16);
+    align-items: start;
+  }
+
+  .lateral {
+    position: sticky;
+    top: calc(var(--token-espacio-16) + var(--token-espacio-8));
+  }
+}
+
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.titulo {
+  margin-top: var(--token-espacio-2);
+  max-width: 18ch;
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h2) * 1.3);
+  font-weight: 700;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-marca);
+  text-wrap: balance;
+}
+
+/* ——— Foto en arco ——— */
+
+.foto {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .foto {
+    display: block;
+    width: min(100%, 17rem);
+    margin-top: var(--token-espacio-10);
+    aspect-ratio: 4 / 4.6;
+  }
+}
+
+.marco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50% 50% var(--token-radio-l) var(--token-radio-l) / 34% 34% var(--token-radio-l)
+    var(--token-radio-l);
+  box-shadow: var(--token-sombra-s);
+}
+
+.imagen {
+  object-fit: cover;
+}
+
+/* ——— Filas ——— */
+
+.lista {
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+}
+
+.fila {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--token-espacio-5);
+  padding: var(--token-espacio-6) var(--token-espacio-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+  transition: background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.fila:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 6%, transparent);
+}
+
+.fila:has(:focus-visible) {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: -2px;
+}
+
+.icono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--token-espacio-13);
+  height: var(--token-espacio-13);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+  color: var(--token-color-marca);
+  transition:
+    transform var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida),
+    color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.iconoSvg {
+  width: var(--token-espacio-7);
+  height: var(--token-espacio-7);
+}
+
+.fila:hover .icono {
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fila:hover .icono {
+    transform: scale(1.06);
+  }
+}
+
+.cuerpo {
+  min-width: 0;
+}
+
+.nombre {
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-texto);
+  text-wrap: balance;
+}
+
+.servicio {
+  margin-top: var(--token-espacio-1);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--token-color-texto) 85%, transparent);
+}
+
+.consultar {
+  margin-top: var(--token-espacio-2);
+}
+
+/* Enlace extendido: toda la fila abre la consulta. */
+.consultar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}

@@ -1,0 +1,48 @@
+/*
+ * Listado sin filas del panel (plan 07, F5-T04). CSS Module; solo tokens `--token-*`.
+ * Sin movimiento: no hay nada que animar.
+ */
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--token-espacio-3);
+  margin-block: var(--token-espacio-3);
+  padding: var(--token-espacio-8) var(--token-espacio-6);
+  border: 1px dashed color-mix(in srgb, var(--token-color-texto) 30%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-texto);
+}
+
+.descripcion {
+  margin: 0;
+  max-inline-size: 60ch;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.accion {
+  min-block-size: var(--token-objetivo-tactil);
+  padding-inline: var(--token-espacio-2);
+  border: 0;
+  background: none;
+  color: var(--token-color-marca);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (width < 40rem) {
+  .vacio {
+    padding: var(--token-espacio-6) var(--token-espacio-4);
+  }
+}

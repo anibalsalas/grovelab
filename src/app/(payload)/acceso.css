@@ -1,0 +1,488 @@
+/**
+ * Pantallas de acceso del panel (inicio de sesión, recuperar y restablecer
+ * contraseña): las que Payload dibuja con la plantilla `.template-minimal`.
+ *
+ * Es CSS nativo global porque reviste DOM que pinta Payload (no tenemos sus
+ * clases en un módulo). Solo toca `.template-minimal`: el interior del panel
+ * queda como está. Los valores salen de los tokens del sitio público
+ * (src/styles/tokens.css); los estilos de Payload viven en `@layer payload-default`,
+ * así que estas reglas, sin capa, tienen prioridad sin usar `!important`.
+ *
+ * Las pantallas se fijan en claro aunque el navegador pida tema oscuro: el sitio
+ * público de Grovelab no tiene tema oscuro (docs/DISENO.md).
+ */
+
+@import "../../styles/tokens.css";
+
+.template-minimal {
+  /* Variables de Payload reasignadas a la paleta de Grovelab. */
+  --theme-bg: var(--token-color-superficie);
+  --theme-text: var(--token-color-texto);
+  --theme-error-500: var(--token-color-error);
+  --theme-error-100: color-mix(in srgb, var(--token-color-error) 10%, var(--token-color-superficie));
+  --theme-success-500: var(--token-color-exito);
+  --style-radius-s: var(--token-radio-s);
+  --style-radius-m: var(--token-radio-m);
+  --style-radius-l: var(--token-radio-l);
+
+  /* Las variables de next/font van en <html> (htmlProps del layout); se vuelven a */
+  /* resolver aquí por si tokens.css se evaluó antes de tenerlas. */
+  --token-font-titular: var(--font-archivo-titular), ui-sans-serif, system-ui, sans-serif;
+  --token-font-texto: var(--font-archivo-texto), ui-sans-serif, system-ui, sans-serif;
+
+  color-scheme: light;
+  min-height: 100dvh;
+  padding: var(--token-espacio-6) var(--token-espacio-4);
+  background: var(--token-color-fondo);
+  color: var(--token-color-texto);
+  font-family: var(--token-font-texto);
+}
+
+/* ——— Tarjeta ——— */
+
+.template-minimal .template-minimal__wrap {
+  position: relative;
+  max-width: calc(var(--token-espacio-16) * 7.5);
+  padding: var(--token-espacio-8) var(--token-espacio-6);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  box-shadow: var(--token-sombra-m);
+  animation: acceso-aparecer var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+/* Línea «surco» en el borde superior, como los paneles del sitio. */
+.template-minimal .template-minimal__wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--token-espacio-8) auto;
+  height: var(--token-grosor-surco);
+  border-radius: 999px;
+  background: var(--token-color-acento);
+}
+
+@keyframes acceso-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(var(--token-espacio-3));
+  }
+}
+
+/*
+ * Recuperar y restablecer contraseña no pintan logotipo (Payload solo lo hace en el
+ * inicio de sesión): se dibuja el mismo logotipo de Grovelab como fondo de la tarjeta.
+ * Es decorativo; el encabezado de la pantalla ya nombra la tarea.
+ */
+.template-minimal .template-minimal__wrap:not(:has(.login__brand)) {
+  padding-top: calc(var(--token-espacio-8) + var(--token-espacio-10) + var(--token-espacio-6));
+  background: var(--token-color-superficie) url("../../images/grovelab-logo.png") no-repeat
+    var(--token-espacio-6) var(--token-espacio-8) / auto var(--token-espacio-10);
+}
+
+/* ——— Logotipo ——— */
+
+.template-minimal .login__brand {
+  grid-area: marca;
+  justify-content: flex-start;
+  margin-bottom: var(--token-espacio-6);
+}
+
+/* ——— Tipografía de los encabezados nativos (recuperar/restablecer) ——— */
+
+.template-minimal .form-header {
+  gap: var(--token-espacio-2);
+  margin-bottom: var(--token-espacio-6);
+}
+
+.template-minimal .form-header h1 {
+  margin: 0;
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h2);
+  font-weight: 700;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-texto);
+}
+
+.template-minimal .form-header p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+/* ——— Campos ——— */
+
+.template-minimal .login__form,
+.template-minimal .forgot-password__form,
+.template-minimal .reset-password__form {
+  grid-area: form;
+}
+
+.template-minimal .reset-password__wrap .inputWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-5);
+}
+
+.template-minimal .login__form__inputWrap {
+  gap: var(--token-espacio-5);
+  margin-bottom: var(--token-espacio-2);
+}
+
+.template-minimal .field-type {
+  position: relative;
+}
+
+.template-minimal .field-label {
+  display: block;
+  margin-bottom: var(--token-espacio-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-texto);
+  transition: color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.template-minimal .field-type:focus-within .field-label {
+  color: var(--token-color-marca);
+}
+
+.template-minimal .field-label .required {
+  color: var(--token-color-error);
+}
+
+.template-minimal .field-type input {
+  width: 100%;
+  min-height: var(--token-espacio-12);
+  margin: 0;
+  padding: var(--token-espacio-2) var(--token-espacio-3);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 30%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-fondo);
+  color: var(--token-color-texto);
+  font-family: var(--token-font-texto);
+  font-size: 1rem;
+  box-shadow: none;
+  transition:
+    border-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    box-shadow var(--token-movimiento-rapido) var(--token-curva-salida),
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+/* Reserva el lugar del botón de mostrar contraseña. */
+.template-minimal .field-type.password input {
+  padding-inline-end: var(--token-espacio-12);
+}
+
+/* Evita el segundo «ojo» que Edge dibuja dentro de los campos de contraseña. */
+.template-minimal .field-type input::-ms-reveal {
+  display: none;
+}
+
+.template-minimal .field-type input:hover {
+  border-color: color-mix(in srgb, var(--token-color-marca) 60%, transparent);
+  background: var(--token-color-superficie);
+}
+
+.template-minimal .field-type input:focus,
+.template-minimal .field-type input:focus-visible {
+  border-color: var(--token-color-marca);
+  background: var(--token-color-superficie);
+  outline: none;
+  box-shadow: 0 0 0 var(--token-espacio-1)
+    color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+}
+
+.template-minimal .field-type.error input {
+  border-color: var(--token-color-error);
+  background: color-mix(in srgb, var(--token-color-error) 6%, var(--token-color-superficie));
+}
+
+.template-minimal .field-type.error input:focus,
+.template-minimal .field-type.error input:focus-visible {
+  box-shadow: 0 0 0 var(--token-espacio-1)
+    color-mix(in srgb, var(--token-color-error) 22%, transparent);
+}
+
+/* Payload pinta el error antes del input: se pasa debajo del campo con `order`. */
+.template-minimal .field-type__wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+/* El contenedor del input es el ancla del botón de mostrar contraseña. */
+.template-minimal .field-type__wrap > div {
+  position: relative;
+}
+
+/* Mensaje de validación: texto bajo el campo, no globo flotante. */
+.template-minimal .field-type .field-error,
+.template-minimal .field-type .tooltip.field-error {
+  position: static;
+  display: block;
+  order: 2;
+  max-width: none;
+  margin: var(--token-espacio-2) 0 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--token-color-error);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  opacity: 1;
+  transform: none;
+  animation: acceso-aparecer-mensaje var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+.template-minimal .field-type .tooltip.field-error::after,
+.template-minimal .field-type .tooltip.field-error::before {
+  display: none;
+}
+
+@keyframes acceso-aparecer-mensaje {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--token-espacio-1)));
+  }
+}
+
+/* ——— Enlaces ——— */
+
+.template-minimal .login__form > a,
+.template-minimal .forgot-password__form__actions a {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  margin-left: auto;
+  padding-inline: var(--token-espacio-2);
+  border-radius: var(--token-radio-m);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: var(--token-espacio-1);
+  transition: text-decoration-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.template-minimal .login__form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sin correo configurado, el enlace nativo «¿Olvidaste tu contraseña?» llevaría a una pantalla que no puede enviar nada:
+   se oculta cuando el pie trae el aviso para pedir la contraseña al administrador (plan 07, D18). */
+.template-minimal:has([data-sin-recuperacion]) .login__form > a {
+  display: none;
+}
+
+/* Recuperar contraseña: separación entre campo y botón, y «Regresar» como el «Volver» del inicio. */
+.template-minimal .forgot-password__form .form-submit,
+.template-minimal .reset-password__wrap .form-submit {
+  margin-top: var(--token-espacio-5);
+}
+
+.template-minimal .forgot-password__form > a,
+.template-minimal .reset-password__wrap > a {
+  display: flex;
+  width: fit-content;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  margin: var(--token-espacio-4) auto 0;
+  padding-inline: var(--token-espacio-3);
+  border-radius: var(--token-radio-m);
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: var(--token-espacio-1);
+  transition:
+    color var(--token-movimiento-rapido) var(--token-curva-salida),
+    text-decoration-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.template-minimal .forgot-password__form > a:hover,
+.template-minimal .reset-password__wrap > a:hover {
+  color: var(--token-color-marca);
+  text-decoration-color: currentColor;
+}
+
+.template-minimal a:hover {
+  text-decoration-color: currentColor;
+}
+
+.template-minimal a:focus-visible,
+.template-minimal button:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+/* ——— Botón principal ——— */
+
+.template-minimal .form-submit {
+  margin-top: var(--token-espacio-2);
+}
+
+.template-minimal .form-submit .btn,
+.template-minimal .forgot-password__form__submit,
+.template-minimal .reset-password__wrap .btn,
+.template-minimal .template-minimal__wrap > .btn {
+  --bg-color: var(--token-color-marca);
+  --color: var(--token-color-fondo);
+  --hover-bg: color-mix(in srgb, var(--token-color-marca) 90%, transparent);
+  --hover-color: var(--token-color-fondo);
+  --btn-border: 1px solid transparent;
+  display: inline-flex;
+  width: 100%;
+  min-height: var(--token-espacio-12);
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+  font-family: var(--token-font-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: var(--token-sombra-s);
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida),
+    box-shadow var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.template-minimal .form-submit .btn:hover:not([disabled]),
+.template-minimal .forgot-password__form__submit:hover:not([disabled]),
+.template-minimal .reset-password__wrap .btn:hover:not([disabled]) {
+  background: color-mix(in srgb, var(--token-color-marca) 90%, transparent);
+}
+
+.template-minimal .form-submit .btn:active:not([disabled]),
+.template-minimal .forgot-password__form__submit:active:not([disabled]),
+.template-minimal .reset-password__wrap .btn:active:not([disabled]) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.template-minimal .form-submit .btn .btn__content,
+.template-minimal .reset-password__wrap .btn .btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+}
+
+/* Flecha de acción; el texto accesible del botón no cambia (contenido decorativo). */
+.template-minimal .login__form .form-submit .btn .btn__label::after {
+  content: "→" / "";
+  display: inline-block;
+  margin-left: var(--token-espacio-2);
+  transition: transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+/* Estado de carga: Payload deshabilita el botón mientras procesa (sin doble envío). */
+.template-minimal .form-submit .btn[disabled] {
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+  box-shadow: none;
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.template-minimal .login__form .form-submit .btn[disabled] .btn__label::after {
+  content: "";
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  vertical-align: middle;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  /* Con retraso: si el servidor responde rápido (o el botón solo está inicializando), no parpadea. */
+  opacity: 0;
+  animation:
+    acceso-mostrar var(--token-movimiento-rapido) 250ms var(--token-curva-salida) forwards,
+    acceso-girar 800ms linear 250ms infinite;
+}
+
+@keyframes acceso-mostrar {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes acceso-girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* ——— Escritorio: dos columnas con la foto del campo ——— */
+
+@media (min-width: 56rem) {
+  .template-minimal .template-minimal__wrap:has(> aside) {
+    display: grid;
+    max-width: calc(var(--token-espacio-16) * 16);
+    min-height: calc(var(--token-espacio-16) * 9);
+    padding: 0;
+    overflow: hidden;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: minmax(var(--token-espacio-8), 1fr) repeat(4, auto) minmax(var(--token-espacio-8), 1fr);
+    grid-template-areas:
+      "visual ."
+      "visual marca"
+      "visual cabecera"
+      "visual form"
+      "visual pie"
+      "visual .";
+    column-gap: 0;
+  }
+
+  /* La línea «surco» queda sobre la columna del formulario (5/11 del ancho). */
+  .template-minimal .template-minimal__wrap:has(> aside)::before {
+    inset: 0 var(--token-espacio-12) auto calc(100% * 5 / 11 + var(--token-espacio-12));
+  }
+
+  /* El área de la derecha: relleno lateral en lugar de padding de la tarjeta. */
+  .template-minimal .template-minimal__wrap:has(> aside) > :not(aside) {
+    margin-inline: var(--token-espacio-12);
+  }
+
+  .template-minimal .template-minimal__wrap:has(> aside) > .login__brand {
+    margin-bottom: var(--token-espacio-6);
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .template-minimal .template-minimal__wrap {
+    max-width: calc(var(--token-espacio-16) * 7.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-minimal .template-minimal__wrap,
+  .template-minimal .field-type .field-error,
+  .template-minimal .field-type .tooltip.field-error {
+    animation: none;
+  }
+
+  .template-minimal .field-label,
+  .template-minimal .field-type input,
+  .template-minimal a,
+  .template-minimal .form-submit .btn,
+  .template-minimal .forgot-password__form__submit,
+  .template-minimal .login__form .form-submit .btn .btn__label::after {
+    transition: none;
+  }
+
+  /* Sin giro: el anillo queda fijo y visible. */
+  .template-minimal .login__form .form-submit .btn[disabled] .btn__label::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .template-minimal .login__form .form-submit .btn:hover:not([disabled]) .btn__label::after {
+    transform: translateX(var(--token-espacio-1));
+  }
+}

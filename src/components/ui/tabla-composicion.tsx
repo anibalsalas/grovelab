@@ -9,21 +9,29 @@ export type FilaComposicion = {
 type TablaComposicionProps = {
   filas: FilaComposicion[];
   tituloId?: string;
+  /** Dentro de pestañas el título lo da la pestaña. */
+  conTitulo?: boolean;
 };
 
 export function TablaComposicion({
   filas,
   tituloId = "tabla-composicion",
+  conTitulo = true,
 }: TablaComposicionProps) {
   if (filas.length === 0) {
     return null;
   }
 
   return (
-    <section aria-labelledby={tituloId}>
-      <h2 id={tituloId} className="font-titular text-xl text-marca">
-        Composición
-      </h2>
+    <section
+      aria-labelledby={conTitulo ? tituloId : undefined}
+      aria-label={conTitulo ? undefined : "Composición"}
+    >
+      {conTitulo ? (
+        <h2 id={tituloId} className="font-titular text-xl text-marca">
+          Composición
+        </h2>
+      ) : null}
       <div className={ficha.tablaDosisContenedor}>
         <table className={`${ficha.tablaDosis} ${ficha.tablaComposicion}`}>
           <caption className="sr-only">Composición del producto</caption>
@@ -36,7 +44,7 @@ export function TablaComposicion({
           <tbody>
             {filas.map((fila) => (
               <tr key={fila.id ?? `${fila.elemento}-${fila.valor}`}>
-                <td>{fila.elemento}</td>
+                <th scope="row">{fila.elemento}</th>
                 <td>{fila.valor}</td>
               </tr>
             ))}

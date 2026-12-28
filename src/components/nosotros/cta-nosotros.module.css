@@ -1,0 +1,148 @@
+/**
+ * CTA final de Nosotros. CSS Module: banner en tinta con brillo de acento y botones
+ * con microinteracción (solo `transform`). Texto crema sobre tinta ≈ 13:1.
+ */
+
+.seccion {
+  padding-block: var(--token-espacio-16);
+  background: var(--token-color-fondo);
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  gap: var(--token-espacio-8);
+  padding: var(--token-espacio-10) var(--token-espacio-6);
+  border-radius: var(--token-radio-l);
+  border-bottom-right-radius: calc(var(--token-radio-l) * 10);
+  color: var(--token-color-fondo);
+  background: var(--token-color-texto);
+}
+
+@media (min-width: 56rem) {
+  .banner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: end;
+    gap: var(--token-espacio-16);
+    padding: var(--token-espacio-16) var(--token-espacio-14);
+  }
+}
+
+.brillo {
+  position: absolute;
+  z-index: -1;
+  top: -40%;
+  left: -10%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--token-color-marca) 55%, transparent),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.titulo {
+  max-width: 20ch;
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h1) * 1.1);
+  font-weight: 700;
+  line-height: var(--token-interlineado-h1);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.bajada {
+  margin-top: var(--token-espacio-4);
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--token-color-fondo) 88%, transparent);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-3);
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-7);
+  border-radius: var(--token-radio-m);
+  font-weight: 600;
+  transition:
+    transform var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.boton:focus-visible,
+.canal:focus-visible {
+  outline-color: var(--token-color-fondo);
+}
+
+.botonPrimario {
+  background: var(--token-color-fondo);
+  color: var(--token-color-texto);
+}
+
+.botonPrimario:hover {
+  background: var(--token-color-fondo-banda);
+}
+
+.botonContorno {
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 55%, transparent);
+  color: var(--token-color-fondo);
+}
+
+.botonContorno:hover {
+  background: color-mix(in srgb, var(--token-color-fondo) 12%, transparent);
+}
+
+.flecha {
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .boton:hover {
+    transform: translateY(calc(-1 * var(--token-espacio-1) / 2));
+  }
+
+  .boton:hover .flecha {
+    transform: translateX(var(--token-espacio-1));
+  }
+}
+
+.canales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-1) var(--token-espacio-6);
+  margin-top: var(--token-espacio-6);
+  font-size: 0.9375rem;
+}
+
+.canal {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--token-espacio-11);
+  color: color-mix(in srgb, var(--token-color-fondo) 88%, transparent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, var(--token-color-fondo) 35%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.canal:hover {
+  color: var(--token-color-fondo);
+  text-decoration-color: currentColor;
+}

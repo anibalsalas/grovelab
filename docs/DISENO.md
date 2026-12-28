@@ -78,7 +78,44 @@ Regla **global** en `globals.css` para `prefers-reduced-motion: reduce`, más aj
 
 El visor 3D solo se hace si Grovelab entrega fotos o modelos suficientes; si no, queda fuera.
 
-Los efectos que **responden a una acción** de la persona (menú, cabecera, transición entre páginas) no cuentan como el momento "wow" de la página: comunican estado o continuidad. El borde «surco» es estático. Todos comparten un solo motivo, la línea del surco en color marca, y los tokens de movimiento de `tokens.css` (`--token-movimiento-rapido` 150 ms, `--token-movimiento-base` 300 ms, `--token-curva-salida`, sin rebotes).
+Los efectos que **responden a una acción** de la persona (menú, cabecera, transición entre páginas) no cuentan como el momento "wow" de la página: comunican estado o continuidad. El borde «surco» es estático. `/pedido` y `/zonas-comerciales` no llevan ningún efecto: son un formulario y una lista de contactos, y la claridad es el efecto; agregar o quitar productos del pedido no se anima. Todos comparten un solo motivo, la línea del surco en color marca, y los tokens de movimiento de `tokens.css` (`--token-movimiento-rapido` 150 ms, `--token-movimiento-base` 300 ms, `--token-curva-salida`, sin rebotes).
+
+## Panel de gestión (Payload)
+
+Plan: `docs/planes/07-modernizacion-panel-admin-uiux-rendimiento.md`. El panel usa los mismos tokens que el sitio; no tiene paleta propia.
+
+- **Tema:** claro fijo (`admin.theme: 'light'`). Escala neutra cálida (texto del logo mezclado sobre la superficie crema) en lugar de los grises de Payload; desde el nivel que Payload usa para texto secundario, la escala se oscurece para llegar a AA. Error y aviso con sus tokens.
+- **Verdes del panel:** `--token-color-bosque` (`#193e28`, menú lateral) y `--token-color-bosque-accion` (`#1f4d32`, botón principal), medidos de los mockups del cliente (`docs/*.png`, plan 07 §7.1). Solo el panel los usa. El ítem activo del menú usa `marca` (el oliva más claro del mockup no llega a AA con texto blanco).
+- **Menú lateral:** el nativo de Payload, revestido (`src/app/(payload)/panel-menu.css`): fondo bosque, el logotipo existente sobre una pastilla crema (`src/components/panel/logo-menu.tsx` en `beforeNavLinks`), grupos con separador e íconos por colección con máscaras CSS (`#nav-<colección>`).
+- **Tipografía:** Inter en todo el panel; Fraunces solo en el título de cada vista (H1).
+- **Técnica:** CSS nativo global en `src/app/(payload)/panel.css` (reviste DOM de Payload: no hay clases propias para un módulo). Reasigna las variables de Payload 3.92 (`--color-base-*`, `--color-success-*`, `--font-body`, `--style-radius-*`, `--accessibility-outline`, variables de botón) sin capa, por encima de `@layer payload-default`.
+- **Táctil:** con `pointer: coarse`, controles de al menos `--token-objetivo-tactil` (44 px, en px porque Payload usa otra fuente raíz). En escritorio con ratón se conserva la densidad de Payload.
+- **Dashboard «Panel de control»:** widgets propios del dashboard nativo (encabezado, indicadores, accesos rápidos, pedidos y consultas recientes) con diseño inicial por rol y permisos comprobados dentro de cada widget; el cero se ve «0» y un dato no disponible «—». Referencia: `docs/Panel de control agrícola de Grovelab-3.png`.
+- **Pedidos:** listado con número, fecha, cliente, productos, insignia de estado con ícono, unidades y «Ver detalle», filtros en línea (estado, zona, fechas, orden) y contador; «Ver detalle» abre a la derecha, sin salir del listado, el panel «Detalle de solicitud» (cliente, productos y seguimiento con estado y nota; ventana a pantalla completa en pantallas angostas); la pantalla de edición muestra el detalle completo con tarjetas y barra lateral de seguimiento. Referencia: `docs/Panel de pedidos agrícolas-4.png`.
+- **Navegación:** menú con los grupos General, Catálogo, Gestión comercial, Contenido y Administración (por rol, solo lo permitido); encabezado con ícono de casa en las migas, «Ver sitio público» y menú de cuenta (avatar con iniciales, nombre, rol, Mi cuenta, Cerrar sesión). Referencia: `docs/Panel de control agrícola de Grovelab-3.png`.
+- **Listado de Productos:** celdas propias (miniatura, nombre, apoyo), insignias de estado con texto y color, botones de ver y editar, y filtros en línea (`src/components/panel/`, `listado-productos.module.css`). Referencia: `docs/Gestión de productos agrícolas Grovelab-1.png`.
+- **Otros listados (Cultivos, Categorías, Plagas, Noticias, Zonas comerciales, Consultas, Medios):** mismo lenguaje que Productos y Pedidos con piezas compartidas (`src/lib/panel/columnas-listado.ts`, `src/components/panel/celda-*.tsx`, `filtros-simples-cliente.tsx`, `celdas-listado.module.css`): título con miniatura y línea de apoyo, insignias de estado, acciones con nombre accesible, filtros en línea con contador y ícono en el título (`panel-listados.css`, variables de `panel-iconos.css`). Quien no puede editar ve «Ver detalle» en vez del lápiz. Las casillas de selección (20 px, nativas de Payload) se mantienen: cumplen la excepción de espaciado de WCAG 2.5.8. Plan 07 §7.10.
+- **Edición de Productos:** pestañas con ícono (la activa en `bosque-accion`), contenido en tarjeta y barra lateral como tarjeta «Publicación» con miniatura (`src/app/(payload)/panel-edicion.css`, `src/components/panel/`). Referencia: `docs/Edición de producto LIGNOFOL en Grovelab-2.png`.
+- **Pantallas de acceso:** su estilo propio sigue en `acceso.css`.
+
+| Efecto | Dónde | Técnica | Costo | Respaldo |
+|---|---|---|---|---|
+| Transiciones propias de Payload (menú lateral, desplegables, cajones, avisos) | Todo el panel | Las del panel, ~150 ms; no se agregan nuevas | Bajo | `prefers-reduced-motion`: sin transición |
+| Foco visible con anillo de marca | Todo elemento interactivo del panel | `outline` de 2 px con `--token-anillo-foco` (claro sobre el menú oscuro) | Nulo | No aplica (siempre visible) |
+| Realce de ítem del menú al pasar o enfocar | Menú lateral | Cambio de fondo, `--token-movimiento-rapido` | Nulo | `prefers-reduced-motion`: sin transición |
+| Realce al pasar el puntero por tarjetas del dashboard | Dashboard (plan 07, F3) | Cambio de borde y `transform` ≤ 2 px, `--token-movimiento-rapido` | Bajo | Táctil y `prefers-reduced-motion`: solo cambio de borde |
+| Foco y escritura en campos, casillas y selectores | Todo el panel y el acceso | `color`, `border-color`, `box-shadow` y `background-color`, `--token-movimiento-rapido` (150 ms). Los controles de Payload traían 100 a 500 ms y se normalizan en `panel.css` (plan 07, F8-T01) | Nulo | `prefers-reduced-motion`: sin transición |
+| Despliegue de «Columnas» y «Filtros» y avisos emergentes | Listados y formularios | Los de Payload, con la duración normalizada a 150 ms (traían 300 y 400 ms) | Bajo | `prefers-reduced-motion`: sin transición |
+| Aparición de la tarjeta de acceso | Acceso, «Olvidé mi contraseña» y «Restablecer contraseña» | `opacity` y `transform` (≤ 12 px), una sola vez, `--token-movimiento-base` (300 ms). Es una entrada, no una microinteracción | Bajo | `prefers-reduced-motion`: sin animación |
+| Aviso de error de un campo | Acceso | `opacity` y `transform` (≤ 4 px), una sola vez, `--token-movimiento-base` | Nulo | `prefers-reduced-motion`: sin animación |
+| Ojo de la contraseña, flecha del botón «Iniciar sesión» y «Volver al sitio web» | Acceso | `opacity` y `transform`, `--token-movimiento-rapido` (150 ms); el desplazamiento solo con puntero que se pasa por encima (`hover: hover`) | Nulo | `prefers-reduced-motion`: sin transición |
+| Anillo de carga del botón «Iniciar sesión» | Acceso, mientras se envía | Giro continuo, con 250 ms de espera para que no parpadee si el servidor responde rápido. Es un indicador de estado, no decoración (excepción a «sin animaciones infinitas») | Bajo | `prefers-reduced-motion`: anillo fijo y visible |
+
+**Efectos nativos de Payload que se dejan como están** (plan 07, F8-T01): despliegue del menú lateral (`grid-template-columns`, 150 ms), barra de progreso al navegar (`width`, 200 ms), y el indicador de carga al guardar o cambiar de pantalla (fundido de 500 ms y barras que se repiten). Son indicadores de estado, no se puede configurar su duración y todos quedan quietos con `prefers-reduced-motion`.
+
+El respaldo de movimiento reducido es universal: `panel.css` fija todas las transiciones y animaciones en ~0 con `!important`, porque una regla más específica con su propia `transition` le ganaría a una regla sin él (se midió: 6 de 11 vistas seguían animándose). Las duraciones normalizadas a 150 ms que necesitan `!important` van dentro de `prefers-reduced-motion: no-preference` para no poder anularlo.
+
+En el panel no hay parallax, 3D, animaciones al desplazarse, animaciones infinitas (salvo los indicadores de carga de arriba) ni animación de tablas: es una herramienta de trabajo y el movimiento no debe retrasar ninguna operación.
 
 ## Componentes base (en orden)
 Botón, enlace, tarjeta de producto, tarjeta de cultivo, cabecera con menú, pie con contacto, buscador, tabla de dosis, botón y lista "Mi pedido", formulario del pedido, tarjeta de noticia.

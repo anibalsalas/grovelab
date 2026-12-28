@@ -1,0 +1,184 @@
+/**
+ * Respaldo. CSS Module: tres pilares separados por filetes (no tarjetas), indicadores
+ * con cifras tabulares y una nota de aviso sobre panel de superficie.
+ */
+
+.seccion {
+  padding-block: var(--token-espacio-16);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.5);
+  }
+}
+
+.encabezado {
+  max-width: 40rem;
+}
+
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.titulo {
+  margin-top: var(--token-espacio-2);
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h2) * 1.2);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-marca);
+  text-wrap: balance;
+}
+
+/* ——— Pilares ——— */
+
+.pilares {
+  display: grid;
+  margin-top: var(--token-espacio-10);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+}
+
+.pilar {
+  padding-block: var(--token-espacio-8);
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+}
+
+@media (min-width: 56rem) {
+  .pilares {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--token-espacio-12);
+  }
+
+  .pilar {
+    padding: var(--token-espacio-8) var(--token-espacio-8) var(--token-espacio-8) 0;
+    border-bottom: 0;
+  }
+
+  .pilar + .pilar {
+    padding-left: var(--token-espacio-8);
+    border-left: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+  }
+}
+
+.pilarIcono {
+  display: grid;
+  place-items: center;
+  width: var(--token-espacio-13);
+  height: var(--token-espacio-13);
+  border-radius: 50%;
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.pilarSvg {
+  width: var(--token-espacio-7);
+  height: var(--token-espacio-7);
+}
+
+.pilarTitulo {
+  margin-top: var(--token-espacio-5);
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-texto);
+}
+
+.pilarTexto {
+  margin-top: var(--token-espacio-2);
+  max-width: 36ch;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--token-color-texto) 90%, transparent);
+  text-wrap: pretty;
+}
+
+/* ——— Indicadores ——— */
+
+.indicadores {
+  display: grid;
+  gap: var(--token-espacio-8);
+  margin-top: var(--token-espacio-10);
+  padding-block: var(--token-espacio-8);
+  border-block: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .indicadores {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+
+.indicadorEtiqueta {
+  order: 2;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--token-color-texto) 88%, transparent);
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column;
+}
+
+.indicadorValor {
+  order: 1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--token-espacio-2);
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h1) * 1.2);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--token-color-marca);
+}
+
+.indicadorPrefijo {
+  font-family: var(--token-font-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--token-color-acento);
+}
+
+/* ——— Aviso ——— */
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--token-espacio-4);
+  max-width: 48rem;
+  margin-top: var(--token-espacio-10);
+  padding: var(--token-espacio-5) var(--token-espacio-6);
+  border: 1px solid color-mix(in srgb, var(--token-color-aviso) 35%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.avisoIcono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--token-espacio-10);
+  height: var(--token-espacio-10);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--token-color-aviso) 14%, var(--token-color-superficie));
+  color: var(--token-color-aviso);
+}
+
+.avisoSvg {
+  width: var(--token-espacio-6);
+  height: var(--token-espacio-6);
+}
+
+.avisoTexto {
+  align-self: center;
+  line-height: 1.6;
+  color: var(--token-color-texto);
+}

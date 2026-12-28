@@ -1,0 +1,136 @@
+/**
+ * Foto de la tarjeta + lupa. La lente solo existe con mouse (`hover: hover` y puntero fino):
+ * en táctil queda oculta. Durante el movimiento solo cambian dos `transform` (los pone el
+ * componente); el resto es un fundido de `opacity` de 150 ms.
+ */
+
+.medio {
+  position: relative;
+}
+
+.lienzo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    var(--token-color-superficie),
+    color-mix(in srgb, var(--token-color-fondo-banda) 80%, var(--token-color-superficie)) 100%
+  );
+}
+
+/* En la tarjeta horizontal la celda se estira y la foto la llena. */
+@container (min-width: 36rem) {
+  .lienzo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+/* Arco suave detrás del envase: el mismo lenguaje del hero. */
+.arco {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 52%;
+  height: 80%;
+  translate: -50% 0;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 14%, transparent);
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+  background: color-mix(in srgb, var(--token-color-exito) 9%, transparent);
+  transition: translate calc(var(--token-movimiento-base) * 2) var(--token-curva-salida);
+}
+
+.imagen {
+  object-fit: contain;
+  padding: var(--token-espacio-3);
+  mix-blend-mode: multiply;
+}
+
+.sinImagen {
+  position: absolute;
+  inset: 0;
+  width: var(--token-espacio-12);
+  height: var(--token-espacio-12);
+  margin: auto;
+  fill: none;
+  stroke: color-mix(in srgb, var(--token-color-marca) 45%, transparent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ——— Lupa ——— */
+
+.lupa {
+  --aumento: 2.5;
+  --lado: 9rem;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  width: var(--lado);
+  height: var(--lado);
+  overflow: hidden;
+  border: 3px solid var(--token-color-superficie);
+  border-radius: 50%;
+  background: var(--token-color-superficie);
+  box-shadow:
+    var(--token-sombra-m),
+    0 0 0 1px color-mix(in srgb, var(--token-color-marca) 35%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  /* Fuera de la foto hasta que el puntero entra. */
+  transform: translate(-200%, -200%);
+  transition: opacity var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.lupa[data-visible="true"] {
+  opacity: 1;
+}
+
+/* Capa del tamaño de la foto × aumento (lo dimensiona el componente). */
+.interior {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform;
+}
+
+.imagenAmpliada {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* El mismo ajuste y relleno que la foto, escalados con el aumento: así coinciden punto a punto. */
+  padding: calc(var(--token-espacio-3) * var(--aumento));
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lienzo {
+    cursor: zoom-in;
+  }
+
+  .lupa {
+    display: block;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .medio:hover .arco {
+    translate: -50% calc(-1 * var(--token-espacio-2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arco,
+  .lupa {
+    transition: none;
+  }
+}

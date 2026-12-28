@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "playwright-report/**",
     "test-results/**",
+    // Skills de terceros (scripts .cjs que no son código de Grovelab).
+    ".agents/**",
   ]),
 ]);
 

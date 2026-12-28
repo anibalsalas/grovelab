@@ -1,0 +1,53 @@
+/*
+ * Insignia de estado de Pedidos (plan 07, F7). Dirección visual: docs/Panel de pedidos agrícolas-4.png.
+ * Los íconos son máscaras CSS (reloj, conversación, documento, visto y cruz); solo tokens `--token-*`.
+ */
+
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  padding: var(--token-espacio-1) var(--token-espacio-3);
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.insignia::before {
+  content: "";
+  flex: none;
+  inline-size: var(--token-espacio-4);
+  block-size: var(--token-espacio-4);
+  background: currentColor;
+  mask: var(--icono, none) center / contain no-repeat;
+}
+
+.nuevo {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  background: color-mix(in srgb, var(--token-color-aviso) 14%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-aviso) 70%, var(--token-color-texto));
+}
+
+.contactado {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E");
+  background: color-mix(in srgb, var(--token-color-marca) 16%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-marca) 70%, var(--token-color-texto));
+}
+
+.cotizado {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M9 13h7M9 17h7'/%3E%3C/svg%3E");
+  background: color-mix(in srgb, var(--token-color-bosque-accion) 14%, var(--token-color-superficie));
+  color: var(--token-color-bosque-accion);
+}
+
+.cerrado {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l3 3 5-6'/%3E%3C/svg%3E");
+  background: color-mix(in srgb, var(--token-color-exito) 14%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-exito) 85%, var(--token-color-texto));
+}
+
+.descartado {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9 9l6 6M15 9l-6 6'/%3E%3C/svg%3E");
+  background: color-mix(in srgb, var(--token-color-texto) 10%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-texto) 85%, var(--token-color-superficie));
+}

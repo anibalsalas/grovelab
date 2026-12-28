@@ -1,0 +1,197 @@
+/* Galería de la ficha. La foto de envase se muestra completa; el blanco de la foto se funde
+   con la caja (`multiply`). Movimiento: entrada con opacity/transform; sin él con
+   prefers-reduced-motion. Todo con var(--token-*). */
+
+.galeria {
+  display: grid;
+  gap: var(--token-espacio-3);
+}
+
+.principal {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 14%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  animation: foto-entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+.imagen {
+  object-fit: contain;
+  padding: var(--token-espacio-6);
+  mix-blend-mode: multiply;
+}
+
+.ampliar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--token-espacio-3);
+  margin-inline: auto;
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  border: 0;
+  border-radius: var(--token-radio-m);
+  background: color-mix(in srgb, var(--token-color-fondo) 88%, transparent);
+  padding: 0 var(--token-espacio-4);
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--token-color-texto);
+  cursor: zoom-in;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.ampliar:hover {
+  background: var(--token-color-fondo);
+}
+
+.ampliar svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.miniatura {
+  position: relative;
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 25%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  cursor: pointer;
+  transition:
+    border-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.miniatura .imagen {
+  padding: var(--token-espacio-1);
+}
+
+.miniatura:hover {
+  border-color: var(--token-color-marca);
+}
+
+.miniatura[aria-pressed="true"] {
+  border-color: var(--token-color-marca);
+  outline: 2px solid var(--token-color-marca);
+  outline-offset: 1px;
+}
+
+.miniatura:active {
+  transform: scale(0.95);
+}
+
+/* --- Zoom -------------------------------------------------------------------------- */
+
+.dialogo {
+  position: fixed;
+  inset: 0;
+  width: min(64rem, 100% - var(--token-espacio-6));
+  max-width: none;
+  max-height: calc(100dvh - var(--token-espacio-12));
+  margin: auto;
+  border: 0;
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  padding: 0;
+  color: var(--token-color-texto);
+  box-shadow: var(--token-sombra-m);
+}
+
+.dialogo[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100dvh - var(--token-espacio-12));
+  animation: foto-entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+.dialogo::backdrop {
+  background: color-mix(in srgb, var(--token-color-texto) 70%, transparent);
+}
+
+.barra {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--token-espacio-2);
+  padding: var(--token-espacio-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 14%, transparent);
+}
+
+.accion {
+  min-height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-fondo);
+  padding: 0 var(--token-espacio-4);
+  font: inherit;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  cursor: pointer;
+}
+
+.accion:hover {
+  border-color: var(--token-color-marca);
+}
+
+.lienzo {
+  overflow: auto;
+}
+
+/* El zoom cambia el tamaño del lienzo por acción de la persona (sin animar el ancho). */
+.zoom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+}
+
+.zoomActivo {
+  width: 220%;
+  height: 220%;
+}
+
+@keyframes foto-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto,
+  .dialogo[open] {
+    animation: none;
+  }
+
+  .ampliar,
+  .miniatura {
+    transition: none;
+  }
+
+  .miniatura:active {
+    transform: none;
+  }
+}

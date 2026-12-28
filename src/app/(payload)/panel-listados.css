@@ -1,0 +1,93 @@
+/**
+ * Título de los listados del panel con su ícono (plan 07, F5): un ícono por colección, tomado de las variables de
+ * panel-iconos.css (las mismas del menú lateral). Solo reviste el DOM de Payload; solo tokens `--token-*`.
+ */
+
+:is(
+    .collection-list--productos,
+    .collection-list--categorias,
+    .collection-list--cultivos,
+    .collection-list--plagas,
+    .collection-list--medios,
+    .collection-list--pedidos,
+    .collection-list--consultas,
+    .collection-list--zonas-comerciales,
+    .collection-list--noticias,
+    .collection-list--users
+  )
+  .list-header__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+}
+
+:is(
+    .collection-list--productos,
+    .collection-list--categorias,
+    .collection-list--cultivos,
+    .collection-list--plagas,
+    .collection-list--medios,
+    .collection-list--pedidos,
+    .collection-list--consultas,
+    .collection-list--zonas-comerciales,
+    .collection-list--noticias,
+    .collection-list--users
+  )
+  .list-header__title::before {
+  content: "";
+  flex: none;
+  inline-size: var(--token-espacio-8);
+  block-size: var(--token-espacio-8);
+  background: var(--token-color-bosque-accion);
+  mask: var(--icono-titulo) center / contain no-repeat;
+}
+
+.collection-list--productos {
+  --icono-titulo: var(--icono-productos);
+}
+
+.collection-list--categorias {
+  --icono-titulo: var(--icono-categorias);
+}
+
+.collection-list--cultivos {
+  --icono-titulo: var(--icono-cultivos);
+}
+
+.collection-list--plagas {
+  --icono-titulo: var(--icono-plagas);
+}
+
+.collection-list--medios {
+  --icono-titulo: var(--icono-medios);
+}
+
+.collection-list--pedidos {
+  --icono-titulo: var(--icono-pedidos);
+}
+
+.collection-list--consultas {
+  --icono-titulo: var(--icono-consultas);
+}
+
+.collection-list--zonas-comerciales {
+  --icono-titulo: var(--icono-zonas);
+}
+
+.collection-list--noticias {
+  --icono-titulo: var(--icono-noticias);
+}
+
+.collection-list--users {
+  --icono-titulo: var(--icono-usuarios);
+}
+
+/*
+ * Listado sin filas (plan 07, F5-T04): cuando el listado trae su propio mensaje (`EstadoVacioListado`,
+ * marcado con `data-estado-vacio`), se oculta el bloque nativo de Payload («No hay resultados. O bien ninguno
+ * existe…») y su botón «Crear nuevo», que el mensaje propio ya reemplaza. Sin `:has()` (navegadores muy
+ * viejos) se ven los dos mensajes: es feo pero nada se pierde.
+ */
+.collection-list:has([data-estado-vacio]) .no-results {
+  display: none;
+}

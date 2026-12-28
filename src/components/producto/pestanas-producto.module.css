@@ -1,0 +1,89 @@
+/* Pestañas de la ficha. La pestaña activa se marca con la línea «surco» del sitio
+   (token de grosor). Movimiento: el panel entra con opacity/transform al activarse. */
+
+.contenedor {
+  min-width: 0;
+}
+
+.lista {
+  display: flex;
+  gap: var(--token-espacio-1);
+  overflow-x: auto;
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 22%, transparent);
+  /* Si no caben en 360 px se desplazan por dentro, sin desplazar la página. */
+  scrollbar-width: thin;
+}
+
+.pestana {
+  position: relative;
+  flex: none;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  padding: 0 var(--token-espacio-4);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--token-color-texto) 75%, transparent);
+  cursor: pointer;
+  transition: color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.pestana::after {
+  content: "";
+  position: absolute;
+  inset-inline: var(--token-espacio-3);
+  bottom: -1px;
+  height: var(--token-grosor-surco);
+  background: var(--token-color-marca);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.pestana:hover {
+  color: var(--token-color-marca);
+}
+
+.pestana[aria-selected="true"] {
+  color: var(--token-color-marca);
+}
+
+.pestana[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.pestana:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: -2px;
+  border-radius: var(--token-radio-s);
+}
+
+.panel {
+  padding-top: var(--token-espacio-6);
+  animation: panel-entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+  border-radius: var(--token-radio-s);
+}
+
+@keyframes panel-entra {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pestana,
+  .pestana::after {
+    transition: none;
+  }
+
+  .panel {
+    animation: none;
+  }
+}

@@ -1,0 +1,320 @@
+/**
+ * Tarjeta compacta de «Nuestras soluciones» (Inicio). La foto y su lupa viven en
+ * `imagen-con-lupa.module.css`. Hover/foco con propiedades individuales (`translate`) para
+ * no competir con el `transform` de la aparición al desplazarse. Sin `transition: all`.
+ *
+ * Responde al ancho de su celda (`container-type` en el `li` de la rejilla): angosta, los
+ * controles se apilan; ancha en una sola columna (tablet vertical), pasa a horizontal con
+ * la foto a la izquierda para no crecer en alto.
+ */
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 16%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  box-shadow: var(--token-sombra-s);
+  transition:
+    translate var(--token-movimiento-base) var(--token-curva-salida),
+    border-color var(--token-movimiento-base) var(--token-curva-salida),
+    box-shadow var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@container (min-width: 36rem) {
+  .tarjeta {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .cuerpo {
+    justify-content: center;
+    border-top: 0;
+    border-left: 1px solid color-mix(in srgb, var(--token-color-marca) 12%, transparent);
+  }
+}
+
+/* «N unidades en tu pedido» sobre la foto: aparece al agregar, sin mover nada alrededor. */
+.enPedido {
+  position: absolute;
+  top: var(--token-espacio-2);
+  left: var(--token-espacio-2);
+  border-radius: 999px;
+  background: var(--token-color-marca);
+  padding: 0 var(--token-espacio-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  color: var(--token-color-fondo);
+  pointer-events: none;
+  animation: insignia-entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+@keyframes insignia-entra {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ——— Texto ——— */
+
+.cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--token-espacio-1);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 12%, transparent);
+  padding: var(--token-espacio-4);
+}
+
+.categoria {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.nombre {
+  margin: 0;
+  font-family: var(--token-font-titular);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-marca);
+}
+
+.enlaceNombre {
+  border-radius: var(--token-radio-s);
+  color: inherit;
+  text-decoration: none;
+}
+
+.enlaceNombre:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--token-espacio-1);
+}
+
+.resumen {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--token-color-texto) 85%, transparent);
+}
+
+/* ——— Controles de pedido ——— */
+
+.controles {
+  display: grid;
+  gap: var(--token-espacio-3);
+  /* Empuja los controles al fondo: los botones quedan alineados entre tarjetas de una fila. */
+  margin-top: auto;
+  padding-top: var(--token-espacio-2);
+}
+
+/* Cantidad y botón: en una fila si caben; si no, apilados. */
+.compra {
+  display: grid;
+  gap: var(--token-espacio-2);
+}
+
+@container (min-width: 20rem) {
+  .compra {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  /* En fila falta espacio para el icono: el texto basta y no se parte en dos líneas. */
+  .compra .icono {
+    display: none;
+  }
+}
+
+.agregar,
+.consultar {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--token-espacio-2);
+  border-radius: var(--token-radio-m);
+  padding: 0 var(--token-espacio-3);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    border-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    box-shadow var(--token-movimiento-rapido) var(--token-curva-salida),
+    scale var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.agregar {
+  border: 1px solid var(--token-color-marca);
+  background: var(--token-color-marca);
+  box-shadow: var(--token-sombra-s);
+  color: var(--token-color-fondo);
+}
+
+.agregar:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--token-color-marca) 88%, var(--token-color-texto));
+  box-shadow: var(--token-sombra-m);
+}
+
+.agregar:active:not(:disabled) {
+  scale: 0.98;
+}
+
+.agregar:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.agregar[data-agregado] {
+  border-color: var(--token-color-exito);
+  background: var(--token-color-exito);
+}
+
+.consultar {
+  border: 1px solid var(--token-color-marca);
+  background: var(--token-color-fondo);
+  color: var(--token-color-marca);
+}
+
+.consultar:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, var(--token-color-fondo));
+}
+
+/* Tarjeta horizontal: hay sitio de sobra, vuelve el icono. */
+@container (min-width: 36rem) {
+  .compra .icono {
+    display: block;
+  }
+}
+
+.agregar:focus-visible,
+.consultar:focus-visible,
+.detalles:focus-visible,
+.enlaceNombre:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+.icono {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* El visto entra con un pequeño «pop» (scale + opacity) al confirmar. */
+.iconoVisto {
+  stroke-width: 2.25;
+  animation: visto-entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+@keyframes visto-entra {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.error,
+.aviso {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.error {
+  color: var(--token-color-error);
+}
+
+.aviso {
+  color: var(--token-color-aviso);
+}
+
+.detalles {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  gap: var(--token-espacio-2);
+  align-self: flex-start;
+  border-radius: var(--token-radio-s);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--token-color-acento);
+  text-decoration: none;
+}
+
+.detalles:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--token-espacio-1);
+}
+
+.flecha {
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+/* ——— Hover y foco (solo con puntero fino y sin pedir menos movimiento) ——— */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tarjeta:hover,
+  .tarjeta:has(:focus-visible) {
+    translate: 0 calc(-1 * var(--token-espacio-1));
+    border-color: color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+    box-shadow: var(--token-sombra-m);
+  }
+
+  .detalles:hover .flecha {
+    translate: var(--token-espacio-1) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  .agregar,
+  .consultar,
+  .flecha {
+    transition: none;
+  }
+
+  .enPedido,
+  .iconoVisto {
+    animation: none;
+  }
+}

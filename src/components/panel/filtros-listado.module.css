@@ -1,0 +1,61 @@
+/*
+ * Filtros en línea de los listados del panel (Productos y Pedidos). Plan 07, F5 y F7.
+ * CSS Module compartido; solo tokens `--token-*`.
+ */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--token-espacio-4);
+  margin-block: var(--token-espacio-3) var(--token-espacio-5);
+  padding: var(--token-espacio-4);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-1);
+  min-inline-size: min(100%, 11rem);
+}
+
+.etiqueta {
+  font-weight: 600;
+}
+
+.select {
+  min-block-size: var(--token-espacio-11);
+  padding-inline: var(--token-espacio-3);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 50%, var(--token-color-superficie));
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  color: var(--token-color-texto);
+  font: inherit;
+}
+
+.limpiar {
+  min-block-size: var(--token-objetivo-tactil);
+  padding-inline: var(--token-espacio-2);
+  border: 0;
+  background: none;
+  color: var(--token-color-marca);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.contador {
+  margin: 0;
+  inline-size: 100%;
+  font-weight: 600;
+}
+
+@media (pointer: coarse) {
+  .select {
+    min-block-size: var(--token-objetivo-tactil);
+  }
+}

@@ -1,0 +1,144 @@
+/**
+ * Misión y visión. CSS Module: dos tratamientos, rejilla desfasada y microinteracción
+ * del icono (solo `transform`).
+ */
+
+.seccion {
+  padding-block: var(--token-espacio-16);
+  background: var(--token-color-fondo);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.5);
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-6);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--token-espacio-8);
+  }
+
+  /* Desfase: el segundo bloque baja y rompe la simetría. */
+  .rejilla > :nth-child(2n) {
+    margin-top: var(--token-espacio-16);
+  }
+}
+
+.bloque {
+  position: relative;
+  overflow: hidden;
+  padding: var(--token-espacio-8) var(--token-espacio-6);
+  border-radius: var(--token-radio-l);
+}
+
+@media (min-width: 40rem) {
+  .bloque {
+    padding: var(--token-espacio-12) var(--token-espacio-10);
+  }
+}
+
+.bloqueClaro {
+  background: var(--token-color-superficie);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+  border-top-left-radius: calc(var(--token-radio-l) * 8);
+}
+
+.bloqueMarca {
+  color: var(--token-color-fondo);
+  background: linear-gradient(
+    150deg,
+    var(--token-color-marca),
+    color-mix(in srgb, var(--token-color-marca) 60%, var(--token-color-texto))
+  );
+  border-bottom-right-radius: calc(var(--token-radio-l) * 8);
+}
+
+/* Arco de horizonte, muy tenue, en el bloque de marca. */
+.bloqueMarca::after {
+  content: "";
+  position: absolute;
+  right: -20%;
+  bottom: -55%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 18%, transparent);
+  pointer-events: none;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: var(--token-espacio-12);
+  height: var(--token-espacio-12);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--token-color-marca) 12%, transparent);
+  color: var(--token-color-marca);
+}
+
+.bloqueMarca .icono {
+  background: color-mix(in srgb, var(--token-color-fondo) 14%, transparent);
+  color: var(--token-color-fondo);
+}
+
+.iconoSvg {
+  width: var(--token-espacio-6);
+  height: var(--token-espacio-6);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bloque:hover .iconoSvg {
+    transform: rotate(-12deg) scale(1.08);
+  }
+}
+
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.bloqueMarca .rotulo {
+  color: color-mix(in srgb, var(--token-color-fondo) 85%, transparent);
+}
+
+.titulo {
+  margin-top: var(--token-espacio-6);
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h2);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-marca);
+}
+
+.bloqueMarca .titulo {
+  color: var(--token-color-fondo);
+}
+
+.texto {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--token-espacio-4);
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}

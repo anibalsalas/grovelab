@@ -1,0 +1,95 @@
+/*
+ * Detalle de un pedido en el panel (plan 07, F7). Dirección visual: panel «Detalle de solicitud» de
+ * docs/Panel de pedidos agrícolas-4.png. CSS Module; solo tokens `--token-*`.
+ */
+
+.soloLectores {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-3);
+}
+
+.rotulo {
+  margin: 0;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+  font-weight: 600;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--token-espacio-3);
+}
+
+.numero {
+  margin: 0;
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h2);
+  line-height: var(--token-interlineado-h2);
+  color: var(--token-color-bosque-accion);
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--token-espacio-4);
+  margin: 0;
+  padding-block-start: var(--token-espacio-3);
+  border-block-start: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+}
+
+.datos dt {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.datos dd {
+  margin: var(--token-espacio-1) 0 0;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.vacio {
+  margin: 0;
+  padding: var(--token-espacio-4);
+  border-radius: var(--token-radio-m);
+  background: color-mix(in srgb, var(--token-color-marca) 8%, var(--token-color-superficie));
+}
+
+.tablaEnvoltura {
+  overflow-x: auto;
+}
+
+.tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th {
+  padding: var(--token-espacio-3);
+  text-align: start;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+.tabla td {
+  padding: var(--token-espacio-3);
+  border-block-end: 1px solid color-mix(in srgb, var(--token-color-texto) 10%, transparent);
+}
+
+.tabla .derecha {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

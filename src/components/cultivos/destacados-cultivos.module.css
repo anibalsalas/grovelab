@@ -1,0 +1,19 @@
+/**
+ * Rejilla de cultivos destacados: una columna en celular, tres desde tablet.
+ * Elección de estilos: CSS Module junto al resto del bloque (la tarjeta trae el suyo).
+ */
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-5);
+  margin: var(--token-espacio-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--token-espacio-6);
+  }
+}

@@ -1,0 +1,161 @@
+/**
+ * Cierre de Servicios. CSS Module: franja en tinta del logo con la ruta del hero de fondo,
+ * selector de servicio (radios reales con aspecto de píldora) y botones.
+ * Texto crema sobre tinta ≈ 13:1; píldora elegida: tinta sobre crema ≈ 13:1.
+ */
+
+.seccion {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--token-espacio-16);
+  color: var(--token-color-fondo);
+  background:
+    radial-gradient(
+      ellipse 50% 80% at 100% 100%,
+      color-mix(in srgb, var(--token-color-marca) 40%, transparent),
+      transparent 70%
+    ),
+    var(--token-color-texto);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.5);
+  }
+}
+
+.ruta {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rutaTrazo {
+  stroke: color-mix(in srgb, var(--token-color-fondo) 14%, transparent);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.contenido {
+  display: grid;
+  gap: var(--token-espacio-10);
+}
+
+@media (min-width: 56rem) {
+  .contenido {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--token-espacio-16);
+  }
+}
+
+.titulo {
+  max-width: 16ch;
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h1) * 1.15);
+  font-weight: 700;
+  line-height: var(--token-interlineado-h1);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.bajada {
+  margin-top: var(--token-espacio-4);
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--token-color-fondo) 88%, transparent);
+}
+
+.panel {
+  display: grid;
+  gap: var(--token-espacio-4);
+  justify-items: start;
+  padding: var(--token-espacio-6);
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 22%, transparent);
+  border-radius: var(--token-radio-l);
+  background: color-mix(in srgb, var(--token-color-fondo) 7%, transparent);
+}
+
+/* ——— Selector ——— */
+
+.selector {
+  display: grid;
+  gap: var(--token-espacio-5);
+  justify-items: start;
+  width: 100%;
+}
+
+.grupo {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+}
+
+.leyenda {
+  margin-bottom: var(--token-espacio-3);
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--token-color-fondo) 88%, transparent);
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2);
+}
+
+.opcion {
+  position: relative;
+  display: inline-flex;
+}
+
+/* El radio real queda accesible pero oculto: la píldora es su etiqueta. */
+.radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--token-espacio-11);
+  padding: var(--token-espacio-2) var(--token-espacio-5);
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 45%, transparent);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  transition:
+    background-color var(--token-movimiento-base) var(--token-curva-salida),
+    color var(--token-movimiento-base) var(--token-curva-salida),
+    border-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.radio:hover + .etiqueta {
+  border-color: var(--token-color-fondo);
+}
+
+.radio:checked + .etiqueta {
+  border-color: var(--token-color-fondo);
+  background: var(--token-color-fondo);
+  color: var(--token-color-texto);
+}
+
+.radio:focus-visible + .etiqueta {
+  outline: 2px solid var(--token-color-fondo);
+  outline-offset: 2px;
+}

@@ -1,0 +1,102 @@
+/**
+ * Compromiso. CSS Module: foto a sangre con parallax (solo escritorio, lo decide
+ * ParallaxGsap) y panel sólido de marca. La foto se sobredimensiona en alto para que
+ * el desplazamiento nunca deje bordes vacíos.
+ */
+
+.seccion {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--token-color-fondo-banda);
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.capaFoto {
+  position: absolute;
+  inset: calc(-1 * var(--token-espacio-14)) 0;
+}
+
+.foto {
+  object-fit: cover;
+}
+
+.contenedor {
+  padding-block: var(--token-espacio-14);
+}
+
+.conFoto .contenedor {
+  padding-block: calc(var(--token-espacio-16) * 2.5) var(--token-espacio-14);
+}
+
+@media (min-width: 56rem) {
+  .conFoto .contenedor {
+    padding-block: calc(var(--token-espacio-16) * 2);
+  }
+}
+
+.panel {
+  max-width: 44rem;
+  padding: var(--token-espacio-8) var(--token-espacio-6);
+  border-radius: var(--token-radio-l);
+  border-top-left-radius: calc(var(--token-radio-l) * 8);
+  color: var(--token-color-fondo);
+  background: color-mix(in srgb, var(--token-color-marca) 60%, var(--token-color-texto));
+  box-shadow: var(--token-sombra-m);
+}
+
+@media (min-width: 40rem) {
+  .panel {
+    padding: var(--token-espacio-12) var(--token-espacio-12);
+  }
+}
+
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--token-color-fondo) 85%, transparent);
+}
+
+.titulo {
+  margin-top: var(--token-espacio-2);
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h2) * 1.2);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+}
+
+.texto {
+  margin-top: var(--token-espacio-5);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.cita {
+  position: relative;
+  margin-top: var(--token-espacio-8);
+  padding-top: var(--token-espacio-6);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-fondo) 25%, transparent);
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.cita::before {
+  content: "“";
+  display: block;
+  margin-bottom: calc(-1 * var(--token-espacio-4));
+  font-size: 3em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--token-color-acento) 55%, var(--token-color-fondo));
+}

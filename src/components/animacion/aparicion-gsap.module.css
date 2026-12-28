@@ -1,0 +1,22 @@
+/**
+ * Aparición escalonada con GSAP (ver aparicion-gsap.tsx).
+ *
+ * El contenido llega completo en el HTML. Mientras GSAP no ha tomado el control
+ * (`data-listo`), los elementos marcados con `data-aparece` se mantienen ocultos
+ * para que no haya un destello de contenido que luego desaparece y reaparece.
+ * Solo se oculta si hay JavaScript y la persona no pidió menos movimiento; y si
+ * GSAP nunca llega, un respaldo CSS revela todo a los 4 s.
+ */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .raiz:not([data-listo]) [data-aparece] {
+    opacity: 0;
+    animation: aparicion-segura 0s linear 4s forwards;
+  }
+}
+
+@keyframes aparicion-segura {
+  to {
+    opacity: 1;
+  }
+}

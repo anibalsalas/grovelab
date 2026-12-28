@@ -1,0 +1,28 @@
+# PostgreSQL local SOLO para desarrollo. Producción y la rama de pruebas siguen en Neon.
+#
+# Uso:
+#   docker compose --env-file .env.local up -d db
+#
+# La contraseña sale de GROVELAB_DB_PASSWORD (definida en .env.local, que no se sube a git).
+# Escucha solo en 127.0.0.1 y en el puerto 5434 para no chocar con otros PostgreSQL locales.
+services:
+  db:
+    image: postgres:16
+    container_name: grovelab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: grovelab
+      POSTGRES_PASSWORD: ${GROVELAB_DB_PASSWORD:?Define GROVELAB_DB_PASSWORD en .env.local}
+      POSTGRES_DB: grovelab
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - grovelab-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grovelab -d grovelab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  grovelab-pgdata:

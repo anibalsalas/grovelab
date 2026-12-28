@@ -1,0 +1,143 @@
+/**
+ * Escena «Del suelo a la cosecha». Misma gramática que el visual del hero:
+ * marco en arco, cielo cálido, tierra de tonos derivados de los tokens.
+ * El estado por defecto es la planta completa; GSAP la lleva «desde» cero.
+ */
+
+.escena {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--token-radio-l);
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 22%, var(--token-color-superficie));
+  box-shadow: var(--token-sombra-m);
+  background: var(--token-color-superficie);
+}
+
+@media (min-width: 56rem) {
+  .escena {
+    aspect-ratio: 5 / 6;
+    border-radius: 999px 999px var(--token-radio-l) var(--token-radio-l);
+  }
+}
+
+.cielo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--token-color-superficie) 0%,
+    color-mix(in srgb, var(--token-color-fondo-banda) 70%, var(--token-color-superficie)) 55%,
+    color-mix(in srgb, var(--token-color-fondo-banda) 90%, var(--token-color-exito)) 100%
+  );
+}
+
+/* Cielo dorado de la cosecha: aparece en la etapa 3. */
+.calido {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 10%,
+    color-mix(in srgb, var(--token-color-acento) 26%, transparent) 70%
+  );
+}
+
+.sol {
+  position: absolute;
+  top: 9%;
+  right: 14%;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 34%,
+    color-mix(in srgb, var(--token-color-acento) 30%, var(--token-color-superficie)),
+    color-mix(in srgb, var(--token-color-acento) 62%, var(--token-color-superficie)) 100%
+  );
+  box-shadow: 0 0 var(--token-espacio-12)
+    color-mix(in srgb, var(--token-color-acento) 34%, transparent);
+}
+
+.dibujo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.suelo {
+  fill: color-mix(in srgb, var(--token-color-acento) 38%, var(--token-color-texto));
+}
+
+.sueloAlto {
+  fill: color-mix(in srgb, var(--token-color-acento) 52%, var(--token-color-texto));
+}
+
+.piedras {
+  fill: color-mix(in srgb, var(--token-color-superficie) 18%, var(--token-color-acento));
+  opacity: 0.55;
+}
+
+.raices path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--token-color-superficie) 82%, var(--token-color-acento));
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.nutrientes circle {
+  fill: color-mix(in srgb, var(--token-color-exito) 55%, var(--token-color-superficie));
+}
+
+.semilla {
+  fill: color-mix(in srgb, var(--token-color-acento) 70%, var(--token-color-superficie));
+}
+
+.halo {
+  fill: none;
+  stroke: color-mix(in srgb, var(--token-color-exito) 55%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 9;
+}
+
+.tallo {
+  fill: none;
+  stroke: var(--token-color-marca);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hojaIzquierda {
+  fill: var(--token-color-exito);
+}
+
+.hojaDerecha {
+  fill: var(--token-color-marca);
+}
+
+.yema {
+  fill: color-mix(in srgb, var(--token-color-exito) 55%, var(--token-color-marca));
+}
+
+.ramas path {
+  fill: none;
+  stroke: var(--token-color-marca);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.frutos circle {
+  fill: color-mix(in srgb, var(--token-color-acento) 82%, var(--token-color-superficie));
+  stroke: color-mix(in srgb, var(--token-color-acento) 60%, var(--token-color-texto));
+  stroke-width: 1.5;
+}

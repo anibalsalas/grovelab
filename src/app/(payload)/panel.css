@@ -1,0 +1,387 @@
+/**
+ * Tema del panel de Payload con la identidad de Grovelab (plan 07, F2).
+ *
+ * Solo reasigna las variables que Payload 3.92 expone (escala `--color-base-*`,
+ * colores de estado, fuente, radios, foco y variables de botón). No toca la
+ * estructura ni el comportamiento del panel. Los valores salen de los tokens
+ * del sitio (src/styles/tokens.css): aquí no hay colores ni tamaños sueltos.
+ *
+ * Los estilos de Payload viven en `@layer payload-default`; estas reglas, sin
+ * capa, tienen prioridad sin `!important`. Al actualizar Payload, comprobar que
+ * estas variables sigan existiendo (node_modules/@payloadcms/ui/dist/scss).
+ *
+ * Tema claro fijo (`admin.theme: 'light'` en payload.config.ts): el sitio
+ * público no tiene tema oscuro (docs/DISENO.md).
+ */
+
+@import "../../styles/tokens.css";
+
+:root {
+  /*
+   * Escala neutra cálida: mezcla del texto del logo sobre la superficie crema.
+   * Los porcentajes imitan la curva de grises de Payload (base-500 ≈ gris medio)
+   * para conservar sus contrastes, pero con el matiz de Grovelab.
+   */
+  --color-base-0: var(--token-color-superficie);
+  --color-base-50: color-mix(in srgb, var(--token-color-texto) 5%, var(--token-color-superficie));
+  --color-base-100: color-mix(in srgb, var(--token-color-texto) 9%, var(--token-color-superficie));
+  --color-base-150: color-mix(in srgb, var(--token-color-texto) 16%, var(--token-color-superficie));
+  --color-base-200: color-mix(in srgb, var(--token-color-texto) 22%, var(--token-color-superficie));
+  --color-base-250: color-mix(in srgb, var(--token-color-texto) 28%, var(--token-color-superficie));
+  --color-base-300: color-mix(in srgb, var(--token-color-texto) 35%, var(--token-color-superficie));
+  --color-base-350: color-mix(in srgb, var(--token-color-texto) 41%, var(--token-color-superficie));
+  /*
+   * Desde 400 la curva se oscurece respecto a la de Payload: es el nivel que usa para
+   * texto secundario (descripciones, etiquetas de grupo, encabezados de tabla), que
+   * en su tema por defecto queda en ≈ 2,85:1. Con 68 % llega a ≥ 4,5:1 sobre el fondo.
+   */
+  --color-base-400: color-mix(in srgb, var(--token-color-texto) 68%, var(--token-color-superficie));
+  --color-base-450: color-mix(in srgb, var(--token-color-texto) 72%, var(--token-color-superficie));
+  --color-base-500: color-mix(in srgb, var(--token-color-texto) 76%, var(--token-color-superficie));
+  --color-base-550: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+  --color-base-600: color-mix(in srgb, var(--token-color-texto) 84%, var(--token-color-superficie));
+  --color-base-650: color-mix(in srgb, var(--token-color-texto) 88%, var(--token-color-superficie));
+  --color-base-700: color-mix(in srgb, var(--token-color-texto) 92%, var(--token-color-superficie));
+  --color-base-750: color-mix(in srgb, var(--token-color-texto) 96%, var(--token-color-superficie));
+  --color-base-800: var(--token-color-texto);
+  --color-base-850: var(--token-color-texto);
+  --color-base-900: var(--token-color-texto);
+  --color-base-950: var(--token-color-texto);
+  --color-base-1000: var(--token-color-texto);
+
+  /* Éxito y acentos de Payload (azules por defecto) pasan al verde de marca. */
+  --color-success-50: color-mix(in srgb, var(--token-color-marca) 8%, var(--token-color-superficie));
+  --color-success-100: color-mix(in srgb, var(--token-color-marca) 15%, var(--token-color-superficie));
+  --color-success-150: color-mix(in srgb, var(--token-color-marca) 25%, var(--token-color-superficie));
+  --color-success-200: color-mix(in srgb, var(--token-color-marca) 35%, var(--token-color-superficie));
+  --color-success-250: color-mix(in srgb, var(--token-color-marca) 45%, var(--token-color-superficie));
+  --color-success-300: color-mix(in srgb, var(--token-color-marca) 55%, var(--token-color-superficie));
+  --color-success-350: color-mix(in srgb, var(--token-color-marca) 65%, var(--token-color-superficie));
+  --color-success-400: color-mix(in srgb, var(--token-color-marca) 75%, var(--token-color-superficie));
+  --color-success-450: color-mix(in srgb, var(--token-color-marca) 88%, var(--token-color-superficie));
+  --color-success-500: var(--token-color-marca);
+  --color-success-550: color-mix(in srgb, var(--token-color-marca) 90%, var(--token-color-texto));
+  --color-success-600: color-mix(in srgb, var(--token-color-marca) 80%, var(--token-color-texto));
+  --color-success-650: color-mix(in srgb, var(--token-color-marca) 70%, var(--token-color-texto));
+  --color-success-700: color-mix(in srgb, var(--token-color-marca) 60%, var(--token-color-texto));
+  --color-success-750: color-mix(in srgb, var(--token-color-marca) 50%, var(--token-color-texto));
+  --color-success-800: color-mix(in srgb, var(--token-color-marca) 40%, var(--token-color-texto));
+  --color-success-850: color-mix(in srgb, var(--token-color-marca) 30%, var(--token-color-texto));
+  --color-success-900: color-mix(in srgb, var(--token-color-marca) 20%, var(--token-color-texto));
+  --color-success-950: color-mix(in srgb, var(--token-color-marca) 10%, var(--token-color-texto));
+
+  /* Error y aviso: mismos tokens que el sitio, con la escala clara y oscura derivada. */
+  --color-error-50: color-mix(in srgb, var(--token-color-error) 6%, var(--token-color-superficie));
+  --color-error-100: color-mix(in srgb, var(--token-color-error) 12%, var(--token-color-superficie));
+  --color-error-150: color-mix(in srgb, var(--token-color-error) 22%, var(--token-color-superficie));
+  --color-error-200: color-mix(in srgb, var(--token-color-error) 32%, var(--token-color-superficie));
+  --color-error-250: color-mix(in srgb, var(--token-color-error) 42%, var(--token-color-superficie));
+  --color-error-300: color-mix(in srgb, var(--token-color-error) 52%, var(--token-color-superficie));
+  --color-error-350: color-mix(in srgb, var(--token-color-error) 62%, var(--token-color-superficie));
+  --color-error-400: color-mix(in srgb, var(--token-color-error) 72%, var(--token-color-superficie));
+  --color-error-450: color-mix(in srgb, var(--token-color-error) 86%, var(--token-color-superficie));
+  --color-error-500: var(--token-color-error);
+  --color-error-550: color-mix(in srgb, var(--token-color-error) 90%, var(--token-color-texto));
+  --color-error-600: color-mix(in srgb, var(--token-color-error) 80%, var(--token-color-texto));
+  --color-error-650: color-mix(in srgb, var(--token-color-error) 70%, var(--token-color-texto));
+  --color-error-700: color-mix(in srgb, var(--token-color-error) 60%, var(--token-color-texto));
+  --color-error-750: color-mix(in srgb, var(--token-color-error) 50%, var(--token-color-texto));
+  --color-error-800: color-mix(in srgb, var(--token-color-error) 40%, var(--token-color-texto));
+  --color-error-850: color-mix(in srgb, var(--token-color-error) 30%, var(--token-color-texto));
+  --color-error-900: color-mix(in srgb, var(--token-color-error) 20%, var(--token-color-texto));
+  --color-error-950: color-mix(in srgb, var(--token-color-error) 10%, var(--token-color-texto));
+
+  --color-warning-50: color-mix(in srgb, var(--token-color-aviso) 6%, var(--token-color-superficie));
+  --color-warning-100: color-mix(in srgb, var(--token-color-aviso) 12%, var(--token-color-superficie));
+  --color-warning-150: color-mix(in srgb, var(--token-color-aviso) 22%, var(--token-color-superficie));
+  --color-warning-200: color-mix(in srgb, var(--token-color-aviso) 32%, var(--token-color-superficie));
+  --color-warning-250: color-mix(in srgb, var(--token-color-aviso) 42%, var(--token-color-superficie));
+  --color-warning-300: color-mix(in srgb, var(--token-color-aviso) 52%, var(--token-color-superficie));
+  --color-warning-350: color-mix(in srgb, var(--token-color-aviso) 62%, var(--token-color-superficie));
+  --color-warning-400: color-mix(in srgb, var(--token-color-aviso) 72%, var(--token-color-superficie));
+  --color-warning-450: color-mix(in srgb, var(--token-color-aviso) 86%, var(--token-color-superficie));
+  --color-warning-500: var(--token-color-aviso);
+  --color-warning-550: color-mix(in srgb, var(--token-color-aviso) 90%, var(--token-color-texto));
+  --color-warning-600: color-mix(in srgb, var(--token-color-aviso) 80%, var(--token-color-texto));
+  --color-warning-650: color-mix(in srgb, var(--token-color-aviso) 70%, var(--token-color-texto));
+  --color-warning-700: color-mix(in srgb, var(--token-color-aviso) 60%, var(--token-color-texto));
+  --color-warning-750: color-mix(in srgb, var(--token-color-aviso) 50%, var(--token-color-texto));
+  --color-warning-800: color-mix(in srgb, var(--token-color-aviso) 40%, var(--token-color-texto));
+  --color-warning-850: color-mix(in srgb, var(--token-color-aviso) 30%, var(--token-color-texto));
+  --color-warning-900: color-mix(in srgb, var(--token-color-aviso) 20%, var(--token-color-texto));
+  --color-warning-950: color-mix(in srgb, var(--token-color-aviso) 10%, var(--token-color-texto));
+
+  /* Fondo de la página del panel: el mismo del sitio; campos y tarjetas en superficie. */
+  --theme-bg: var(--token-color-fondo);
+  --theme-input-bg: var(--token-color-superficie);
+  --theme-overlay: color-mix(in srgb, var(--token-color-texto) 50%, transparent);
+
+  /* Tipografía y forma. Las variables --font-archivo-* las pone next/font en <html>. */
+  --font-body: var(--token-font-texto);
+  --style-radius-s: var(--token-radio-s);
+  --style-radius-m: var(--token-radio-m);
+  --style-radius-l: var(--token-radio-l);
+
+  /* Foco visible con el anillo del sitio (verde de marca). */
+  --accessibility-outline: var(--token-grosor-surco) solid var(--token-anillo-foco);
+  --accessibility-outline-offset: var(--token-grosor-surco);
+
+  color-scheme: light;
+}
+
+/* Fondo de la página del panel. Las pantallas de acceso tienen el suyo (acceso.css). */
+body {
+  background: var(--theme-bg);
+}
+
+/* Títulos de vista con la serif del sitio (tipografía dual); el resto en Inter. */
+h1 {
+  font-family: var(--token-font-titular);
+  font-weight: 700;
+}
+
+/* Acción principal (Guardar, Publicar, Crear) en verde profundo, como en los mockups. Deshabilitada sigue gris. */
+.btn--style-primary:not(.btn--disabled) {
+  --color: var(--token-color-superficie);
+  --bg-color: var(--token-color-bosque-accion);
+  --hover-bg: var(--token-color-bosque);
+  --hover-color: var(--token-color-superficie);
+}
+
+/* Encabezado de las tablas de los listados: verde pálido derivado de la marca. */
+.table thead th {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+  color: var(--token-color-texto);
+  font-weight: 600;
+}
+
+/* El enlace de cuenta de Payload (solo un ícono) se reemplaza por el menú de cuenta del encabezado (MenuCuenta). */
+.app-header__account {
+  display: none;
+}
+
+/* En celular las migas largas (p. ej. el correo en Mi cuenta) se recortan en vez de empujar el menú de cuenta fuera de la pantalla. */
+@media (max-width: 768px) {
+  .app-header__step-nav-wrapper {
+    flex: 1 1 0;
+    inline-size: auto;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .app-header__actions-wrapper {
+    flex: none;
+    margin-inline-end: 0;
+  }
+}
+
+/* Listados: celdas centradas verticalmente (hay filas con miniatura). */
+.table tbody td {
+  vertical-align: middle;
+}
+
+/* Encabezado de listados: título a la izquierda y «Crear» como acción principal a la derecha. */
+.list-header__title-and-actions {
+  justify-content: space-between;
+  align-items: center;
+  inline-size: 100%;
+}
+
+.list-header__title-actions .list-create-new-doc__create-new-button {
+  --bg-color: var(--token-color-bosque-accion);
+  --color: var(--token-color-superficie);
+  --hover-bg: var(--token-color-bosque);
+  --hover-color: var(--token-color-superficie);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--token-espacio-11);
+  padding-inline: var(--token-espacio-5);
+  font-weight: 600;
+}
+
+.list-header__title-actions .list-create-new-doc__create-new-button .btn__label::before {
+  content: "+\00a0";
+}
+
+/* Foco visible también en elementos que Payload no marca con su variable. */
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: var(--accessibility-outline);
+  outline-offset: var(--accessibility-outline-offset);
+}
+
+/*
+ * Objetivos táctiles de 44 px (regla del proyecto; WCAG 2.5.8 pide 24) solo con
+ * puntero táctil: en escritorio con ratón se conserva la densidad de Payload.
+ * Medido a 390 px: menú, migas, ordenar columnas, «Crear» y «Añadir fila» quedaban
+ * entre 16 y 35 px.
+ */
+@media (pointer: coarse) {
+  :where(
+      .nav__link,
+      .nav-group__toggle,
+      .nav__log-out,
+      .nav__mobile-close,
+      .app-header__mobile-nav-toggler,
+      .app-header__account,
+      .step-nav__home,
+      .btn,
+      .pill,
+      .popup-button,
+      .sort-column__button,
+      .dropdown-indicator,
+      .relationship-add-new__add-button,
+      .paginator__page,
+      .clickable-arrow,
+      .collapsible__toggle
+    ) {
+    min-block-size: var(--token-objetivo-tactil);
+    min-inline-size: var(--token-objetivo-tactil);
+  }
+
+  .list-header__title-actions .list-create-new-doc__create-new-button {
+    min-block-size: var(--token-objetivo-tactil);
+  }
+
+  /* Enlaces dentro de tablas y migas son en línea: se vuelven flex para que el alto aplique. */
+  :where(.table td a, .step-nav a, .step-nav__home) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--token-objetivo-tactil);
+    min-inline-size: var(--token-objetivo-tactil);
+  }
+
+  /* Campos de texto y buscador (medían 33–40 px). Las casillas de fila (20 px) cumplen */
+  /* la excepción de espaciado de WCAG 2.5.8 porque cada fila mide 44 px. */
+  :where(
+      .search-filter__input,
+      .field-type input:not([type="checkbox"], [type="radio"]),
+      .field-type select
+    ) {
+    min-block-size: var(--token-objetivo-tactil);
+  }
+}
+
+/*
+ * Microinteracciones del panel (plan 07, F8-T01): los controles nativos de Payload traen duraciones propias
+ * (hasta 500 ms en el fondo de los campos y 300 ms en el despliegue de «Columnas» y «Filtros»). Se unifican a
+ * `--token-movimiento-rapido` (150 ms), que es lo que declara el catálogo de `docs/DISENO.md`.
+ */
+:is(
+    .field-type input,
+    .field-type textarea,
+    .field-type select,
+    .search-filter__input,
+    .checkbox-input__input,
+    .relationship-add-new__add-button
+  ) {
+  transition-duration: var(--token-movimiento-rapido);
+}
+
+/*
+ * Despliegue de «Columnas» y «Filtros» (lo anima una librería con `transition` en línea) y avisos emergentes
+ * (400 ms de origen): solo se puede ganar con `!important`. Va dentro de `no-preference` a propósito: así no
+ * puede anular el respaldo de movimiento reducido, que también es `!important`.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .template-default .list-controls :is(.list-controls__columns, .list-controls__where),
+  :is(.payload-toast-container, .payload-toast-container *) {
+    transition-duration: var(--token-movimiento-rapido) !important;
+  }
+}
+
+/*
+ * Respaldo universal de «movimiento reducido». Va con `!important` a propósito: una regla más específica que
+ * declare su propia `transition` (un enlace, un selector desplegable de Payload, el despliegue de los filtros)
+ * le ganaría a una regla sin él y el elemento seguiría animándose (medido en F8-T01).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Accesibilidad del panel (plan 07, F8-T02). Corrige con CSS lo que Payload 3.92 deja sin resolver y que se midió con
+ * `axe-core` (WCAG 2.2 A y AA) y con un recorrido de teclado en las 6 resoluciones de R-26.
+ */
+
+/* Foco no tapado (WCAG 2.4.11): la barra de selección de los listados es `position: fixed` en el borde inferior; al
+   enfocar con el teclado, el navegador debe dejar la fila por encima de ella. */
+html {
+  scroll-padding-block-end: 4rem;
+}
+
+/* El menú en tableta y celular: Payload deja el botón «Abrir Menú» visible con `tabindex="-1"` y manda el foco del
+   teclado a su gemelo de 0×0 px, que no se ve (WCAG 2.4.7). Cuando el gemelo oculto tiene el foco, el anillo se
+   dibuja en el botón visible; al pulsar Intro el menú se abre igual. */
+body:has(.template-default__nav-toggler:focus-visible) .app-header__mobile-nav-toggler {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: -2px;
+  border-radius: var(--token-radio-m);
+}
+
+/* Selectores de Payload (react-select: relaciones, el selector de «Panel de control» de las migas): el foco lo recibe
+   un `<input>` de 0×0 px o uno de sus botones internos (flecha, «×»), así que el anillo va en la caja del selector. */
+.rs__control:has(:focus-visible) {
+  /* `!important`: la clase generada del selector de Payload ya trae `outline: 0 !important` (medido con CDP). */
+  outline: 2px solid var(--token-anillo-foco) !important;
+  outline-offset: 2px;
+}
+
+/* Tamaño mínimo de 24 px (WCAG 2.5.8) en las flechas de ordenar columnas (20×30 con ratón) y en el asa de reordenar
+   filas (20×20); con puntero táctil ya sube a 44 px (regla de más arriba). */
+.sort-column__button,
+.collapsible__drag {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+/*
+ * Botones que solo tienen un ícono y Payload deja sin nombre. Texto real recortado a 1 px (el patrón «solo para lectores
+ * de pantalla»): aparece en el árbol de accesibilidad de Chromium como nombre del botón. Se probó antes
+ * `content: "" / "texto"` y NO da nombre al botón (se midió con CDP), así que no se usa aquí.
+ */
+:is(
+    .clickable-arrow--left,
+    .clickable-arrow--right,
+    .popup-button:has(.doc-controls__dots),
+    .array-actions__button,
+    .collapsible__drag
+  )::after {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.clickable-arrow--left::after {
+  content: "Página anterior";
+}
+
+.clickable-arrow--right::after {
+  content: "Página siguiente";
+}
+
+.popup-button:has(.doc-controls__dots)::after {
+  content: "Más acciones del documento";
+}
+
+.array-actions__button::after {
+  content: "Acciones de la fila";
+}
+
+.collapsible__drag::after {
+  content: "Reordenar fila";
+}

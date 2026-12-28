@@ -1,0 +1,169 @@
+/**
+ * Línea de tiempo. CSS Module: eje, marcadores y alternancia izquierda/derecha.
+ * En celular el eje va a la izquierda y todos los hitos a la derecha.
+ */
+
+.seccion {
+  position: relative;
+  padding-block: var(--token-espacio-16);
+  background: var(--token-color-fondo-banda);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.75);
+  }
+}
+
+.encabezado {
+  max-width: 40rem;
+}
+
+@media (min-width: 56rem) {
+  .encabezado {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.titulo {
+  margin-top: var(--token-espacio-2);
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h2) * 1.2);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-marca);
+  text-wrap: balance;
+}
+
+.linea {
+  --eje-x: var(--token-espacio-3);
+  position: relative;
+  margin-top: var(--token-espacio-12);
+}
+
+@media (min-width: 56rem) {
+  .linea {
+    --eje-x: 50%;
+    margin-top: var(--token-espacio-16);
+  }
+}
+
+.eje {
+  position: absolute;
+  top: var(--token-espacio-2);
+  bottom: var(--token-espacio-2);
+  left: var(--eje-x);
+  width: var(--token-grosor-surco);
+  translate: -50% 0;
+  background: color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+  border-radius: 999px;
+}
+
+.progreso {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    var(--token-color-marca),
+    var(--token-color-acento)
+  );
+  transform-origin: 50% 0%;
+}
+
+.hitos {
+  display: grid;
+  gap: var(--token-espacio-12);
+}
+
+.hito {
+  position: relative;
+  padding-left: calc(var(--eje-x) + var(--token-espacio-8));
+}
+
+.punto {
+  position: absolute;
+  top: var(--token-espacio-2);
+  left: var(--eje-x);
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+  translate: -50% 0;
+  border-radius: 50%;
+  border: var(--token-grosor-surco) solid var(--token-color-marca);
+  background: var(--token-color-fondo);
+  box-shadow: 0 0 0 var(--token-espacio-2) var(--token-color-fondo-banda);
+}
+
+.hito:first-child .punto {
+  background: var(--token-color-marca);
+}
+
+.contenido {
+  max-width: 34rem;
+}
+
+@media (min-width: 56rem) {
+  .hitos {
+    gap: var(--token-espacio-14);
+  }
+
+  .hito {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-left: 0;
+  }
+
+  .hito:nth-child(odd) .contenido {
+    grid-column: 1;
+    justify-self: end;
+    padding-right: var(--token-espacio-14);
+    text-align: right;
+  }
+
+  .hito:nth-child(even) .contenido {
+    grid-column: 2;
+    padding-left: var(--token-espacio-14);
+  }
+}
+
+.marca {
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--token-color-acento);
+}
+
+.marcaAnio {
+  font-size: calc(var(--token-font-tamano-h1) * 1.5);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--token-color-marca);
+}
+
+.tituloHito {
+  margin-top: var(--token-espacio-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-texto);
+}
+
+.texto {
+  margin-top: var(--token-espacio-3);
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--token-color-texto) 90%, transparent);
+  text-wrap: pretty;
+}

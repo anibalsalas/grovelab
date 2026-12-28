@@ -1,0 +1,211 @@
+/**
+ * Tarjeta fotográfica de cultivo (catálogo y destacados).
+ * Elección de estilos: CSS Module — estados hover/focus entre elementos hermanos y un marco de
+ * proporción fija que evita saltos de diseño. Solo se anima `transform` y `opacity`.
+ * `content-visibility` deja sin pintar las tarjetas lejanas (47 en total).
+ */
+
+.tarjeta {
+  list-style: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 22rem;
+}
+
+.enlace {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 18%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  box-shadow: var(--token-sombra-s);
+  color: var(--token-color-texto);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    box-shadow var(--token-movimiento-base) var(--token-curva-salida),
+    border-color var(--token-movimiento-base) var(--token-curva-salida),
+    transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.enlace:hover {
+  border-color: color-mix(in srgb, var(--token-color-marca) 45%, transparent);
+  box-shadow: var(--token-sombra-m);
+}
+
+.enlace:focus-visible {
+  outline: 3px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+/* ——— Foto ——— */
+
+.marco {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--token-color-fondo-banda);
+}
+
+.foto {
+  object-fit: cover;
+  transition: transform 600ms var(--token-curva-salida);
+}
+
+.marcador {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    145deg,
+    var(--token-color-fondo-banda),
+    color-mix(in srgb, var(--token-color-marca) 18%, var(--token-color-fondo-banda))
+  );
+  color: color-mix(in srgb, var(--token-color-marca) 55%, transparent);
+}
+
+.hojaMarcador {
+  width: 28%;
+  height: 28%;
+}
+
+.velo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ——— Texto ——— */
+
+.cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--token-espacio-1);
+  padding: var(--token-espacio-4);
+}
+
+.nombre {
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-marca);
+}
+
+.conteo {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+  font-size: 0.875rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  margin-top: auto;
+  padding-top: var(--token-espacio-3);
+  color: var(--token-color-acento);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.icono {
+  flex: none;
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+/* ——— Destacada: más alta, texto sobre la foto ——— */
+
+.destacada .enlace {
+  position: relative;
+  min-height: 24rem;
+  border: 0;
+  background: var(--token-color-marca);
+}
+
+.destacada .marco {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.destacada .velo {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--token-color-texto) 88%, transparent) 0%,
+    color-mix(in srgb, var(--token-color-texto) 55%, transparent) 38%,
+    transparent 72%
+  );
+}
+
+.destacada .cuerpo {
+  position: relative;
+  z-index: 1;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding: var(--token-espacio-6);
+}
+
+.destacada .nombre,
+.destacada .conteo,
+.destacada .cta {
+  color: var(--token-color-fondo);
+}
+
+.destacada .nombre {
+  font-size: var(--token-font-tamano-h2);
+  line-height: var(--token-interlineado-h2);
+}
+
+.destacada .conteo {
+  color: color-mix(in srgb, var(--token-color-fondo) 92%, transparent);
+}
+
+.destacada .cta {
+  align-self: flex-start;
+  min-height: var(--token-espacio-11);
+  margin-top: var(--token-espacio-3);
+  padding: 0 var(--token-espacio-4);
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 70%, transparent);
+  border-radius: var(--token-radio-m);
+  background: color-mix(in srgb, var(--token-color-texto) 35%, transparent);
+}
+
+.destacada .marcador {
+  color: color-mix(in srgb, var(--token-color-fondo) 60%, transparent);
+}
+
+/* ——— Movimiento ——— */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .enlace:hover .foto,
+  .enlace:focus-visible .foto {
+    transform: scale(1.06);
+  }
+
+  .enlace:hover .icono,
+  .enlace:focus-visible .icono {
+    transform: translateX(var(--token-espacio-1));
+  }
+
+  .enlace:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enlace,
+  .foto,
+  .icono {
+    transition: none;
+  }
+}

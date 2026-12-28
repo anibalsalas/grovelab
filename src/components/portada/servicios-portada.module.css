@@ -1,0 +1,143 @@
+/**
+ * Servicios: composición editorial. Celular: encabezado y lista apilados, sin arcos.
+ * Pantalla ancha: encabezado a la izquierda, lista numerada a la derecha.
+ */
+
+.composicion {
+  display: grid;
+  gap: var(--token-espacio-8);
+}
+
+@media (min-width: 56rem) {
+  .composicion {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--token-espacio-16);
+    align-items: start;
+  }
+}
+
+.intro {
+  position: relative;
+}
+
+.accion {
+  margin-top: var(--token-espacio-6);
+}
+
+/* ——— Arcos decorativos (solo pantalla ancha) ——— */
+
+.arcos {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .arcos {
+    display: block;
+    position: relative;
+    height: 15rem;
+    margin-top: var(--token-espacio-10);
+    pointer-events: none;
+  }
+}
+
+.arcoGrande,
+.arcoMedio {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+}
+
+.arcoGrande {
+  width: 13rem;
+  height: 14rem;
+  background: color-mix(in srgb, var(--token-color-exito) 7%, transparent);
+}
+
+.arcoMedio {
+  left: var(--token-espacio-8);
+  width: 9rem;
+  height: 10rem;
+  border-color: color-mix(in srgb, var(--token-color-acento) 38%, transparent);
+}
+
+/* ——— Lista ——— */
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--token-espacio-5);
+  padding-block: var(--token-espacio-8);
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 20%, transparent);
+  transition: background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.fila:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 20%, transparent);
+}
+
+/* Línea «surco» que recorre el borde superior al pasar el puntero. */
+.fila::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: var(--token-grosor-surco);
+  border-radius: 999px;
+  background: var(--token-color-acento);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform calc(var(--token-movimiento-base) * 2) var(--token-curva-salida);
+}
+
+.numero {
+  min-width: var(--token-espacio-16);
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h1);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--token-color-marca) 32%, transparent);
+  transition: color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.contenido {
+  transition: translate var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fila:hover {
+    background: color-mix(in srgb, var(--token-color-superficie) 55%, transparent);
+  }
+
+  .fila:hover::before {
+    transform: scaleX(1);
+  }
+
+  .fila:hover .numero {
+    color: var(--token-color-acento);
+  }
+
+  .fila:hover .contenido {
+    translate: var(--token-espacio-2) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fila,
+  .fila::before,
+  .numero,
+  .contenido {
+    transition: none;
+  }
+}
