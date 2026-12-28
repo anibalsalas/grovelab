@@ -24,8 +24,9 @@ import {
 import { TablaDosis, type FilaDosis } from "@/components/ui/tabla-dosis";
 import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
 import { descripcionSeo, tituloSeo } from "@/lib/metadatos-seo.ts";
-import { medioPopulado } from "@/lib/medio-populado.ts";
+import { medioPopulado, primeraImagen } from "@/lib/medio-populado.ts";
 import { obtenerProductoPorSlug } from "@/lib/obtener-producto.ts";
+import { openGraphBase } from "@/lib/open-graph-base.ts";
 import { nombreTransicionProducto } from "@/lib/nombres-transicion.ts";
 import { resolverDestino } from "@/lib/pedido/destino.ts";
 import { PRESENTACION_A_CONSULTAR } from "@/lib/pedido/esquema.ts";
@@ -142,9 +143,13 @@ export async function generateMetadata({
       return nombre ? [nombre] : [];
     }),
   };
+  const foto = primeraImagen(producto.galeria);
   return {
     title: tituloSeo(datosSeo),
     description: descripcionSeo(datosSeo),
+    openGraph: foto?.url
+      ? { ...openGraphBase, images: [{ url: foto.url, alt: foto.alt?.trim() || producto.nombre }] }
+      : undefined,
   };
 }
 

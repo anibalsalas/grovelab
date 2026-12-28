@@ -9,8 +9,9 @@ import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
 import { obtenerCultivoPorSlug } from "@/lib/cultivos/obtener-cultivo-por-slug.ts";
 import { descripcionSeo, tituloSeo } from "@/lib/metadatos-seo.ts";
-import { primeraImagen } from "@/lib/medio-populado.ts";
+import { medioPopulado, primeraImagen } from "@/lib/medio-populado.ts";
 import { nombreTransicionCultivo } from "@/lib/nombres-transicion.ts";
+import { openGraphBase } from "@/lib/open-graph-base.ts";
 import { getPayloadClient } from "@/lib/payload-client";
 import { slugsPublicados } from "@/lib/slugs-publicados.ts";
 import listado from "@/styles/listado.module.css";
@@ -35,9 +36,13 @@ export async function generateMetadata({
     return { title: "Cultivo no encontrado" };
   }
   const datosSeo = { tipo: "cultivo" as const, nombre: cultivo.nombre, resumen: cultivo.resumen };
+  const foto = medioPopulado(cultivo.imagen);
   return {
     title: tituloSeo(datosSeo),
     description: descripcionSeo(datosSeo),
+    openGraph: foto?.url
+      ? { ...openGraphBase, images: [{ url: foto.url, alt: foto.alt?.trim() || cultivo.nombre }] }
+      : undefined,
   };
 }
 

@@ -5,6 +5,7 @@ import { SaltoContenido } from "@/components/layout/salto-contenido";
 import { CarritoGlobal } from "@/components/pedido/carrito-global";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { openGraphBase } from "@/lib/open-graph-base.ts";
 import { urlSitio } from "@/lib/url-sitio.ts";
 
 import { fuenteTexto, fuenteTitular } from "./fuentes";
@@ -23,10 +24,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "./",
   },
-  openGraph: {
-    locale: "es_PE",
-    type: "website",
-    siteName: "Grovelab",
+  openGraph: openGraphBase,
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
