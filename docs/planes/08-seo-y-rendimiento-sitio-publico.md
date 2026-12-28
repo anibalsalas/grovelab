@@ -1,6 +1,6 @@
 # Plan 08 — SEO y rendimiento del sitio público
 
-Estado (2026-12-27): **Fase 0, Fase 1 y Fase 2 hechas (squirrel 60→83/100 tras Fase 1; títulos, descripciones y Open Graph/Twitter reales en las ~60 fichas y las 8 páginas fijas); Fase 3 en adelante sin empezar.** Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
+Estado (2026-12-28): **Fase 0 a Fase 4 con código hecho (falta F3-T06, remedir); Fase 5 y 6 sin empezar.** Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
 
 Referencias: `AGENTS.md` (Cache Components desactivado por Payload 3.92.0; leer `node_modules/next/dist/docs/` antes de escribir código), `docs/DISENO.md`, `docs/planes/05-rendimiento.md` (páginas pregeneradas; Lighthouse previo), `docs/planes/07-modernizacion-panel-admin-uiux-rendimiento.md` §7.19 (la auditoría), informe completo `.tmp/auditoria/squirrel-2026-12-27-web-local.txt`.
 
@@ -128,6 +128,14 @@ Corregir por fases, de la más barata y de mayor efecto a la más costosa, **mid
 | F3-T05 | `images`: `formats: ["image/avif", "image/webp"]`, `deviceSizes` hasta 1600 (las fuentes llegan a 1568) y `minimumCacheTTL` de 7 días (un TTL largo no se puede invalidar si se reemplaza un archivo con el mismo nombre) | `next.config.ts` | AVIF servido a navegadores compatibles; el costo de CPU de la primera petición aceptable |
 | F3-T06 | Re-medir con el método de F0-T02 | — | Tabla «antes y después» de KB reales y LCP por página |
 
+**Resultado F3-T01 a F3-T05 (2026-12-28): código hecho y comiteado (5 commits), `lint`/`typecheck`/`test` en verde (296 pruebas).** **F3-T06 queda pendiente**: no se pudo levantar el servidor de producción para remedir porque el trabajo se hizo en un *worktree* aparte (ver nota operativa abajo) sin `.env.local`. Se mide en cuanto haya un servidor con datos reales disponible.
+
+- **F3-T01:** `TarjetaProducto` admite `carga`; en la ficha de cultivo, primera fila sin diferir, solo la primera tarjeta con prioridad alta.
+- **F3-T02:** galería de producto con `sizes="(min-width: 64rem) 32rem, 100vw"`.
+- **F3-T03:** nuevo `src/lib/sizes-tarjeta-producto.ts` (con pruebas) calcula el `sizes` real de una foto en `contain` a partir de su ancho/alto.
+- **F3-T04:** `priority`/`preload` reemplazados por `loading="eager"` + `fetchPriority` en `site-header.tsx`, `hero-servicios.tsx`, `hero-nosotros.tsx` y `hero-cultivos.tsx` (en este último, antes las 3 fotos del mosaico competían por prioridad alta; ahora solo la central, índice 1).
+- **F3-T05:** `next.config.ts` con `formats: ["image/avif", "image/webp"]`, `deviceSizes` recortado a un máximo de 1600 y `minimumCacheTTL` de 7 días. Confirmado con `curl -H "Accept: image/avif"`: sirve `Content-Type: image/avif` y `Cache-Control: ...max-age=604800`.
+
 ### Fase 4 — Accesibilidad y robustez (prioridad MEDIA)
 
 | ID | Tarea | Archivos | Criterio |
@@ -135,6 +143,10 @@ Corregir por fases, de la más barata y de mayor efecto a la más costosa, **mid
 | F4-T01 | `aria-labelledby={cultivo ? idTitulo : undefined}` en el `<dialog>` de `/cultivos` | `src/components/cultivos/consulta-cultivo.tsx:67` | squirrelscan ya no marca `duplicate-id-aria` ni `aria-dialog-name` |
 | F4-T02 | Nombre distinto en cada enlace «Fuente» y en cada licencia (texto `sr-only` con el nombre del cultivo) | `src/components/cultivos/creditos-fotos.tsx:46` | Ya no hay enlaces idénticos con destinos distintos |
 | F4-T03 | Documentar `th-has-data-cells` como falso positivo; no se cambia la semántica de cabecera de fila de `tabla-dosis.tsx` y `tabla-composicion.tsx` | este plan | Nota en el informe de cierre |
+
+**Resultado Fase 4 (2026-12-28): hecha.** F4-T01 y F4-T02 comiteados, `lint`/`typecheck`/`test` en verde. **F4-T03 (nota):** `th-has-data-cells` sigue siendo falso positivo — `tabla-dosis.tsx` y `tabla-composicion.tsx` ya usan `scope="col"` y `scope="row"` en sus cabeceras (confirmado en la auditoría de F0-T01, §«Sin impacto real o falso positivo»); no se cambió nada en esos archivos.
+
+**Nota operativa (2026-12-28): directorio de trabajo compartido.** A mitad de la Fase 3 se descubrió que el checkout compartido (`c:\Users\PC\Documents\GitHub\grovelab`) había cambiado a la rama `feat/banner-portada` (creada desde `feat/seo-sitio-publico` por otra sesión/el usuario, con 3 commits propios de un banner nuevo) sin que esta sesión lo pidiera; un primer commit de F3-T01 quedó mezclado ahí por error. Se corrigió con `git reset --soft` + `git stash push` de solo los archivos propios (sin tocar el trabajo del banner) y se continuó Fase 3 y 4 en un **git worktree** aparte (`git worktree add`) apuntando a `feat/seo-sitio-publico`, con su propio `npm ci` (un *junction* de `node_modules` no sirvió: Turbopack no lo resuelve). Lección: en un directorio de trabajo compartido con otra sesión activa, comprobar `git branch --show-current` antes de cada commit, no asumirlo.
 
 ### Fase 5 — Rendimiento del cliente (prioridad MEDIA; solo si la fase 3 no basta y con medición previa)
 
