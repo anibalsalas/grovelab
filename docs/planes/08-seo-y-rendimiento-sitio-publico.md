@@ -1,6 +1,6 @@
 # Plan 08 — SEO y rendimiento del sitio público
 
-Estado (2026-12-27): **Fase 0 y Fase 1 hechas (squirrel 60→83/100); Fase 2 en adelante sin empezar.** Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
+Estado (2026-12-27): **Fase 0, Fase 1 y Fase 2 hechas (squirrel 60→83/100 tras Fase 1; títulos, descripciones y Open Graph/Twitter reales en las ~60 fichas y las 8 páginas fijas); Fase 3 en adelante sin empezar.** Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
 
 Referencias: `AGENTS.md` (Cache Components desactivado por Payload 3.92.0; leer `node_modules/next/dist/docs/` antes de escribir código), `docs/DISENO.md`, `docs/planes/05-rendimiento.md` (páginas pregeneradas; Lighthouse previo), `docs/planes/07-modernizacion-panel-admin-uiux-rendimiento.md` §7.19 (la auditoría), informe completo `.tmp/auditoria/squirrel-2026-12-27-web-local.txt`.
 
