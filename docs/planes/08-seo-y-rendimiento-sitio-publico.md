@@ -1,6 +1,6 @@
 # Plan 08 — SEO y rendimiento del sitio público
 
-Estado (2026-12-27): **propuesta.** Todavía no se corrige nada. Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
+Estado (2026-12-27): **Fase 0 (línea base) hecha; Fase 1 en adelante sin empezar.** Todavía no se corrige nada en código. Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
 
 Referencias: `AGENTS.md` (Cache Components desactivado por Payload 3.92.0; leer `node_modules/next/dist/docs/` antes de escribir código), `docs/DISENO.md`, `docs/planes/05-rendimiento.md` (páginas pregeneradas; Lighthouse previo), `docs/planes/07-modernizacion-panel-admin-uiux-rendimiento.md` §7.19 (la auditoría), informe completo `.tmp/auditoria/squirrel-2026-12-27-web-local.txt`.
 
@@ -64,6 +64,27 @@ Corregir por fases, de la más barata y de mayor efecto a la más costosa, **mid
 | F0-T01 | `squirrel audit http://localhost:3000 --level full` sobre `build` + `start`, guardando el id | Informe base para `--diff` |
 | F0-T02 | Medir en navegador real (CDP): KB de imagen, `srcset` elegido y LCP en inicio, `/productos`, `/productos/koala`, `/productos/pk-65`, `/cultivos`, `/cultivos/aji`, `/nosotros` y `/servicios`; Lighthouse móvil, 3 corridas | Tabla «antes» |
 | F0-T03 | `curl` a una URL inexistente: ¿sirve el 404 de `(frontend)` (con enlaces) o el de Next por defecto? | Decide F1-T05 |
+
+**Resultado (2026-12-27), sobre `build` + `start` en esta PC (sin dependencias nuevas; Lighthouse se usó por `npx`, no se agregó a `package.json`):**
+
+- **F0-T01:** `squirrel audit --level full`, id `8054d700`, 120 páginas (el crawl por enlaces ya encuentra las páginas que el sitemap omite), **60/100 (D)**. Informe en `.tmp/auditoria/squirrel-2026-12-27-full-baseline-plan08.txt`. Confirma como error real `crawl/robots-txt` (sin robots.txt), `crawl/sitemap-coverage` (52 páginas fuera, 43 %) y como aviso `crawl/custom-404` (el 404 no enlaza de vuelta al sitio).
+- **F0-T03:** una URL inexistente sirve el **404 genérico de Next** (sin menú ni enlaces, título «This page could not be found.»), no el `not-found.tsx` de `(frontend)`. F1-T05 aplica.
+- **F0-T02:** Lighthouse 13.9.1 móvil (412×823, throttling simulado), 3 corridas por página, mediana. KB de imagen = bytes reales transferidos (red capturada por Lighthouse, no el `src` que lee squirrelscan).
+
+  | Página | Rendimiento | LCP | CLS | TBT | KB imagen (mediana) |
+  |---|---|---|---|---|---|
+  | Inicio | 72 | 1,43 s | 0 | 1795 ms | 108 |
+  | /productos | 91 | 2,00 s | 0 | 357 ms | 162 |
+  | /productos/koala | 86 | 2,79 s | 0 | 407 ms | 163 |
+  | /productos/pk-65 | 91 | 2,54 s | 0 | 276 ms | 161 |
+  | /cultivos | 90 | 2,13 s | 0,015 | 377 ms | 273 |
+  | /cultivos/aji | 90 | 2,92 s | 0 | 220 ms | 173 |
+  | /nosotros | 78 | 2,44 s | 0,016 | 628 ms | 175 |
+  | /servicios | 74 | 2,30 s | 0 | 1164 ms | 207 |
+
+  Formato real servido: toda fuente PNG/JPEG llega como `image/webp` (el optimizador de Next ya convierte); **ninguna sale en AVIF** (confirma F3-T05). Candidato de `srcset` más pesado por página (no el `src` plano que lee squirrelscan): Inicio `koala-1.png?w=750` 54 KB y `cuajado-1.png?w=750` 49 KB; /cultivos `arandano-2.jpeg?w=750` 78 KB, `palto-1.jpeg?w=750` 76 KB, `vid-1.jpeg?w=750` 73 KB; /nosotros y /servicios `cultivo-algodon.webp?w=750` 98 KB (la fuente ya es WebP, el optimizador no la reduce más).
+
+  JSON de las 24 corridas en `.tmp/lighthouse/*.json`; resumen agregado en `.tmp/lighthouse/resumen.json`. **Nota de método:** el TBT de 1,2–1,8 s en Inicio y Servicios es alto para un build de producción; antes de atribuirlo a una causa de código, repetir la medición en una máquina sin otra carga (el plan 07 ya vio ruido de TTFB por carga de esta PC). No se usó la extensión de Chrome: la red de Lighthouse (CDP real, perfil móvil) ya da bytes transferidos y URL resuelta por imagen.
 
 ### Fase 1 — Rastreo e indexación (prioridad ALTA, riesgo bajo)
 
