@@ -51,7 +51,9 @@ export function GaleriaProducto({ imagenes, nombre }: GaleriaProductoProps) {
             fill
             loading="eager"
             fetchPriority="high"
-            sizes="(min-width: 56rem) 40vw, 100vw"
+            // La columna real mide como máximo ~508 px (32rem): "40vw" pedía casi el doble
+            // entre 56 y 64rem y la foto salía borrosa (plan 08, F3-T02).
+            sizes="(min-width: 64rem) 32rem, 100vw"
             className={estilos.imagen}
           />
         </div>
