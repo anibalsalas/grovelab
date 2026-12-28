@@ -4,6 +4,7 @@ import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { EncabezadoSeccion } from "@/components/encabezado-seccion";
 import { CintaSeccion } from "@/components/layout/cinta-seccion";
 import { FranjaRespaldo } from "@/components/franja-respaldo";
+import { BannerPortada } from "@/components/portada/banner-portada";
 import { CtaAsesoria } from "@/components/portada/cta-asesoria";
 import { HistoriaCultivo } from "@/components/portada/historia-cultivo";
 import { ServiciosPortada } from "@/components/portada/servicios-portada";
@@ -11,16 +12,11 @@ import {
   SolucionesPortada,
   type SolucionPortada,
 } from "@/components/portada/soluciones-portada";
-import { VisualHero } from "@/components/portada/visual-hero";
 import { TarjetaVideo } from "@/components/tarjeta-video";
 import { UltimasNoticias } from "@/components/ultimas-noticias";
 import { BotonEnlace } from "@/components/ui/boton-enlace";
 import { TarjetaCultivo } from "@/components/ui/tarjeta-cultivo";
-import {
-  anchoContenedor,
-  clasesMainPortada,
-  idContenidoPrincipal,
-} from "@/lib/clases-sitio";
+import { clasesMainPortada, idContenidoPrincipal } from "@/lib/clases-sitio";
 import {
   certificacionesPublicadas,
   obtenerTextosSitioPublico,
@@ -173,57 +169,7 @@ export default async function HomePage() {
   return (
     <TransicionPagina>
       <main id={idContenidoPrincipal} className={clasesMainPortada}>
-        <CintaSeccion tono="neutra" contenedor={false}>
-          <section className={styles.hero} aria-labelledby="portada-titular">
-            <div className={styles.capaCampo} aria-hidden="true" />
-            <div className={styles.capaHoja} aria-hidden="true" />
-            <div className={`${anchoContenedor} ${styles.heroGrid}`}>
-              <div className={styles.contenidoHero}>
-                <p className={`${styles.etiquetaMarca} ${styles.entra}`}>
-                  Grovelab
-                </p>
-                <h1
-                  id="portada-titular"
-                  className={`${styles.entra} ${styles.orden1} mt-3 font-titular text-h1 font-bold leading-[var(--token-interlineado-h1)] tracking-tight text-marca`}
-                >
-                  {titular}
-                </h1>
-                <p
-                  className={`${styles.entra} ${styles.orden2} mt-5 max-w-prose font-texto text-lg font-normal leading-relaxed text-texto/85`}
-                >
-                  {subtitulo}
-                </p>
-                <div className={styles.acciones}>
-                  <BotonEnlace
-                    href={hayCultivos ? "/cultivos" : "/productos"}
-                    variante="primario"
-                    className={`${styles.cta} ${styles.entra} ${styles.orden3}`}
-                  >
-                    {hayCultivos ? "Ver cultivos" : "Ver productos"}
-                    <svg
-                      className={styles.flecha}
-                      viewBox="0 0 16 16"
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
-                  </BotonEnlace>
-                  <BotonEnlace
-                    href="/contacto"
-                    variante="secundario"
-                    className={`${styles.cta} ${styles.entra} ${styles.orden4}`}
-                  >
-                    Contactar
-                  </BotonEnlace>
-                </div>
-              </div>
-              <div className={styles.decoracionHero}>
-                <VisualHero />
-              </div>
-            </div>
-          </section>
-        </CintaSeccion>
+        <BannerPortada titular={titular} subtitulo={subtitulo} />
 
         <CintaSeccion tono="verde" borde="surco">
           <HistoriaCultivo
