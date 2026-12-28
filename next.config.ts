@@ -1,6 +1,8 @@
 import withPayload from "@payloadcms/next/withPayload";
 import type { NextConfig } from "next";
 
+import { RECUPERACION_POR_CORREO } from "./src/lib/acceso/recuperacion.ts";
+
 const nextConfig: NextConfig = {
   images: {
     // Solo entra en juego cuando BLOB_READ_WRITE_TOKEN está activo (ver payload.config.ts);
@@ -45,6 +47,11 @@ const esPistaDeTema = (cabecera: { key: string; value: string }) =>
 
 const config: NextConfig = {
   ...configuracionConPayload,
+  async redirects() {
+    // Sin proveedor de correo la recuperación no puede enviar nada: se lleva a la persona al acceso, que le dice
+    // qué hacer (plan 07, D18). Al configurar el correo, cambiar `RECUPERACION_POR_CORREO` a `true`.
+    return RECUPERACION_POR_CORREO ? [] : [{ source: "/admin/forgot", destination: "/admin/login", permanent: false }];
+  },
   async headers() {
     const reglas = (await cabecerasDePayload?.()) ?? [];
     return [
