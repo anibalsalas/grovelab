@@ -64,7 +64,9 @@ export function ConsultaCultivoProvider({ children }: { children: ReactNode }) {
       <dialog
         ref={dialogo}
         className={estilos.dialogo}
-        aria-labelledby={idTitulo}
+        // El <h2 id={idTitulo}> solo existe en el DOM cuando hay cultivo: apuntar ahí siempre
+        // dejaba el diálogo cerrado sin nombre accesible (plan 08, F4-T01).
+        aria-labelledby={cultivo ? idTitulo : undefined}
         onClose={() => setCultivo(null)}
         // Un clic sobre el propio <dialog> (no sobre su contenido) es un clic en el fondo.
         onClick={(evento) => {
