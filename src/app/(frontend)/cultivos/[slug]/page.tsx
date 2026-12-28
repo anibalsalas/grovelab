@@ -98,7 +98,7 @@ export default async function CultivoPage({ params }: PageProps) {
             />
           ) : (
             <ul className={`mt-6 ${listado.gridListado}`}>
-              {productosResult.docs.map((producto) => {
+              {productosResult.docs.map((producto, indice) => {
                 const categoria =
                   typeof producto.categoria === "object" && producto.categoria
                     ? producto.categoria.nombre
@@ -111,6 +111,9 @@ export default async function CultivoPage({ params }: PageProps) {
                       nombre={producto.nombre}
                       resumen={producto.resumen}
                       categoria={categoria}
+                      // Primera fila (hasta 3 columnas en escritorio) sin carga diferida; solo la
+                      // primera tarjeta sube su prioridad de descarga (candidata a LCP, plan 08 F3-T01).
+                      carga={indice === 0 ? "alta" : indice < 3 ? "inmediata" : undefined}
                       imagen={
                         medio
                           ? {

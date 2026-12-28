@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { NombreCompartido } from "@/components/animacion/nombre-compartido";
 import { nombreTransicionProducto } from "@/lib/nombres-transicion.ts";
+import { sizesTarjetaProducto } from "@/lib/sizes-tarjeta-producto.ts";
 import sitio from "@/styles/sitio.module.css";
 
 export type ImagenTarjeta = {
@@ -18,6 +19,11 @@ type TarjetaProductoProps = {
   resumen?: string | null;
   categoria?: string | null;
   imagen?: ImagenTarjeta | null;
+  /**
+   * Imágenes de la primera pantalla (LCP): `alta` también sube su prioridad de descarga;
+   * `inmediata` solo evita la carga diferida. Sin valor, carga diferida normal (plan 08, F3-T01).
+   */
+  carga?: "alta" | "inmediata";
 };
 
 export function TarjetaProducto({
@@ -26,6 +32,7 @@ export function TarjetaProducto({
   resumen,
   categoria,
   imagen,
+  carga,
 }: TarjetaProductoProps) {
   return (
     <Link href={`/productos/${slug}`} className={sitio.tarjetaPlana}>
@@ -37,8 +44,10 @@ export function TarjetaProducto({
             src={imagen.url}
             alt={imagen.alt?.trim() || nombre}
             fill
-            sizes="(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+            sizes={sizesTarjetaProducto(imagen.width, imagen.height)}
             className="object-contain p-4 mix-blend-multiply"
+            fetchPriority={carga === "alta" ? "high" : undefined}
+            loading={carga ? "eager" : undefined}
           />
         </div>
       ) : null}
