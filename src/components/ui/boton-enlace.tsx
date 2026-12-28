@@ -8,6 +8,8 @@ const variantes = {
     "inline-flex min-h-11 items-center rounded-m border border-marca bg-fondo/80 px-5 py-2 text-marca hover:bg-marca/5 focus-visible:rounded-m",
   sobreMarca:
     "inline-flex min-h-11 items-center rounded-m bg-fondo px-6 py-2 font-medium text-marca shadow-s hover:bg-fondo/90 focus-visible:rounded-m",
+  contornoClaro:
+    "inline-flex min-h-11 items-center rounded-m border-2 border-sobre-foto px-5 py-2 text-sobre-foto hover:bg-sobre-foto/10 focus-visible:rounded-m",
 } as const;
 
 type Variante = keyof typeof variantes;
