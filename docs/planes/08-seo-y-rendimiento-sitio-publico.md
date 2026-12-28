@@ -1,6 +1,6 @@
 # Plan 08 — SEO y rendimiento del sitio público
 
-Estado (2026-12-27): **Fase 0 (línea base) hecha; Fase 1 en adelante sin empezar.** Todavía no se corrige nada en código. Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
+Estado (2026-12-27): **Fase 0 y Fase 1 hechas (squirrel 60→83/100); Fase 2 en adelante sin empezar.** Este plan nace de la auditoría de `audit-website` (squirrelscan, solo informe) sobre la web nueva en local, que dio **61/100 (D)**, y de una exploración del código. Los hallazgos son del **sitio público**, no del panel, por eso no están en el plan 07.
 
 Referencias: `AGENTS.md` (Cache Components desactivado por Payload 3.92.0; leer `node_modules/next/dist/docs/` antes de escribir código), `docs/DISENO.md`, `docs/planes/05-rendimiento.md` (páginas pregeneradas; Lighthouse previo), `docs/planes/07-modernizacion-panel-admin-uiux-rendimiento.md` §7.19 (la auditoría), informe completo `.tmp/auditoria/squirrel-2026-12-27-web-local.txt`.
 
@@ -96,6 +96,15 @@ Corregir por fases, de la más barata y de mayor efecto a la más costosa, **mid
 | F1-T04 | `alternates: { canonical: "./" }` en el layout (canonical propio por página sin parámetros; las variantes `?categoria=` apuntan a `/productos`). Verificar en la guía local que `"./"` se resuelve así; si no, definirlo por página. **No** usar `generateMetadata({ searchParams })`: volvería dinámica la ruta y rompería la pregeneración del plan 05 | `src/app/(frontend)/layout.tsx` | `<link rel="canonical">` en cada página y `/productos?categoria=x` apunta a `/productos` |
 | F1-T05 | Según F0-T03: si una URL inexistente sirve el 404 de Next por defecto (sin enlaces), crear `global-not-found` o `app/not-found.tsx` con los enlaces de `(frontend)/not-found.tsx` | `src/app/...` | El 404 de una URL inexistente enlaza de vuelta al sitio |
 | F1-T06 | Prueba E2E nueva `e2e/seo.spec.ts` | `e2e/seo.spec.ts` | Robots 200, sitemap lista una ficha de producto y una de cultivo, canonical presente |
+
+**Resultado (2026-12-27): Fase 1 hecha, 6 commits (uno por tarea), `lint`/`typecheck`/`test`/`build` y `test:e2e` en verde.**
+
+- **F1-T01 a F1-T06:** verificados uno por uno como dice cada criterio (manifiesto del build, `curl`, conteo del sitemap, prueba unitaria de `url-sitio`, `<link rel="canonical">` real en 3 páginas y en `/productos?categoria=x`, 404 con enlaces). `global-not-found` hizo falta en vez de un simple `app/not-found.tsx`: el sitio y el panel son dos layouts raíz distintos ((frontend) y (payload)), tal como anticipa la guía local de Next para ese caso.
+- **`alternates.canonical: "./"` sí resuelve por página** (no solo contra `metadataBase`, que es lo que sugiere la tabla de «URL Composition» de la guía local a primera lectura): comprobado sirviendo `/`, `/nosotros` y `/cultivos/aji` y viendo un `href` distinto y propio en cada una.
+- **squirrel audit --level full, id `d64a1338`, cierre de Fase 1: 60/100 (D) → 83/100 (B)** (`--diff 8054d700`: 16 agregados, 155 quitados, 150 cambiados, **0 regresiones**, 2 mejoras). Se quitaron como esperado `crawl/robots-txt`, las ~52 filas de `crawl/sitemap-coverage` y `crawl/custom-404`, y las ~60 filas de `core/canonical` (`Missing canonical URL`). Informe completo en `.tmp/auditoria/squirrel-2026-12-27-diff-fase1.txt` (sin versionar).
+  - **Efecto esperado del canonical:** el crawl pasó de 120 a 60 páginas porque ahora reconoce las ~61 variantes `?categoria=` como duplicados de `/productos` («61 query-string variants counted with their canonical») en vez de indexarlas como páginas propias — exactamente lo que buscaba F1-T04.
+  - **Efecto secundario, no una regresión de código:** al no contarse ya esas variantes como páginas con sus propios enlaces salientes, 27 fichas de cultivo bajaron de 2 enlaces entrantes y ahora salen como `links/orphan-pages`. Es material para la Fase 5/6 (enlaces internos entre cultivos relacionados), no algo que corregir en esta fase.
+  - El ruido de TTFB (errores nuevos en varias fichas de cultivo) es la misma máquina de desarrollo cargada, no una regresión: ya anotado en la nota de método de F0-T02.
 
 ### Fase 2 — Títulos, descripciones y vista previa al compartir (prioridad ALTA)
 
