@@ -1,55 +1,7 @@
 /**
- * Buscador de la portada: encabezado a un lado, panel de filtros al otro.
+ * Campos y acciones de formulario compartidos (los usa el formulario de contacto).
  * Microinteracciones solo con CSS (color, borde, anillo de foco, flecha del botón).
  */
-
-.composicion {
-  display: grid;
-  gap: var(--token-espacio-8);
-  align-items: center;
-}
-
-@media (min-width: 56rem) {
-  .composicion {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: var(--token-espacio-14);
-  }
-
-  .sinIntro {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.intro {
-  position: relative;
-}
-
-.sinIntro .intro {
-  display: contents;
-}
-
-/* Lupa que termina en brote: decorativa, casi invisible. */
-.motivo {
-  display: none;
-  width: var(--token-espacio-16);
-  height: var(--token-espacio-16);
-  margin-top: var(--token-espacio-8);
-  fill: none;
-  stroke: color-mix(in srgb, var(--token-color-marca) 38%, transparent);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.motivo path:last-child {
-  fill: color-mix(in srgb, var(--token-color-exito) 18%, transparent);
-}
-
-@media (min-width: 56rem) {
-  .motivo {
-    display: block;
-  }
-}
 
 .panel {
   position: relative;

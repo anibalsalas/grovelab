@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 
-import { AparicionGsap } from "@/components/animacion/aparicion-gsap";
 import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { EncabezadoSeccion } from "@/components/encabezado-seccion";
 import { CintaSeccion } from "@/components/layout/cinta-seccion";
-import { FormularioBuscador } from "@/components/formulario-buscador";
 import { FranjaRespaldo } from "@/components/franja-respaldo";
 import { CtaAsesoria } from "@/components/portada/cta-asesoria";
 import { HistoriaCultivo } from "@/components/portada/historia-cultivo";
-import { ProductosDestacados } from "@/components/portada/productos-destacados";
 import { ServiciosPortada } from "@/components/portada/servicios-portada";
+import {
+  SolucionesPortada,
+  type SolucionPortada,
+} from "@/components/portada/soluciones-portada";
 import { VisualHero } from "@/components/portada/visual-hero";
 import { TarjetaVideo } from "@/components/tarjeta-video";
 import { UltimasNoticias } from "@/components/ultimas-noticias";
@@ -30,6 +31,9 @@ import { hayCultivosPublicados } from "@/lib/hay-cultivos-publicados.ts";
 import { hayZonasPublicadas } from "@/lib/hay-zonas-publicadas.ts";
 import { medioPopulado, primeraImagen } from "@/lib/medio-populado.ts";
 import { getPayloadClient } from "@/lib/payload-client";
+import { hayDestinoPedido } from "@/lib/pedido/hay-destino-pedido.ts";
+import { presentacionesParaPedido } from "@/lib/pedido/presentaciones.ts";
+import { enlaceWhatsAppInformacion } from "@/lib/url-contacto.ts";
 import sitio from "@/styles/sitio.module.css";
 
 import styles from "./portada.module.css";
@@ -67,30 +71,13 @@ export default async function HomePage() {
 
   const [
     textos,
-    cultivos,
-    plagas,
-    categorias,
     cultivosDestacados,
     productosDestacados,
     ultimasNoticias,
     hayCultivos,
+    pedidoActivo,
   ] = await Promise.all([
     obtenerTextosSitioPublico(),
-    payload.find({
-      overrideAccess: false,
-      collection: "cultivos",
-      limit: 200,
-      sort: "nombre",
-      depth: 0,
-    }),
-    payload.find({ overrideAccess: false, collection: "plagas", limit: 200, sort: "nombre", depth: 0 }),
-    payload.find({
-      overrideAccess: false,
-      collection: "categorias",
-      limit: 200,
-      sort: "orden",
-      depth: 0,
-    }),
     payload.find({
       overrideAccess: false,
       collection: "cultivos",
@@ -102,7 +89,8 @@ export default async function HomePage() {
     payload.find({
       overrideAccess: false,
       collection: "productos",
-      limit: 6,
+      // «Nuestras soluciones» muestra hasta 3, en una sola fila.
+      limit: 3,
       where: { destacado: { equals: true } },
       sort: "nombre",
       depth: 1,
@@ -115,6 +103,7 @@ export default async function HomePage() {
       depth: 0,
     }),
     hayCultivosPublicados(),
+    hayDestinoPedido(),
   ]);
   const hayZonas = await hayZonasPublicadas();
 
@@ -133,19 +122,6 @@ export default async function HomePage() {
       ? urlTestimonio
       : null;
 
-  const opcionesCultivos = cultivos.docs.map((c) => ({
-    slug: c.slug,
-    nombre: c.nombre,
-  }));
-  const opcionesPlagas = plagas.docs.map((p) => ({
-    slug: p.slug,
-    nombre: p.nombre,
-  }));
-  const opcionesCategorias = categorias.docs.map((c) => ({
-    slug: c.slug,
-    nombre: c.nombre,
-  }));
-
   const noticiasPortada = ultimasNoticias.docs.map((noticia) => ({
     slug: noticia.slug,
     titulo: noticia.titulo,
@@ -153,22 +129,43 @@ export default async function HomePage() {
     resumen: noticia.resumen,
   }));
 
-  const productosPortada = productosDestacados.docs.map((producto) => {
-    const medio = primeraImagen(producto.galeria);
-    return {
-      slug: producto.slug,
-      nombre: producto.nombre,
-      resumen: producto.resumen,
-      imagen: medio
-        ? {
-            url: medio.url ?? "",
-            alt: medio.alt,
-            width: medio.width,
-            height: medio.height,
-          }
-        : null,
-    };
-  });
+  // Solo productos publicados y destacados en el panel (el acceso público ya filtra el
+  // estado). «Admite pedido» y el destino de WhatsApp deciden entre agregar o consultar.
+  const solucionesPortada: SolucionPortada[] = productosDestacados.docs.map(
+    (producto) => {
+      const medio = primeraImagen(producto.galeria);
+      const categoria =
+        typeof producto.categoria === "object" ? producto.categoria : null;
+      const puedePedir = pedidoActivo && producto.admitePedido !== false;
+      const whatsapp = enlaceWhatsAppInformacion(producto.nombre);
+      return {
+        slug: producto.slug,
+        nombre: producto.nombre,
+        categoria: categoria?.nombre,
+        resumen: producto.resumen,
+        imagen: medio
+          ? {
+              url: medio.url ?? "",
+              alt: medio.alt,
+              width: medio.width,
+              height: medio.height,
+            }
+          : null,
+        acceso: puedePedir
+          ? {
+              tipo: "pedido",
+              presentaciones: presentacionesParaPedido(producto.presentaciones),
+            }
+          : {
+              tipo: "consulta",
+              href:
+                whatsapp ??
+                `/contacto?producto=${encodeURIComponent(producto.nombre)}`,
+              externo: whatsapp !== null,
+            },
+      };
+    },
+  );
 
   const hayDestacados =
     cultivosDestacados.docs.length > 0 || productosDestacados.docs.length > 0;
@@ -242,18 +239,11 @@ export default async function HomePage() {
           />
         </CintaSeccion>
 
-        <CintaSeccion tono="crema" borde="surco">
-          <section aria-labelledby="buscador-titulo">
-            <AparicionGsap>
-              <FormularioBuscador
-                cultivos={opcionesCultivos}
-                plagas={opcionesPlagas}
-                categorias={opcionesCategorias}
-                mostrarEnlaceCultivos={hayCultivos}
-              />
-            </AparicionGsap>
-          </section>
-        </CintaSeccion>
+        {solucionesPortada.length > 0 ? (
+          <CintaSeccion tono="crema" borde="surco">
+            <SolucionesPortada soluciones={solucionesPortada} />
+          </CintaSeccion>
+        ) : null}
 
         {!hayDestacados ? (
           <CintaSeccion tono="neutra" borde="surco">
@@ -328,12 +318,6 @@ export default async function HomePage() {
                 })}
               </ul>
             </section>
-          </CintaSeccion>
-        ) : null}
-
-        {productosPortada.length > 0 ? (
-          <CintaSeccion tono="crema" borde="surco">
-            <ProductosDestacados productos={productosPortada} />
           </CintaSeccion>
         ) : null}
 
