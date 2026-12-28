@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   },
   description:
     "Productos formulados para el sector agrícola. Catálogo por cultivo y asesoría técnica.",
+  alternates: {
+    canonical: "./",
+  },
   openGraph: {
     locale: "es_PE",
     type: "website",
