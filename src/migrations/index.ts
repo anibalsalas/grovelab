@@ -11,6 +11,7 @@ import * as migration_20261127_012239_imagenes_y_pdf from './20261127_012239_ima
 import * as migration_20261127_170042_admite_pedido from './20261127_170042_admite_pedido';
 import * as migration_20261127_170355_zonas_comerciales from './20261127_170355_zonas_comerciales';
 import * as migration_20261127_174858_pedidos_y_rol_ventas from './20261127_174858_pedidos_y_rol_ventas';
+import * as migration_20261220_213912_miniaturas_medios from './20261220_213912_miniaturas_medios';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261127_174858_pedidos_y_rol_ventas.up,
     down: migration_20261127_174858_pedidos_y_rol_ventas.down,
-    name: '20261127_174858_pedidos_y_rol_ventas'
+    name: '20261127_174858_pedidos_y_rol_ventas',
+  },
+  {
+    up: migration_20261220_213912_miniaturas_medios.up,
+    down: migration_20261220_213912_miniaturas_medios.down,
+    name: '20261220_213912_miniaturas_medios'
   },
 ];

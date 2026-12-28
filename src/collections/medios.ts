@@ -62,6 +62,18 @@ export const Medios: CollectionConfig = {
     mimeTypes: [...TIPOS_PERMITIDOS],
     // Sin recorte del lado del servidor por URL externa: reduce superficie de ataque (SSRF) sin quitarle nada al editor, que sigue subiendo el archivo directo.
     pasteURL: false,
+    // Miniatura cuadrada para el listado y los selectores del panel: evita cargar la foto original (hasta 10 MB) para mostrar 64 px.
+    // Los archivos subidos antes de este cambio no la tienen: la celda del listado usa la original como respaldo.
+    imageSizes: [
+      {
+        name: "miniatura",
+        width: 200,
+        height: 200,
+        position: "centre",
+        formatOptions: { format: "webp", options: { quality: 80 } },
+      },
+    ],
+    adminThumbnail: "miniatura",
   },
   hooks: {
     ...hooksRevalidar,

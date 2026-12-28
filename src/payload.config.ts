@@ -6,6 +6,7 @@ import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { es } from "@payloadcms/translations/languages/es";
 import { buildConfig } from "payload";
+import sharp from "sharp";
 
 import { Categorias } from "./collections/categorias.ts";
 import { Consultas } from "./collections/consultas.ts";
@@ -55,6 +56,8 @@ export default buildConfig({
       token: process.env.BLOB_READ_WRITE_TOKEN ?? "",
     }),
   ],
+  // Necesario para generar la miniatura de Medios (`imageSizes`).
+  sharp,
   secret: process.env.PAYLOAD_SECRET ?? "",
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
