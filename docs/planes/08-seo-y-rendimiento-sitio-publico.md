@@ -115,6 +115,8 @@ Corregir por fases, de la más barata y de mayor efecto a la más costosa, **mid
 | F2-T03 | Reescribir los textos fijos: Inicio (79 caracteres), Productos (35), Cultivos (91), Nosotros, Contacto (20), Noticias (22), Privacidad y Servicios | `page.tsx` de cada ruta | **Textos aprobados por Grovelab (`POR CONFIRMAR`)**; se entregan como borrador |
 | F2-T04 | Open Graph y Twitter: `twitter: summary_large_image` y `openGraph` completos en el layout; imagen OG por defecto con `opengraph-image.tsx` (`next/og`, sin dependencias nuevas); en producto y cultivo, la primera imagen real (`primeraImagen` y `medioPopulado` de `src/lib/medio-populado.ts`; cultivos hoy consulta con `depth: 0`). Si una página define `openGraph`, reemplaza al del layout | layout, `opengraph-image.tsx`, fichas | Cada página trae `og:image`, `og:description` y `twitter:card` |
 
+**Resultado F2-T03 (2026-12-27): hecho y publicado.** El usuario aprobó en el chat los 8 textos (título ≥30, descripción 120–160, con categorías y cultivos reales, sin dosis ni cifras inventadas) y pidió implementarlos directo, sin dejarlos como borrador separado. Un commit, `lint`/`typecheck`/`test`/`build` en verde. Verificado en vivo con `curl` en 6 de las 8 rutas; en Privacidad no se pudo ver el cambio porque esta base local no tiene texto de política publicado (la página llama `notFound()` antes de usar su propia metadata, igual que antes del cambio); en Nosotros y Servicios solo se tocó el texto de respaldo (sin tocar el dato real del panel, que ya está lleno en esta base y sigue mandando). F2-T01, F2-T02 y F2-T04 siguen sin empezar.
+
 ### Fase 3 — Imágenes y LCP (prioridad ALTA/MEDIA; la mayor ganancia de peso)
 
 | ID | Tarea | Archivos | Criterio |
