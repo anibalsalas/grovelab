@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
         hostname: "*.public.blob.vercel-storage.com",
       },
     ],
+    // AVIF primero, WebP de respaldo para navegadores sin soporte (plan 08, F3-T05).
+    formats: ["image/avif", "image/webp"],
+    // Las fuentes de producto llegan como máximo a 1568 px: los tamaños por encima de 1600
+    // del valor por defecto (1920, 2048, 3840) nunca mejoran nada y solo piden más bytes.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
+    // 7 días (el valor por defecto es 4 horas): un TTL más largo (31 días, por ejemplo) no se
+    // puede invalidar si se reemplaza un archivo con el mismo nombre (subir uno con otro nombre).
+    minimumCacheTTL: 60 * 60 * 24 * 7,
   },
   turbopack: {
     rules: {
