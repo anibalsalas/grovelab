@@ -233,12 +233,14 @@ describe("mensaje de WhatsApp", () => {
     });
     expect(mensaje).toBe(
       [
-        "Hola, quiero cotizar este pedido (N.º 0123):",
+        "Hola Grovelab, quiero cotizar este pedido (N.º 0123):",
         "• KOALA — 1 L × 2",
         "• NOT FLY — A consultar con el asesor × 1",
+        "Total: 3 unidades",
         "Nombre: Rosa",
         "Zona: Costa norte · Ciudad: Piura",
         "Cultivo: Palto · 12 ha",
+        "Por favor, confírmenme precio y disponibilidad.",
       ].join("\n"),
     );
   });
@@ -248,8 +250,42 @@ describe("mensaje de WhatsApp", () => {
       items: [{ nombre: "PK 65", presentacion: "1 L", cantidad: 10 }],
     });
     expect(mensaje).toBe(
-      "Hola, quiero cotizar este pedido:\n• PK 65 — 1 L × 10",
+      [
+        "Hola Grovelab, quiero cotizar este pedido:",
+        "• PK 65 — 1 L × 10",
+        "Total: 10 unidades",
+        "Por favor, confírmenme precio y disponibilidad.",
+      ].join("\n"),
     );
+  });
+
+  it("agrupa las presentaciones del mismo producto y suma el total de unidades", () => {
+    const mensaje = construirMensaje({
+      items: [
+        { nombre: "KOALA", presentacion: "1 L", cantidad: 2 },
+        { nombre: "PK 65", presentacion: "1 L", cantidad: 10 },
+        { nombre: "KOALA", presentacion: "5 L", cantidad: 1 },
+      ],
+    });
+    expect(mensaje).toBe(
+      [
+        "Hola Grovelab, quiero cotizar este pedido:",
+        "• KOALA",
+        "  - 1 L × 2",
+        "  - 5 L × 1",
+        "• PK 65 — 1 L × 10",
+        "Total: 13 unidades",
+        "Por favor, confírmenme precio y disponibilidad.",
+      ].join("\n"),
+    );
+  });
+
+  it("el total usa singular con una sola unidad", () => {
+    expect(
+      construirMensaje({
+        items: [{ nombre: "KOALA", presentacion: "1 L", cantidad: 1 }],
+      }),
+    ).toContain("Total: 1 unidad\n");
   });
 
   it("lo que pasa al URL va codificado, también con tildes y emojis", () => {

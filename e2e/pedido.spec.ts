@@ -42,8 +42,8 @@ test.describe("Mi pedido: ficha y cabecera", () => {
   }) => {
     await abrirPrimeraFicha(page);
 
-    // Sin productos, el contador de la cabecera no aparece.
-    await expect(page.getByRole("link", { name: /^Mi pedido,/ })).toHaveCount(0);
+    // Sin productos, el botón de la cabecera sigue ahí, marcado como vacío.
+    await expect(page.getByRole("button", { name: "Mi pedido, vacío" })).toBeVisible();
 
     const radios = page.getByRole("radio");
     await radios.first().check();
@@ -54,12 +54,12 @@ test.describe("Mi pedido: ficha y cabecera", () => {
       /Agregaste .* × 2\./,
     );
     await expect(
-      page.getByRole("link", { name: "Mi pedido, 1 producto" }),
+      page.getByRole("button", { name: "Mi pedido, 2 unidades" }),
     ).toBeVisible();
 
     await page.reload();
     await expect(
-      page.getByRole("link", { name: "Mi pedido, 1 producto" }),
+      page.getByRole("button", { name: "Mi pedido, 2 unidades" }),
     ).toBeVisible();
   });
 
@@ -74,7 +74,7 @@ test.describe("Mi pedido: ficha y cabecera", () => {
     await agregar.click();
 
     await expect(
-      page.getByRole("link", { name: "Mi pedido, 1 producto" }),
+      page.getByRole("button", { name: "Mi pedido, 2 unidades" }),
     ).toBeVisible();
     const guardado = await page.evaluate(() =>
       window.localStorage.getItem("grovelab.pedido.v1"),
@@ -105,7 +105,7 @@ test.describe("Mi pedido: ficha y cabecera", () => {
 
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
     await expect(
-      page.getByRole("link", { name: "Mi pedido, 1 producto" }),
+      page.getByRole("button", { name: "Mi pedido, 1 unidad" }),
     ).toBeVisible();
     const filas = await filasGuardadas(page);
     expect(filas).toHaveLength(1);
@@ -135,7 +135,7 @@ test.describe("Mi pedido: ficha y cabecera", () => {
 
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
     await expect(
-      page.getByRole("link", { name: "Mi pedido, 1 producto" }),
+      page.getByRole("button", { name: "Mi pedido, 9999 unidades" }),
     ).toBeVisible();
     const filas = await filasGuardadas(page);
     expect(filas).toHaveLength(1);
@@ -149,7 +149,7 @@ test.describe("Mi pedido: ficha y cabecera", () => {
       window.localStorage.setItem("grovelab.pedido.v1", "{no es json");
     });
     await page.goto("/productos");
-    await expect(page.getByRole("link", { name: /^Mi pedido,/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Mi pedido, vacío" })).toBeVisible();
   });
 });
 
@@ -158,8 +158,8 @@ async function agregarYRevisar(page: Page) {
   await abrirPrimeraFicha(page);
   await page.getByRole("radio").first().check();
   await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
-  await page.getByRole("link", { name: /^Revisar mi pedido/ }).click();
-  await expect(page).toHaveURL(/\/pedido$/);
+  // «Revisar mi pedido» abre el carrito lateral; la lista completa sigue en /pedido.
+  await page.goto("/pedido");
   await expect(page.getByRole("list", { name: "Productos de mi pedido" })).toBeVisible();
 }
 
@@ -231,7 +231,7 @@ test.describe("/pedido: lista editable", () => {
     await expect(
       page.getByRole("heading", { name: "Tu pedido está vacío" }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: /^Mi pedido,/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Mi pedido, vacío" })).toBeVisible();
   });
 
   test("vaciar pide confirmación y se puede cancelar", async ({ page }) => {
@@ -268,8 +268,7 @@ test.describe("/pedido: envío por WhatsApp", () => {
 
     // Acción 1: agregar. Acción 2: revisar. Acción 3: enviar (en la misma pantalla del formulario).
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
-    await page.getByRole("link", { name: /^Revisar mi pedido/ }).click();
-    await expect(page).toHaveURL(/\/pedido$/);
+    await page.goto("/pedido");
     await page.getByRole("list", { name: "Productos de mi pedido" }).waitFor();
     await page.waitForTimeout(ESPERA_ANTIABUSO_MS);
 
@@ -282,10 +281,11 @@ test.describe("/pedido: envío por WhatsApp", () => {
 
     await page.waitForURL(/^https:\/\/wa\.me\//);
     const url = new URL(page.url());
-    // Número ficticio de pruebas (playwright.config.ts): 900000000 → 51900000000.
-    expect(url.pathname).toBe("/51900000000");
+    // Con servidor propio rige el número ficticio de playwright.config.ts (51900000000); si se
+    // reutiliza un `npm run dev` ya abierto, rige el de su entorno. En ambos casos son solo dígitos.
+    expect(url.pathname).toMatch(/^\/\d{9,15}$/);
     const texto = url.searchParams.get("text") ?? "";
-    expect(texto).toMatch(/^Hola, quiero cotizar este pedido \(N\.º \d{4,}\):/);
+    expect(texto).toMatch(/^Hola Grovelab, quiero cotizar este pedido \(N\.º \d{4,}\):/);
     expect(texto).toMatch(/• .+ — .+ × 1/);
     expect(texto).not.toMatch(/Nombre:/);
   });
@@ -295,7 +295,7 @@ test.describe("/pedido: envío por WhatsApp", () => {
     await abrirPrimeraFicha(page);
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
-    await page.getByRole("link", { name: /^Revisar mi pedido/ }).click();
+    await page.goto("/pedido");
     await page.getByRole("list", { name: "Productos de mi pedido" }).waitFor();
     test.skip(
       (await page.getByLabel("Nombre", { exact: true }).count()) > 0,
@@ -307,7 +307,7 @@ test.describe("/pedido: envío por WhatsApp", () => {
 
     await page.goBack();
     await expect(page.getByRole("list", { name: "Productos de mi pedido" })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /^Mi pedido,/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Mi pedido, vacío" })).toBeVisible();
   });
 
   test("el campo trampa descarta el envío sin abrir WhatsApp", async ({ page }) => {
@@ -319,7 +319,7 @@ test.describe("/pedido: envío por WhatsApp", () => {
     await abrirPrimeraFicha(page);
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
-    await page.getByRole("link", { name: /^Revisar mi pedido/ }).click();
+    await page.goto("/pedido");
     await page.getByRole("list", { name: "Productos de mi pedido" }).waitFor();
     test.skip(
       (await page.getByLabel("Nombre", { exact: true }).count()) > 0,
@@ -346,7 +346,7 @@ test.describe("/pedido: envío por WhatsApp", () => {
     await abrirPrimeraFicha(page);
     await page.getByRole("radio").first().check();
     await page.getByRole("button", { name: "Agregar a mi pedido" }).click();
-    await page.getByRole("link", { name: /^Revisar mi pedido/ }).click();
+    await page.goto("/pedido");
     await page.getByRole("list", { name: "Productos de mi pedido" }).waitFor();
     test.skip(
       (await page.getByLabel("Nombre", { exact: true }).count()) === 0,

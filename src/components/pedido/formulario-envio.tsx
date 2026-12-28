@@ -23,6 +23,8 @@ type FormularioEnvioProps = {
   /** Con política publicada se piden nombre y teléfono; sin ella, ningún dato personal. */
   conPolitica: boolean;
   onResultado: (resultado: ResultadoEnvio) => void;
+  /** `panel`: dentro del carrito lateral, sin caja propia ni título grande. */
+  variante?: "pagina" | "panel";
 };
 
 const claseEtiqueta = "block text-sm font-semibold text-marca";
@@ -33,6 +35,7 @@ export function FormularioEnvio({
   cultivos,
   conPolitica,
   onResultado,
+  variante = "pagina",
 }: FormularioEnvioProps) {
   const id = useId();
   const [pendiente, iniciarEnvio] = useTransition();
@@ -101,7 +104,11 @@ export function FormularioEnvio({
   return (
     <section
       aria-labelledby={`${id}-titulo`}
-      className="mt-10 max-w-xl rounded-m border border-marca/20 bg-superficie p-5 shadow-m sm:p-6"
+      className={
+        variante === "panel"
+          ? "mt-2"
+          : "mt-10 max-w-xl rounded-m border border-marca/20 bg-superficie p-5 shadow-m sm:p-6"
+      }
     >
       <h2 id={`${id}-titulo`} className="font-titular text-xl text-marca">
         Enviar mi pedido

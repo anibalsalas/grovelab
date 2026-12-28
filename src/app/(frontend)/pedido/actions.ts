@@ -24,6 +24,7 @@ export type ProductoPedido = {
   slug: string;
   nombre: string;
   presentaciones: string[];
+  imagen: { url: string; alt: string } | null;
 };
 
 const esquemaSlugs = z.array(esquemaFilaPedido.shape.slug).max(LIMITE_FILAS);
@@ -39,11 +40,14 @@ export async function consultarProductosPedido(
   if (!parseado.success) {
     return [];
   }
-  const productos = await leerProductosPedido(parseado.data);
-  return productos.map(({ slug, nombre, presentaciones }) => ({
+  const productos = await leerProductosPedido(parseado.data, {
+    conImagen: true,
+  });
+  return productos.map(({ slug, nombre, presentaciones, imagen }) => ({
     slug,
     nombre,
     presentaciones,
+    imagen,
   }));
 }
 

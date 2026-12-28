@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useId, useState, useTransition } from "react";
 
 import { solicitarPedidoProducto } from "@/app/(frontend)/productos/[slug]/actions";
+import { abrirCarrito } from "@/lib/pedido/estado-carrito.ts";
+import { textoUnidades } from "@/lib/pedido/texto-unidades.ts";
 import { usePedido } from "@/lib/pedido/usar-pedido.ts";
 import {
   filasDelProducto,
@@ -21,10 +23,6 @@ type ResumenPedidoProductoProps = {
   /** `false` si no hay número general: el envío se completa en /pedido (donde se elige zona). */
   solicitudDirecta: boolean;
 };
-
-function textoUnidades(total: number): string {
-  return total === 1 ? "1 unidad" : `${total} unidades`;
-}
 
 /**
  * «Mi pedido» del producto: presentaciones agregadas con cantidad editable, quitar y el
@@ -132,9 +130,13 @@ export function ResumenPedidoProducto({
           Tu pedido tiene {otrosProductos}{" "}
           {otrosProductos === 1 ? "producto más" : "productos más"}. Este botón
           envía solo {nombre};{" "}
-          <Link href="/pedido" className={estilos.enlace}>
+          <button
+            type="button"
+            className={`${estilos.enlace} ${estilos.enlaceBoton}`}
+            onClick={abrirCarrito}
+          >
             revisa el pedido completo
-          </Link>
+          </button>
           .
         </p>
       ) : null}

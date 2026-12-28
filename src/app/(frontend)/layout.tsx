@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { SaltoContenido } from "@/components/layout/salto-contenido";
+import { CarritoGlobal } from "@/components/pedido/carrito-global";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps) {
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
+        <CarritoGlobal />
       </body>
     </html>
   );

@@ -91,9 +91,12 @@ describe("mensaje de WhatsApp del producto", () => {
     });
     expect(mensaje).toBe(
       [
-        "Hola, quiero cotizar este pedido:",
-        "• Cuajado — 1 L × 2",
-        "• Cuajado — 20 L × 1",
+        "Hola Grovelab, quiero cotizar este pedido:",
+        "• Cuajado",
+        "  - 1 L × 2",
+        "  - 20 L × 1",
+        "Total: 3 unidades",
+        "Por favor, confírmenme precio y disponibilidad.",
         "Producto: https://grovelabperu.com.pe/productos/cuajado",
       ].join("\n"),
     );
@@ -105,7 +108,8 @@ describe("mensaje de WhatsApp del producto", () => {
       enlace,
       items: [{ presentacion: "1 L", cantidad: 1 }],
     });
-    expect(mensaje).not.toMatch(/\bS\/\s?\d|\$\s?\d|precio|stock|disponib/i);
+    // Pide confirmar precio y disponibilidad, pero nunca publica un monto ni un stock.
+    expect(mensaje).not.toMatch(/\bS\/\s?\d|\$\s?\d|\bstock\b/i);
   });
 
   it("codifica el mensaje en la URL de wa.me y se puede decodificar sin pérdida", () => {

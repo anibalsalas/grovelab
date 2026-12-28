@@ -209,8 +209,9 @@
   padding: var(--token-espacio-6);
 }
 
-/* Contador de la cabecera */
+/* Botón «Mi pedido» de la cabecera: abre el carrito lateral. */
 .contador {
+  position: relative;
   display: inline-flex;
   min-height: 2.75rem;
   min-width: 2.75rem;
@@ -219,37 +220,107 @@
   gap: var(--token-espacio-2);
   border: 1px solid var(--token-color-marca);
   border-radius: var(--token-radio-m);
+  background: transparent;
   padding: 0 var(--token-espacio-3);
+  font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--token-color-marca);
-  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
 }
 
 .contador:hover {
   background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
 }
 
-.cifra {
-  display: inline-flex;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: var(--token-color-marca);
-  padding: 0 var(--token-espacio-2);
-  font-variant-numeric: tabular-nums;
-  color: var(--token-color-fondo);
+.contador:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
 }
 
-/* En pantallas muy angostas se deja solo la cifra; el nombre accesible no cambia. */
+.iconoCarrito {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hasta 64 rem la cifra es una insignia sobre el icono: el botón no ensancha la cabecera. */
+.cifra {
+  position: absolute;
+  top: calc(-1 * var(--token-espacio-2));
+  right: calc(-1 * var(--token-espacio-2));
+  display: inline-flex;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--token-color-fondo);
+  border-radius: 999px;
+  background: var(--token-color-marca);
+  padding: 0 var(--token-espacio-1);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--token-color-fondo);
+  box-sizing: content-box;
+}
+
+@media (min-width: 64rem) {
+  .cifra {
+    position: static;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    padding: 0 var(--token-espacio-2);
+    font-size: inherit;
+    box-sizing: border-box;
+  }
+}
+
+/* Microanimación al agregar: la cifra «salta» una vez (transform, sin rebote largo). */
+.cifraSalta {
+  animation: cifra-salta var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@keyframes cifra-salta {
+  0% {
+    scale: 1;
+  }
+
+  40% {
+    scale: 1.3;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Solo icono y cifra hasta 64 rem; el nombre accesible no cambia. Con la etiqueta, la
+ * navegación de escritorio (visible desde 48 rem) no cabe en una línea y la cabecera crece.
+ */
 .etiquetaContador {
   display: none;
 }
 
-@media (min-width: 30rem) {
+@media (min-width: 64rem) {
   .etiquetaContador {
     display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contador {
+    transition: none;
+  }
+
+  .cifraSalta {
+    animation: none;
   }
 }

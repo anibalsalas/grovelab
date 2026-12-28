@@ -45,9 +45,12 @@ describe("solicitarPedidoProducto", () => {
     expect(resultado.url.startsWith("https://wa.me/51900000000?text=")).toBe(true);
     expect(new URL(resultado.url).searchParams.get("text")).toBe(
       [
-        "Hola, quiero cotizar este pedido (N.º 0012):",
-        "• Cuajado — 1 L × 2",
-        "• Cuajado — 20 L × 1",
+        "Hola Grovelab, quiero cotizar este pedido (N.º 0012):",
+        "• Cuajado",
+        "  - 1 L × 2",
+        "  - 20 L × 1",
+        "Total: 3 unidades",
+        "Por favor, confírmenme precio y disponibilidad.",
         "Producto: https://grovelabperu.com.pe/productos/cuajado",
       ].join("\n"),
     );
@@ -140,6 +143,6 @@ describe("solicitarPedidoProducto", () => {
     expect(resultado.ok).toBe(true);
     if (!resultado.ok) return;
     expect(resultado.numero).toBeNull();
-    expect(new URL(resultado.url).searchParams.get("text")).toMatch(/^Hola, quiero cotizar este pedido:\n/);
+    expect(new URL(resultado.url).searchParams.get("text")).toMatch(/^Hola Grovelab, quiero cotizar este pedido:\n/);
   });
 });

@@ -2,18 +2,13 @@
 
 import Link from "next/link";
 import {
-  useEffect,
   useId,
   useState,
   useSyncExternalStore,
   type KeyboardEvent,
 } from "react";
 
-import {
-  consultarProductosPedido,
-  type ProductoPedido,
-  type ResultadoEnvio,
-} from "@/app/(frontend)/pedido/actions";
+import type { ResultadoEnvio } from "@/app/(frontend)/pedido/actions";
 import { BotonEnlace } from "@/components/ui/boton-enlace";
 import { EstadoVacio } from "@/components/ui/estado-vacio";
 import {
@@ -25,6 +20,7 @@ import { usePedido } from "@/lib/pedido/usar-pedido.ts";
 
 import { FormularioEnvio, type OpcionLista } from "./formulario-envio";
 import estilos from "./pedido.module.css";
+import { useProductosPedido } from "./usar-productos-pedido";
 
 /** `false` en el servidor y durante la hidratación; evita mostrar «vacío» antes de leer el pedido guardado. */
 function useMontado(): boolean {
@@ -146,6 +142,8 @@ type ListaPedidoProps = {
 export function ListaPedido({ zonas, cultivos, conPolitica }: ListaPedidoProps) {
   const montado = useMontado();
   const { filas, quitar, cambiarCantidad, vaciar } = usePedido();
+  const { productos, avisos, descartarAvisos, retirarNoDisponibles } =
+    useProductosPedido({ filas, activo: montado, quitar });
   const [enviado, setEnviado] = useState<{
     url: string | null;
     numero: number | null;
@@ -162,64 +160,10 @@ export function ListaPedido({ zonas, cultivos, conPolitica }: ListaPedidoProps) 
       return;
     }
     if (resultado.productosNoDisponibles) {
-      const motivos: string[] = [];
-      for (const item of resultado.productosNoDisponibles) {
-        quitar(item.slug, item.presentacion);
-        motivos.push(item.motivo);
-      }
-      setAvisos((previos) => [...new Set([...previos, ...motivos])]);
+      retirarNoDisponibles(resultado.productosNoDisponibles);
     }
   }
-  const [productos, setProductos] = useState<Map<string, ProductoPedido> | null>(
-    null,
-  );
-  const [avisos, setAvisos] = useState<string[]>([]);
   const [confirmandoVaciar, setConfirmandoVaciar] = useState(false);
-
-  const claveSlugs = [...new Set(filas.map((f) => f.slug))].sort().join("|");
-
-  // Vuelve a leer en el servidor los productos del pedido y retira lo que ya no se puede pedir.
-  useEffect(() => {
-    if (!montado || claveSlugs === "") {
-      return;
-    }
-    let vigente = true;
-    consultarProductosPedido(claveSlugs.split("|"))
-      .then((lista) => {
-        if (!vigente) {
-          return;
-        }
-        const mapa = new Map(lista.map((p) => [p.slug, p]));
-        setProductos(mapa);
-
-        const nuevosAvisos: string[] = [];
-        for (const fila of filas) {
-          const producto = mapa.get(fila.slug);
-          if (!producto) {
-            nuevosAvisos.push(
-              "Un producto de tu pedido ya no está disponible y lo quitamos.",
-            );
-            quitar(fila.slug, fila.presentacion);
-          } else if (!producto.presentaciones.includes(fila.presentacion)) {
-            nuevosAvisos.push(
-              `La presentación ${fila.presentacion} de ${producto.nombre} ya no está disponible y la quitamos de tu pedido.`,
-            );
-            quitar(fila.slug, fila.presentacion);
-          }
-        }
-        if (nuevosAvisos.length > 0) {
-          setAvisos((previos) => [...new Set([...previos, ...nuevosAvisos])]);
-        }
-      })
-      .catch(() => {
-        // Sin conexión: se muestra la lista guardada, con el nombre genérico.
-      });
-    return () => {
-      vigente = false;
-    };
-    // `filas` y `quitar` se leen al resolver; la clave de slugs decide cuándo reconsultar.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [montado, claveSlugs]);
 
   if (!montado) {
     return (
@@ -240,7 +184,7 @@ export function ListaPedido({ zonas, cultivos, conPolitica }: ListaPedidoProps) 
         <button
           type="button"
           className={estilos.accionTexto}
-          onClick={() => setAvisos([])}
+          onClick={descartarAvisos}
         >
           Entendido
         </button>

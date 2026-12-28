@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 
 import { LIMITE_FILAS } from "@/lib/pedido/esquema.ts";
+import { abrirCarrito } from "@/lib/pedido/estado-carrito.ts";
 import { usePedido } from "@/lib/pedido/usar-pedido.ts";
 import { acotarCantidad } from "@/lib/pedido/solicitud-producto.ts";
 
@@ -156,9 +156,13 @@ export function AgregarPresentacion({
         {confirmacion ? (
           <>
             {confirmacion}{" "}
-            <Link href="/pedido" className={estilos.enlace}>
+            <button
+              type="button"
+              className={`${estilos.enlace} ${estilos.enlaceBoton}`}
+              onClick={abrirCarrito}
+            >
               Revisar mi pedido ({filas.length})
-            </Link>
+            </button>
           </>
         ) : null}
       </p>
