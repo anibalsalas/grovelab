@@ -18,8 +18,9 @@ import sitio from "@/styles/sitio.module.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Noticias",
-  description: "Novedades de Grovelab.",
+  title: "Noticias y novedades",
+  description:
+    "Novedades de Grovelab: nuevos productos, actualizaciones del catálogo y avances de la empresa en el sector agrícola peruano.",
 };
 
 type PageProps = {

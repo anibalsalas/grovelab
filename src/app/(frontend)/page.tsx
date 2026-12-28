@@ -44,7 +44,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: { absolute: "Grovelab — Productos para el agro" },
   description:
-    "Formulaciones para el sector agrícola. Catálogo por cultivo y asesoría técnica.",
+    "Catálogo de insumos agrícolas por cultivo: fertilizantes, fungicidas, insecticidas y bioestimulantes. Arma tu pedido en la web y recíbelo por WhatsApp.",
 };
 
 const pasosHistoria = [

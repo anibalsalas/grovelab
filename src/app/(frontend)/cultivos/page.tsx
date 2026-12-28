@@ -26,9 +26,9 @@ import { enlaceWhatsAppConsulta } from "@/lib/url-contacto.ts";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Cultivos",
+  title: "Productos por cultivo",
   description:
-    "Encuentra los productos Grovelab publicados para tu cultivo o consulta con un especialista.",
+    "Encuentra los productos Grovelab publicados para tu cultivo, como palto, arándano y vid, o consulta directamente con un especialista por WhatsApp.",
 };
 
 export default async function CultivosPage() {

@@ -35,9 +35,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const textos = await obtenerTextosSitioPublico();
   const lead =
     textos.nosotros?.descripcionLead?.trim() ||
-    "Conoce a Grovelab en el agro peruano.";
+    "Conoce la historia, la trayectoria y los principios de Grovelab en el agro peruano, además de las certificaciones y especialidades de la empresa.";
   return {
-    title: "Nosotros",
+    title: "Nuestra historia en el agro",
     description: lead,
   };
 }

@@ -23,8 +23,9 @@ import estilos from "@/components/formulario-buscador.module.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Contacto",
-  description: "Contacta a Grovelab.",
+  title: "Contacto y atención al cliente",
+  description:
+    "Escríbenos por el formulario de esta página o revisa el teléfono y el correo de contacto. El equipo de Grovelab responde tus consultas.",
 };
 
 type PageProps = {

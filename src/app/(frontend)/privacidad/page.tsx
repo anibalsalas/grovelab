@@ -15,7 +15,8 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
-  description: "Política de privacidad de Grovelab.",
+  description:
+    "Cómo Grovelab recopila, usa y protege los datos personales que nos compartes al hacer un pedido en la web o al escribirnos por los canales de contacto.",
 };
 
 export default async function PrivacidadPage() {

@@ -21,8 +21,9 @@ import { enlaceWhatsAppConsulta } from "@/lib/url-contacto.ts";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Productos",
-  description: "Catálogo de productos para el agro.",
+  title: "Productos para el agro",
+  description:
+    "Catálogo de fertilizantes, fungicidas, insecticidas y bioestimulantes para el agro. Filtra por cultivo o categoría y arma tu pedido por WhatsApp.",
 };
 
 /**

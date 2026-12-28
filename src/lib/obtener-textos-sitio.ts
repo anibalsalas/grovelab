@@ -42,7 +42,7 @@ export function serviciosLeadPublico(textos: TextosSitio): string {
   if (lead) {
     return lead;
   }
-  return "Importación, asesoría y registro para el campo.";
+  return "Servicios de importación, asesoría técnica y registro de productos para el agro, para acompañar a tu cultivo desde el insumo hasta su aplicación.";
 }
 
 export function serviciosPublicados(

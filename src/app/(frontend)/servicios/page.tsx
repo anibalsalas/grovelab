@@ -56,7 +56,7 @@ function anclaServicio(numero: number): string {
 export async function generateMetadata(): Promise<Metadata> {
   const textos = await obtenerTextosSitioPublico();
   return {
-    title: "Servicios",
+    title: "Servicios para el agro",
     description: serviciosLeadPublico(textos),
   };
 }
