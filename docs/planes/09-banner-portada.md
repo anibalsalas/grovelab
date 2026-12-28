@@ -41,7 +41,8 @@ Referencias: `docs/DISENO.md`, `.claude/rules/diseno-ui.md`, skills `ux-ui-2026`
 ## Pendientes
 
 - La foto parece generada por IA; `DISENO.md` prioriza fotografía real de campo. Se usa porque la entrega Grovelab.
-- El subtítulo actual del panel es largo (6 líneas en celular); la referencia usa «Soluciones especializadas para una agricultura productiva y sostenible.».
+- ~~El subtítulo del panel era largo~~ Hecho: el subtítulo de portada es «Soluciones especializadas para una agricultura productiva y sostenible.» (cambiado en `contenido-grovelab-2026.ts` y en el campo «Subtítulo de portada» del panel). Los textos del sitio están en caché de datos: un cambio hecho fuera del panel necesita limpiar `.next/cache/fetch-cache` o esperar la hora de respaldo.
+- Primera pantalla en escritorio (≥ 52 rem): la altura mínima del banner es `100svh − cabecera − franja` (entre 22 y 42 rem), y con pantallas bajas (`max-height: 50rem`) se compactan titular, subtítulo, botones y franja. Medido: la franja termina dentro de la ventana en 1282×694, 1366×722, 1536×811 y 1920×1055.
 - Ajeno a este plan: a 360 px, `cta-asesoria` (`.arcoGrande`) desborda 23 px en horizontal.
 - La foto también quedó copiada en `src/assets/portada/` (no se usa) y la referencia en `src/images/`: no entran al commit.
 - El cliente escribe en el panel el titular («Nutre y protege tus cultivos.») y el subtítulo de la referencia; no se fijan en el código.
