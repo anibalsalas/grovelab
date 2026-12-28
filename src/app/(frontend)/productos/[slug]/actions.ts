@@ -12,6 +12,7 @@ import {
   construirMensajeProducto,
 } from "@/lib/pedido/solicitud-producto.ts";
 import { obtenerWhatsAppNumber } from "@/lib/url-contacto.ts";
+import { urlSitio } from "@/lib/url-sitio.ts";
 
 const PEDIDOS_GUARDADOS_POR_HORA = 200;
 const UNA_HORA_MS = 60 * 60 * 1000;
@@ -111,7 +112,7 @@ export async function solicitarPedidoProducto(
     );
   }
 
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const base = urlSitio();
   const mensaje = construirMensajeProducto({
     nombre: producto.nombre,
     enlace: construirEnlaceProducto(base, producto.slug),

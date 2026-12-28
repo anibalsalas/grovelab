@@ -8,6 +8,7 @@ import { hayCultivosPublicados } from "@/lib/hay-cultivos-publicados.ts";
 import { hayZonasPublicadas } from "@/lib/hay-zonas-publicadas.ts";
 import { getPayloadClient } from "@/lib/payload-client";
 import { slugsPublicados } from "@/lib/slugs-publicados.ts";
+import { urlSitio } from "@/lib/url-sitio.ts";
 
 // Sin esto Next genera el sitemap una sola vez al compilar y no ve las
 // noticias ni los cultivos publicados después.
@@ -24,7 +25,7 @@ const rutasEstaticas = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const base = urlSitio();
   const ahora = new Date();
 
   const payload = await getPayloadClient();

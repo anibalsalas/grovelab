@@ -5,11 +5,12 @@ import { SaltoContenido } from "@/components/layout/salto-contenido";
 import { CarritoGlobal } from "@/components/pedido/carrito-global";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { urlSitio } from "@/lib/url-sitio.ts";
 
 import { fuenteTexto, fuenteTitular } from "./fuentes";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = urlSitio();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
