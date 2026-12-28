@@ -45,6 +45,28 @@ const PISTAS_DE_TEMA = [
 const esPistaDeTema = (cabecera: { key: string; value: string }) =>
   PISTAS_DE_TEMA.some((p) => p.key === cabecera.key && p.value === cabecera.value);
 
+/**
+ * Cabeceras de seguridad para TODAS las respuestas (plan 07, F9, decisión D14):
+ * - `X-Content-Type-Options: nosniff`: el navegador no adivina el tipo de un archivo (evita que una
+ *   subida disfrazada se ejecute como script).
+ * - `Referrer-Policy`: a otros sitios solo llega el origen, no la ruta (el panel y los pedidos llevan
+ *   identificadores en la dirección).
+ * - `X-Frame-Options: DENY`: ni el sitio ni el panel se pueden incrustar en otra página (ataque de
+ *   «clickjacking»). El sitio sí incrusta videos de terceros; eso es otro sentido y no se afecta.
+ * - `Permissions-Policy`: se desactivan funciones del navegador que el sitio no usa.
+ * `Strict-Transport-Security` lo añade Vercel en HTTPS. Falta `Content-Security-Policy`: Payload y Next
+ * usan scripts y estilos en línea, así que primero se probará en modo «solo informe».
+ */
+export const CABECERAS_DE_SEGURIDAD = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+  },
+];
+
 const config: NextConfig = {
   ...configuracionConPayload,
   async redirects() {
@@ -60,6 +82,7 @@ const config: NextConfig = {
         headers: regla.headers.filter((cabecera) => !esPistaDeTema(cabecera)),
       })),
       { source: "/admin/:path*", headers: PISTAS_DE_TEMA },
+      { source: "/:path*", headers: CABECERAS_DE_SEGURIDAD },
     ];
   },
 };
