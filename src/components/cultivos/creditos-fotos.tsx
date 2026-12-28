@@ -38,12 +38,16 @@ export function CreditosFotos({ cultivos }: CreditosFotosProps) {
             credito ? (
               <li key={slug}>
                 <strong>{nombre}:</strong> {credito.autor}.{" "}
+                {/* Mismo texto visible en cada fila ("Fuente", la licencia); el nombre del
+                    cultivo en sr-only da a cada enlace un nombre accesible distinto (plan 08, F4-T02). */}
                 <a href={credito.urlLicencia} target="_blank" rel="noopener noreferrer">
                   {credito.licencia}
+                  <span className="sr-only"> de {nombre}</span>
                 </a>
                 {" · "}
                 <a href={credito.urlPagina} target="_blank" rel="noopener noreferrer">
                   Fuente
+                  <span className="sr-only"> de {nombre}</span>
                 </a>
               </li>
             ) : null,
