@@ -4,6 +4,11 @@ import type { NextConfig } from "next";
 import { RECUPERACION_POR_CORREO } from "./src/lib/acceso/recuperacion.ts";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // El panel ((payload)) y el sitio ((frontend)) son dos layouts raíz: no hay un
+    // app/not-found.tsx único que los envuelva a ambos (plan 08, F1-T05).
+    globalNotFound: true,
+  },
   images: {
     // Solo entra en juego cuando BLOB_READ_WRITE_TOKEN está activo (ver payload.config.ts);
     // en disco local las imágenes sirven desde /api/medios/file/... (misma URL, sin esto).
