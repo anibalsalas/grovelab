@@ -67,16 +67,16 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    productos: Producto;
     categorias: Categoria;
     cultivos: Cultivo;
     plagas: Plagas;
-    productos: Producto;
     medios: Medio;
-    noticias: Noticia;
+    pedidos: Pedido;
     consultas: Consulta;
     'zonas-comerciales': ZonasComerciale;
-    pedidos: Pedido;
+    noticias: Noticia;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,16 +84,16 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    productos: ProductosSelect<false> | ProductosSelect<true>;
     categorias: CategoriasSelect<false> | CategoriasSelect<true>;
     cultivos: CultivosSelect<false> | CultivosSelect<true>;
     plagas: PlagasSelect<false> | PlagasSelect<true>;
-    productos: ProductosSelect<false> | ProductosSelect<true>;
     medios: MediosSelect<false> | MediosSelect<true>;
-    noticias: NoticiasSelect<false> | NoticiasSelect<true>;
+    pedidos: PedidosSelect<false> | PedidosSelect<true>;
     consultas: ConsultasSelect<false> | ConsultasSelect<true>;
     'zonas-comerciales': ZonasComercialesSelect<false> | ZonasComercialesSelect<true>;
-    pedidos: PedidosSelect<false> | PedidosSelect<true>;
+    noticias: NoticiasSelect<false> | NoticiasSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -111,6 +111,11 @@ export interface Config {
   };
   locale: null;
   widgets: {
+    'panel-encabezado': PanelEncabezadoWidget;
+    'panel-indicadores': PanelIndicadoresWidget;
+    'panel-accesos': PanelAccesosWidget;
+    'panel-pedidos-recientes': PanelPedidosRecientesWidget;
+    'panel-consultas-recientes': PanelConsultasRecientesWidget;
     collections: CollectionsWidget;
   };
   user: User;
@@ -138,33 +143,71 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Catálogo de productos que se muestra en la web. Un borrador no se publica hasta que lo publiques.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "productos".
  */
-export interface User {
+export interface Producto {
   id: number;
-  role: 'administrador' | 'editor' | 'ventas';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+  nombre: string;
+  categoria: number | Categoria;
+  /**
+   * Es la dirección de la página. Déjalo vacío y se genera solo desde el nombre. Si el contenido ya está publicado, no lo cambies.
+   */
+  slug: string;
+  resumen?: string | null;
+  /**
+   * Foto principal primero. El texto alternativo de cada foto se edita en Medios.
+   */
+  galeria?: (number | Medio)[] | null;
+  fichaTecnica?: (number | null) | Medio;
+  hojaSeguridad?: (number | null) | Medio;
+  /**
+   * Formatos en que se vende el producto (p. ej. 1 L, 25 kg). Solo los que Grovelab confirme.
+   */
+  presentaciones?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        etiqueta: string;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  cultivos?: (number | Cultivo)[] | null;
+  plagas?: (number | Plagas)[] | null;
+  ingredienteActivo?: string | null;
+  formulacion?: string | null;
+  registroSenasa?: string | null;
+  /**
+   * Para nutricionales y bioestimulantes: elemento y porcentaje o concentración. Solo datos de la etiqueta.
+   */
+  composicion?:
+    | {
+        elemento: string;
+        valor: string;
+        id?: string | null;
+      }[]
+    | null;
+  dosis?:
+    | {
+        cultivo: number | Cultivo;
+        plaga?: (number | null) | Plagas;
+        dosis: string;
+        nota?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Si se apaga, la ficha muestra solo «Pedir información» y el producto no se puede agregar a «Mi pedido».
+   */
+  admitePedido?: boolean | null;
+  destacado?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
+ * Categorías con las que se agrupan y filtran los productos del catálogo.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categorias".
  */
@@ -172,7 +215,7 @@ export interface Categoria {
   id: number;
   nombre: string;
   /**
-   * URL en /productos (filtro por categoría).
+   * Se usa en /productos (filtro por categoría). Es la dirección de la página. Déjalo vacío y se genera solo desde el nombre. Si el contenido ya está publicado, no lo cambies.
    */
   slug: string;
   /**
@@ -186,13 +229,15 @@ export interface Categoria {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Fotos de productos y cultivos, y fichas en PDF. Se suben una vez y se reutilizan desde cada ficha.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "medios".
  */
 export interface Medio {
   id: number;
   /**
-   * Describe la imagen para accesibilidad. No hace falta en PDF.
+   * Describe la imagen para accesibilidad. Si lo dejas vacío se completa con el nombre del archivo; escribe uno mejor si puedes (por ejemplo, «Envase de Adetex 1 L»). No hace falta en PDF.
    */
   alt?: string | null;
   updatedAt: string;
@@ -206,14 +251,29 @@ export interface Medio {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+  sizes?: {
+    miniatura?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
+ * Cultivos que se muestran en el sitio y se relacionan con productos y dosis.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cultivos".
  */
 export interface Cultivo {
   id: number;
   nombre: string;
+  /**
+   * Es la dirección de la página. Déjalo vacío y se genera solo desde el nombre. Si el contenido ya está publicado, no lo cambies.
+   */
   slug: string;
   resumen?: string | null;
   imagen?: (number | null) | Medio;
@@ -223,101 +283,61 @@ export interface Cultivo {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Plagas que se relacionan con productos y filas de la tabla de dosis.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "plagas".
  */
 export interface Plagas {
   id: number;
   nombre: string;
+  /**
+   * Es la dirección de la página. Déjalo vacío y se genera solo desde el nombre. Si el contenido ya está publicado, no lo cambies.
+   */
   slug: string;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Solicitudes de cotización enviadas desde la web. No son ventas: no llevan precios. Contienen datos personales: solo administrador y ventas.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "productos".
+ * via the `definition` "pedidos".
  */
-export interface Producto {
+export interface Pedido {
   id: number;
-  nombre: string;
-  slug: string;
-  categoria: number | Categoria;
-  cultivos?: (number | Cultivo)[] | null;
-  plagas?: (number | Plagas)[] | null;
-  resumen?: string | null;
   /**
-   * Foto principal primero. El texto alternativo de cada foto se edita en Medios.
+   * Vacío si se envió sin datos personales (sin política publicada).
    */
-  galeria?: (number | Medio)[] | null;
-  ingredienteActivo?: string | null;
-  formulacion?: string | null;
-  registroSenasa?: string | null;
-  fichaTecnica?: (number | null) | Medio;
-  hojaSeguridad?: (number | null) | Medio;
+  nombre?: string | null;
+  telefono?: string | null;
+  ciudad?: string | null;
+  zona?: (number | null) | ZonasComerciale;
+  cultivo?: (number | null) | Cultivo;
+  hectareas?: number | null;
   /**
-   * Formatos en que se vende el producto (p. ej. 1 L, 25 kg). Solo los que Grovelab confirme.
+   * Nombre y presentación se copiaron al enviar el pedido, para que no cambien si luego se edita el producto.
    */
-  presentaciones?:
+  items?:
     | {
-        etiqueta: string;
+        producto?: (number | null) | Producto;
+        nombreProducto: string;
+        presentacion: string;
+        cantidad: number;
         id?: string | null;
       }[]
     | null;
   /**
-   * Para nutricionales y bioestimulantes: elemento y porcentaje o concentración. Solo datos de la etiqueta.
+   * Solo la ve el equipo. No se muestra en la web.
    */
-  composicion?:
-    | {
-        elemento: string;
-        valor: string;
-        id?: string | null;
-      }[]
-    | null;
-  destacado?: boolean | null;
+  notaInterna?: string | null;
+  estado: 'nuevo' | 'contactado' | 'cotizado' | 'cerrado' | 'descartado';
   /**
-   * Si se apaga, la ficha muestra solo «Pedir información» y el producto no se puede agregar a «Mi pedido».
+   * Solo se guarda el tipo de destino, no el número.
    */
-  admitePedido?: boolean | null;
-  dosis?:
-    | {
-        cultivo: number | Cultivo;
-        plaga?: (number | null) | Plagas;
-        dosis: string;
-        nota?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "noticias".
- */
-export interface Noticia {
-  id: number;
-  titulo: string;
-  slug: string;
-  fecha: string;
-  resumen?: string | null;
-  cuerpo: string;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "consultas".
- */
-export interface Consulta {
-  id: number;
-  nombre: string;
-  telefono: string;
-  mensaje?: string | null;
-  productoConsulta?: string | null;
-  aceptoPolitica: boolean;
+  destino?: ('zona' | 'general') | null;
+  aceptoPolitica?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -362,46 +382,66 @@ export interface ZonasComerciale {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Solicitudes de cotización enviadas desde la web. No son ventas: no llevan precios. Contienen datos personales: solo administrador y ventas.
+ * Mensajes enviados desde el formulario de contacto y desde las fichas de producto. Contienen datos personales.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pedidos".
+ * via the `definition` "consultas".
  */
-export interface Pedido {
+export interface Consulta {
   id: number;
-  estado: 'nuevo' | 'contactado' | 'cotizado' | 'cerrado' | 'descartado';
-  /**
-   * Solo la ve el equipo. No se muestra en la web.
-   */
-  notaInterna?: string | null;
-  /**
-   * Nombre y presentación se copiaron al enviar el pedido, para que no cambien si luego se edita el producto.
-   */
-  items?:
-    | {
-        producto?: (number | null) | Producto;
-        nombreProducto: string;
-        presentacion: string;
-        cantidad: number;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Vacío si se envió sin datos personales (sin política publicada).
-   */
-  nombre?: string | null;
-  telefono?: string | null;
-  zona?: (number | null) | ZonasComerciale;
-  ciudad?: string | null;
-  cultivo?: (number | null) | Cultivo;
-  hectareas?: number | null;
-  /**
-   * Solo se guarda el tipo de destino, no el número.
-   */
-  destino?: ('zona' | 'general') | null;
-  aceptoPolitica?: boolean | null;
+  nombre: string;
+  telefono: string;
+  mensaje?: string | null;
+  productoConsulta?: string | null;
+  aceptoPolitica: boolean;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Noticias del sitio. Un borrador no se publica hasta que lo publiques.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "noticias".
+ */
+export interface Noticia {
+  id: number;
+  titulo: string;
+  slug: string;
+  fecha: string;
+  resumen?: string | null;
+  cuerpo: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Cuentas del panel y su rol. Solo el administrador las crea y las gestiona.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  role: 'administrador' | 'editor' | 'ventas';
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -428,8 +468,8 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'productos';
+        value: number | Producto;
       } | null)
     | ({
         relationTo: 'categorias';
@@ -444,16 +484,12 @@ export interface PayloadLockedDocument {
         value: number | Plagas;
       } | null)
     | ({
-        relationTo: 'productos';
-        value: number | Producto;
-      } | null)
-    | ({
         relationTo: 'medios';
         value: number | Medio;
       } | null)
     | ({
-        relationTo: 'noticias';
-        value: number | Noticia;
+        relationTo: 'pedidos';
+        value: number | Pedido;
       } | null)
     | ({
         relationTo: 'consultas';
@@ -464,8 +500,12 @@ export interface PayloadLockedDocument {
         value: number | ZonasComerciale;
       } | null)
     | ({
-        relationTo: 'pedidos';
-        value: number | Pedido;
+        relationTo: 'noticias';
+        value: number | Noticia;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -511,27 +551,48 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "productos_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  role?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface ProductosSelect<T extends boolean = true> {
+  nombre?: T;
+  categoria?: T;
+  slug?: T;
+  resumen?: T;
+  galeria?: T;
+  fichaTecnica?: T;
+  hojaSeguridad?: T;
+  presentaciones?:
     | T
     | {
+        etiqueta?: T;
         id?: T;
-        createdAt?: T;
-        expiresAt?: T;
       };
+  cultivos?: T;
+  plagas?: T;
+  ingredienteActivo?: T;
+  formulacion?: T;
+  registroSenasa?: T;
+  composicion?:
+    | T
+    | {
+        elemento?: T;
+        valor?: T;
+        id?: T;
+      };
+  dosis?:
+    | T
+    | {
+        cultivo?: T;
+        plaga?: T;
+        dosis?: T;
+        nota?: T;
+        id?: T;
+      };
+  admitePedido?: T;
+  destacado?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -574,51 +635,6 @@ export interface PlagasSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "productos_select".
- */
-export interface ProductosSelect<T extends boolean = true> {
-  nombre?: T;
-  slug?: T;
-  categoria?: T;
-  cultivos?: T;
-  plagas?: T;
-  resumen?: T;
-  galeria?: T;
-  ingredienteActivo?: T;
-  formulacion?: T;
-  registroSenasa?: T;
-  fichaTecnica?: T;
-  hojaSeguridad?: T;
-  presentaciones?:
-    | T
-    | {
-        etiqueta?: T;
-        id?: T;
-      };
-  composicion?:
-    | T
-    | {
-        elemento?: T;
-        valor?: T;
-        id?: T;
-      };
-  destacado?: T;
-  admitePedido?: T;
-  dosis?:
-    | T
-    | {
-        cultivo?: T;
-        plaga?: T;
-        dosis?: T;
-        nota?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "medios_select".
  */
 export interface MediosSelect<T extends boolean = true> {
@@ -634,20 +650,47 @@ export interface MediosSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        miniatura?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "noticias_select".
+ * via the `definition` "pedidos_select".
  */
-export interface NoticiasSelect<T extends boolean = true> {
-  titulo?: T;
-  slug?: T;
-  fecha?: T;
-  resumen?: T;
-  cuerpo?: T;
+export interface PedidosSelect<T extends boolean = true> {
+  nombre?: T;
+  telefono?: T;
+  ciudad?: T;
+  zona?: T;
+  cultivo?: T;
+  hectareas?: T;
+  items?:
+    | T
+    | {
+        producto?: T;
+        nombreProducto?: T;
+        presentacion?: T;
+        cantidad?: T;
+        id?: T;
+      };
+  notaInterna?: T;
+  estado?: T;
+  destino?: T;
+  aceptoPolitica?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -686,30 +729,41 @@ export interface ZonasComercialesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pedidos_select".
+ * via the `definition` "noticias_select".
  */
-export interface PedidosSelect<T extends boolean = true> {
-  estado?: T;
-  notaInterna?: T;
-  items?:
-    | T
-    | {
-        producto?: T;
-        nombreProducto?: T;
-        presentacion?: T;
-        cantidad?: T;
-        id?: T;
-      };
-  nombre?: T;
-  telefono?: T;
-  zona?: T;
-  ciudad?: T;
-  cultivo?: T;
-  hectareas?: T;
-  destino?: T;
-  aceptoPolitica?: T;
+export interface NoticiasSelect<T extends boolean = true> {
+  titulo?: T;
+  slug?: T;
+  fecha?: T;
+  resumen?: T;
+  cuerpo?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -869,6 +923,56 @@ export interface TextosSitioSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "panel-encabezado_widget".
+ */
+export interface PanelEncabezadoWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "panel-indicadores_widget".
+ */
+export interface PanelIndicadoresWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "panel-accesos_widget".
+ */
+export interface PanelAccesosWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "panel-pedidos-recientes_widget".
+ */
+export interface PanelPedidosRecientesWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "panel-consultas-recientes_widget".
+ */
+export interface PanelConsultasRecientesWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

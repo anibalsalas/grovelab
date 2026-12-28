@@ -1,0 +1,101 @@
+/*
+ * Celdas genéricas de los listados del panel (plan 07, F5): insignias, fecha, texto corto, asesor y
+ * archivos de Medios. La miniatura con título reutiliza listado-productos.module.css.
+ * CSS Module; solo tokens `--token-*`.
+ */
+
+.vacio {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+  font-style: italic;
+}
+
+.corto {
+  display: block;
+  max-inline-size: 22rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asesor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-1);
+}
+
+.asesorNombre {
+  font-weight: 600;
+}
+
+.apoyo {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+/* ——— Insignias (texto + color) ——— */
+
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  padding: var(--token-espacio-1) var(--token-espacio-3);
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.insignia::before {
+  content: "";
+  inline-size: var(--token-espacio-2);
+  block-size: var(--token-espacio-2);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.si {
+  background: color-mix(in srgb, var(--token-color-exito) 14%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-exito) 85%, var(--token-color-texto));
+}
+
+.no {
+  background: color-mix(in srgb, var(--token-color-texto) 10%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-texto) 85%, var(--token-color-superficie));
+}
+
+.imagen {
+  background: color-mix(in srgb, var(--token-color-marca) 16%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-marca) 70%, var(--token-color-texto));
+}
+
+.pdf {
+  background: color-mix(in srgb, var(--token-color-aviso) 14%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-aviso) 70%, var(--token-color-texto));
+}
+
+/* ——— Medios ——— */
+
+.vista {
+  display: block;
+  inline-size: var(--token-espacio-16);
+  block-size: var(--token-espacio-16);
+  border-radius: var(--token-radio-m);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 14%, transparent);
+  background: var(--token-color-superficie);
+  object-fit: contain;
+}
+
+.vistaPdf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--token-espacio-16);
+  block-size: var(--token-espacio-16);
+  border-radius: var(--token-radio-m);
+  border: 1px solid color-mix(in srgb, var(--token-color-aviso) 40%, transparent);
+  background: color-mix(in srgb, var(--token-color-aviso) 10%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-aviso) 70%, var(--token-color-texto));
+  font-weight: 700;
+}
+
+.tamano {
+  font-variant-numeric: tabular-nums;
+}

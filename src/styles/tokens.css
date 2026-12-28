@@ -23,6 +23,11 @@
   --token-color-superficie: #fffcf7; /* PROVISIONAL */
   --token-color-fondo-banda: #e8f0eb; /* PROVISIONAL — franja verde suave */
   --token-color-fondo-banda-alt: #efe9e0; /* PROVISIONAL — franja cálida */
+  /* Verdes profundos del panel de gestión, medidos de los mockups (docs/Panel de control agrícola de Grovelab-3.png y afines). */
+  /* Solo el panel los usa (menú lateral, botón principal); el sitio público sigue con marca y acento. */
+  /* texto claro sobre bosque ≈ 11:1; sobre bosque-accion ≈ 9:1. */
+  --token-color-bosque: #193e28; /* PROVISIONAL — menú lateral del panel */
+  --token-color-bosque-accion: #1f4d32; /* PROVISIONAL — botón principal y tarjeta destacada del panel */
 
   /* Tipografía. next/font define --font-archivo-* en <html>. */
   /* Titular: Fraunces (serif orgánica, sentido agrícola). Texto: Inter. */
@@ -57,6 +62,10 @@
   --token-sombra-m: 0 4px 6px -1px rgb(26 46 34 / 0.14);
 
   --token-anillo-foco: var(--token-color-marca);
+
+  /* Área táctil mínima (regla del proyecto: 44 px). En px y no en rem porque el panel */
+  /* de Payload usa otra fuente raíz (13 px) y un valor en rem se encogería allí. */
+  --token-objetivo-tactil: 44px;
 
   /* Escala tipográfica fluida (H1-H3), rango de viewport 360px-1440px (ver docs/DISENO.md). */
   /* Texto y rótulos se quedan en los tamaños fijos de Tailwind (text-base, text-sm): no necesitan fluidez. */

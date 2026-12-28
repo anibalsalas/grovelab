@@ -1,0 +1,314 @@
+/*
+ * Dashboard «Panel de control» (plan 07, F3). Dirección visual: docs/Panel de control agrícola de
+ * Grovelab-3.png. CSS Module porque son componentes propios; solo tokens `--token-*`.
+ * Los íconos son máscaras CSS (el color lo hereda de `background`).
+ */
+
+.soloLectores {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ——— Encabezado ——— */
+
+.encabezado {
+  margin-block-end: var(--token-espacio-2);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h1);
+  line-height: var(--token-interlineado-h1);
+  color: var(--token-color-bosque-accion);
+}
+
+.subtitulo {
+  margin: var(--token-espacio-2) 0 0;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.seccion {
+  margin-block-start: var(--token-espacio-5);
+}
+
+.seccionTitulo {
+  margin: 0 0 var(--token-espacio-3);
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-bosque-accion);
+}
+
+/* ——— Íconos ——— */
+
+.iconoProductos {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8l-9-5-9 5v8l9 5 9-5z'/%3E%3Cpath d='M3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E");
+}
+
+.iconoCultivos {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C5 10 10 5 20 5c0 10-5 15-14 15'/%3E%3Cpath d='M5 19c3-5 6-8 10-10'/%3E%3C/svg%3E");
+}
+
+.iconoPedidos {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M3 4h2l2.5 11h11L21 7H6'/%3E%3C/svg%3E");
+}
+
+.iconoConsultas {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E");
+}
+
+.iconoMas {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+
+.iconoImagen {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.5'/%3E%3Cpath d='M21 16l-5-5-9 9'/%3E%3C/svg%3E");
+}
+
+.iconoNoticias {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M7 9h6M7 13h10M7 16h10'/%3E%3C/svg%3E");
+}
+
+.tarjetaIcono,
+.accesoIcono {
+  flex: none;
+  inline-size: var(--token-espacio-12);
+  block-size: var(--token-espacio-12);
+  border-radius: var(--token-radio-m);
+  position: relative;
+  background: color-mix(in srgb, var(--token-color-marca) 14%, var(--token-color-superficie));
+}
+
+.tarjetaIcono::after,
+.accesoIcono::after {
+  content: "";
+  position: absolute;
+  inset: var(--token-espacio-3);
+  background: var(--token-color-bosque-accion);
+  mask: var(--icono, none) center / contain no-repeat;
+}
+
+/* ——— Tarjetas de indicadores ——— */
+
+.indicadores,
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--token-espacio-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Las tarjetas de una fila miden lo mismo aunque una lleve nota. */
+.indicadores > li,
+.accesos > li {
+  display: flex;
+}
+
+.indicadores > li > *,
+.accesos > li > * {
+  flex: 1;
+}
+
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-4);
+  min-block-size: calc(var(--token-espacio-16) * 1.75);
+  padding: var(--token-espacio-4);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  color: var(--token-color-texto);
+  text-decoration: none;
+  transition:
+    border-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.tarjeta:hover,
+.tarjeta:focus-visible {
+  border-color: var(--token-color-marca);
+  transform: translateY(-2px);
+}
+
+.tarjetaTextos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-1);
+  min-inline-size: 0;
+}
+
+.tarjetaEtiqueta {
+  font-weight: 600;
+}
+
+.tarjetaValor {
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h1);
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--token-color-bosque-accion);
+}
+
+.tarjetaNota {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+/* ——— Accesos rápidos ——— */
+
+.acceso {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+  min-block-size: var(--token-espacio-16);
+  padding: var(--token-espacio-3) var(--token-espacio-4);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  color: var(--token-color-texto);
+  text-decoration: none;
+  transition:
+    border-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    transform var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.acceso:hover,
+.acceso:focus-visible {
+  border-color: var(--token-color-marca);
+  transform: translateY(-2px);
+}
+
+.accesoTextos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-1);
+  min-inline-size: 0;
+}
+
+.accesoTitulo {
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.accesoDetalle {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+/* El primer acceso disponible va destacado, como en el mockup. */
+.accesoPrincipal {
+  border-color: var(--token-color-bosque-accion);
+  background: var(--token-color-bosque-accion);
+  color: var(--token-color-superficie);
+}
+
+.accesoPrincipal:hover,
+.accesoPrincipal:focus-visible {
+  border-color: var(--token-color-bosque);
+  background: var(--token-color-bosque);
+}
+
+.accesoPrincipal .accesoDetalle {
+  color: color-mix(in srgb, var(--token-color-superficie) 88%, var(--token-color-bosque-accion));
+}
+
+.accesoPrincipal .accesoIcono {
+  background: color-mix(in srgb, var(--token-color-superficie) 16%, var(--token-color-bosque-accion));
+}
+
+.accesoPrincipal .accesoIcono::after {
+  background: var(--token-color-superficie);
+}
+
+/* ——— Listados recientes ——— */
+
+.panel {
+  margin-block-start: var(--token-espacio-5);
+  padding: var(--token-espacio-5);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.panelCabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--token-espacio-3);
+}
+
+.verTodos {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--token-objetivo-tactil);
+  color: var(--token-color-marca);
+  font-weight: 600;
+}
+
+.aviso {
+  margin: 0 0 var(--token-espacio-3);
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.vacio {
+  margin: 0;
+  padding: var(--token-espacio-4);
+  border-radius: var(--token-radio-m);
+  background: color-mix(in srgb, var(--token-color-marca) 8%, var(--token-color-superficie));
+}
+
+.tablaEnvoltura {
+  overflow-x: auto;
+}
+
+.tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th {
+  padding: var(--token-espacio-3);
+  text-align: start;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+.tabla td {
+  padding: var(--token-espacio-3);
+  vertical-align: middle;
+  border-block-end: 1px solid color-mix(in srgb, var(--token-color-texto) 10%, transparent);
+}
+
+.enlaceFila {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--token-objetivo-tactil);
+  color: var(--token-color-bosque-accion);
+  font-weight: 600;
+}
+
+/* En celular y con movimiento reducido el realce se queda en el cambio de borde. */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tarjeta:hover,
+  .tarjeta:focus-visible,
+  .acceso:hover,
+  .acceso:focus-visible {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  .acceso {
+    transition: none;
+  }
+}

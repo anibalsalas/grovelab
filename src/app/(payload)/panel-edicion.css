@@ -1,0 +1,347 @@
+/**
+ * Vista de edición del panel (plan 07, F6): pestañas como botones, contenido en tarjeta
+ * y barra lateral como tarjeta «Publicación». Dirección visual: docs/Edición de producto
+ * LIGNOFOL en Grovelab-2.png.
+ *
+ * Reviste el DOM de Payload (sin clases propias), por eso es CSS global; solo tokens
+ * `--token-*`. Las pestañas y la tarjeta lateral valen para toda colección con pestañas o
+ * campos laterales; el ícono del título y los de las pestañas son solo de Productos.
+ * Sin capa, para ganar a `@layer payload-default` sin `!important`.
+ */
+
+/* ——— Pestañas ——— */
+
+.tabs-field {
+  margin-block-start: var(--token-espacio-6);
+}
+
+/* Payload extiende las pestañas hasta los bordes (márgenes negativos); aquí van dentro del contenido. */
+.tabs-field {
+  margin-inline: 0;
+}
+
+.tabs-field__content-wrap {
+  padding-inline: 0;
+}
+
+.tabs-field__tabs-wrap {
+  margin-block-end: var(--token-espacio-4);
+}
+
+.tabs-field__tabs {
+  display: flex;
+  min-inline-size: 0;
+  gap: var(--token-espacio-1);
+  padding: var(--token-espacio-1);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 14%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.tabs-field__tabs::before,
+.tabs-field__tabs::after {
+  display: none;
+}
+
+.tabs-field__tab-button {
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-block-size: var(--token-objetivo-tactil);
+  margin: 0;
+  padding: var(--token-espacio-2) var(--token-espacio-3);
+  border-radius: var(--token-radio-m);
+  color: var(--token-color-texto);
+  font-size: 1rem;
+  white-space: nowrap;
+  opacity: 1;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.tabs-field__tab-button::after {
+  display: none;
+}
+
+.tabs-field__tab-button:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+.tabs-field__tab-button--active,
+.tabs-field__tab-button--active:hover {
+  background: var(--token-color-bosque-accion);
+  color: var(--token-color-superficie);
+  font-weight: 600;
+}
+
+/* Una pestaña con errores de validación se distingue por color y por contorno, no solo por color. */
+.tabs-field__tab-button--has-error {
+  color: var(--token-color-error);
+  outline: 1px solid var(--token-color-error);
+  outline-offset: -1px;
+}
+
+.tabs-field__tab-button--active.tabs-field__tab-button--has-error {
+  background: var(--token-color-error);
+  color: var(--token-color-superficie);
+}
+
+/* ——— Contenido de la pestaña en tarjeta ——— */
+
+.tabs-field__tab {
+  padding: var(--token-espacio-6);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+/* ——— Barra lateral como tarjeta ——— */
+
+/* Sin la línea vertical que separa el formulario de la barra lateral: la tarjeta ya la delimita. */
+.document-fields--has-sidebar {
+  --main-border: none;
+}
+
+/* En Productos, la descripción del listado no hace falta bajo el título de un documento. En otras colecciones (p. ej. Pedidos) la descripción avisa de datos personales y se conserva. */
+.template-default__wrap:has(.collection-edit--productos) .doc-header .custom-view-description {
+  display: none;
+}
+
+.document-fields__sidebar-wrap {
+  border-inline-start: 0;
+}
+
+.document-fields__sidebar-fields {
+  margin: var(--token-espacio-6) var(--gutter-h) 0 0;
+  padding: var(--token-espacio-5);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+/* ——— Íconos solo de Productos (el título y las pestañas) ——— */
+
+.template-default__wrap:has(.collection-edit--productos) .doc-header__title {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+}
+
+.template-default__wrap:has(.collection-edit--productos) .doc-header__title::before {
+  content: "";
+  flex: none;
+  inline-size: var(--token-espacio-8);
+  block-size: var(--token-espacio-8);
+  background: var(--token-color-bosque-accion);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8l-9-5-9 5v8l9 5 9-5z'/%3E%3Cpath d='M3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/*
+ * Cultivos, Categorías, Plagas y Medios (plan 07, F6-T03), más Noticias, Zonas, Consultas y Textos del sitio (F7-T02): el mismo título con ícono que Productos y sin la
+ * descripción del listado bajo él. El ícono sale de las variables del menú (panel-iconos.css).
+ */
+.template-default__wrap:has(.collection-edit--cultivos) {
+  --icono-titulo-edicion: var(--icono-cultivos);
+}
+
+.template-default__wrap:has(.collection-edit--categorias) {
+  --icono-titulo-edicion: var(--icono-categorias);
+}
+
+.template-default__wrap:has(.collection-edit--plagas) {
+  --icono-titulo-edicion: var(--icono-plagas);
+}
+
+.template-default__wrap:has(.collection-edit--medios) {
+  --icono-titulo-edicion: var(--icono-medios);
+}
+
+.template-default__wrap:has(.collection-edit--noticias) {
+  --icono-titulo-edicion: var(--icono-noticias);
+}
+
+.template-default__wrap:has(.collection-edit--zonas-comerciales) {
+  --icono-titulo-edicion: var(--icono-zonas);
+}
+
+.template-default__wrap:has(.collection-edit--consultas) {
+  --icono-titulo-edicion: var(--icono-consultas);
+}
+
+.template-default__wrap:has(.global-edit--textos-sitio) {
+  --icono-titulo-edicion: var(--icono-textos);
+}
+
+.template-default__wrap:has(:is(
+    .collection-edit--cultivos,
+    .collection-edit--categorias,
+    .collection-edit--plagas,
+    .collection-edit--medios,
+    .collection-edit--noticias,
+    .collection-edit--zonas-comerciales,
+    .collection-edit--consultas,
+    .global-edit--textos-sitio
+  ))
+  .doc-header
+  .custom-view-description {
+  display: none;
+}
+
+.template-default__wrap:has(:is(
+    .collection-edit--cultivos,
+    .collection-edit--categorias,
+    .collection-edit--plagas,
+    .collection-edit--medios,
+    .collection-edit--noticias,
+    .collection-edit--zonas-comerciales,
+    .collection-edit--consultas,
+    .global-edit--textos-sitio
+  ))
+  .doc-header__title {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+}
+
+.template-default__wrap:has(:is(
+    .collection-edit--cultivos,
+    .collection-edit--categorias,
+    .collection-edit--plagas,
+    .collection-edit--medios,
+    .collection-edit--noticias,
+    .collection-edit--zonas-comerciales,
+    .collection-edit--consultas,
+    .global-edit--textos-sitio
+  ))
+  .doc-header__title::before {
+  content: "";
+  flex: none;
+  inline-size: var(--token-espacio-8);
+  block-size: var(--token-espacio-8);
+  background: var(--token-color-bosque-accion);
+  mask: var(--icono-titulo-edicion) center / contain no-repeat;
+}
+
+.collection-edit--productos .tabs-field__tab-button::before {
+  content: "";
+  flex: none;
+  inline-size: var(--token-espacio-5);
+  block-size: var(--token-espacio-5);
+  background: currentColor;
+  mask: var(--icono-pestana, none) center / contain no-repeat;
+}
+
+.collection-edit--productos .tabs-field__tab-button:nth-child(1) {
+  --icono-pestana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M14 3v5h5M9 13h7M9 17h7'/%3E%3C/svg%3E");
+}
+
+.collection-edit--productos .tabs-field__tab-button:nth-child(2) {
+  --icono-pestana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.5'/%3E%3Cpath d='M21 16l-5-5-9 9'/%3E%3C/svg%3E");
+}
+
+.collection-edit--productos .tabs-field__tab-button:nth-child(3) {
+  --icono-pestana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8l-9-5-9 5v8l9 5 9-5z'/%3E%3Cpath d='M3 8l9 5 9-5M12 13v8'/%3E%3C/svg%3E");
+}
+
+.collection-edit--productos .tabs-field__tab-button:nth-child(4) {
+  --icono-pestana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19C5 10 10 5 20 5c0 10-5 15-14 15'/%3E%3Cpath d='M5 19c3-5 6-8 10-10'/%3E%3C/svg%3E");
+}
+
+.collection-edit--productos .tabs-field__tab-button:nth-child(5) {
+  --icono-pestana: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6L5 19a2 2 0 002 3h10a2 2 0 002-3l-5-10V3'/%3E%3Cpath d='M7.5 15h9'/%3E%3C/svg%3E");
+}
+
+/* ——— Listado de Pedidos: lista a la izquierda y panel de detalle a la derecha ——— */
+
+/* Con el panel abierto, el listado pasa a dos columnas; sin panel no cambia nada. */
+.collection-list--pedidos .collection-list__wrap:has([data-panel-detalle]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+  column-gap: var(--token-espacio-6);
+  align-items: start;
+}
+
+.collection-list--pedidos .collection-list__wrap:has([data-panel-detalle]) > * {
+  grid-column: 1;
+}
+
+/* Sin scroll propio ni posición fija: el panel se desplaza con la página y así hay una sola barra de desplazamiento. */
+.collection-list--pedidos .collection-list__wrap > [data-panel-detalle] {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+}
+
+/* Con el panel abierto la tabla tiene menos ancho: la columna «Productos» (que el panel ya muestra) se oculta
+   para que «Estado», «Unidades» y el botón «Ver detalle» sigan a la vista. */
+.collection-list--pedidos .collection-list__wrap:has([data-panel-detalle]) table :is(th, td):nth-child(5) {
+  display: none;
+}
+
+/* Fila del pedido cuyo detalle está abierto. */
+.collection-list--pedidos tr[data-seleccionado] > td {
+  background: color-mix(in srgb, var(--token-color-marca) 14%, var(--token-color-superficie));
+}
+
+/* En pantallas angostas no hay sitio para dos columnas: el panel se abre como una ventana sobre el listado. */
+@media (max-width: 1100px) {
+  .collection-list--pedidos .collection-list__wrap:has([data-panel-detalle]) {
+    display: block;
+  }
+
+  .collection-list--pedidos .collection-list__wrap > [data-panel-detalle] {
+    /* Cajón a la derecha (a pantalla completa en celular), por encima del botón de menú de Payload. */
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: min(100%, 32rem);
+    z-index: var(--z-popup, 60);
+    block-size: 100dvh;
+    box-shadow: var(--token-sombra-m);
+    border-radius: 0;
+    /* El único desplazamiento es el de la propia ventana; no se pasa a la página de atrás. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Con la ventana abierta, la página de atrás no se desplaza (evita la doble barra). */
+  html:has(.collection-list--pedidos [data-panel-detalle]),
+  body:has(.collection-list--pedidos [data-panel-detalle]) {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* Mi cuenta: el bloque «Configuración de Payload» tiene un elemento oculto (texto de apoyo de la lista de idioma)
+     que ensancha la página; se recorta en vez de dejar desplazamiento horizontal. */
+  .payload-settings {
+    overflow-x: clip;
+  }
+
+  /* La fila de estado y fechas del documento se parte en líneas en vez de salirse de la pantalla. */
+  .doc-controls__meta {
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+    row-gap: var(--token-espacio-1);
+  }
+
+  /* En celular las pestañas se desplazan en horizontal en vez de apretarse. */
+  .tabs-field__tabs-wrap {
+    overflow-x: auto;
+  }
+
+  .tabs-field__tabs {
+    inline-size: max-content;
+  }
+
+  .tabs-field__tab {
+    padding: var(--token-espacio-4);
+  }
+
+  .document-fields__sidebar-fields {
+    margin-inline: var(--gutter-h);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-field__tab-button {
+    transition: none;
+  }
+}

@@ -39,8 +39,9 @@ const DESCRIPCION =
 /**
  * Campo `slug` compartido por las colecciones del catálogo.
  * Sigue siendo obligatorio y único en la base; en el panel se puede dejar vacío porque el hook lo completa.
+ * `ancho` (p. ej. `"50%"`) es para colocarlo en una columna de un `row`; no cambia el esquema.
  */
-export function campoSlug(descripcionExtra?: string): TextField {
+export function campoSlug(descripcionExtra?: string, ancho?: string): TextField {
   return {
     name: "slug",
     type: "text",
@@ -50,6 +51,8 @@ export function campoSlug(descripcionExtra?: string): TextField {
     index: true,
     admin: {
       description: descripcionExtra ? `${descripcionExtra} ${DESCRIPCION}` : DESCRIPCION,
+      // `width` solo funciona dentro de un `row` (columnas del formulario del panel).
+      ...(ancho ? { width: ancho } : {}),
     },
     hooks: {
       beforeValidate: [

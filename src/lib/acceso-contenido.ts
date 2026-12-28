@@ -12,7 +12,7 @@ export function rolDe(usuario: unknown): Rol | undefined {
   return undefined;
 }
 
-function esAdministradorOEditor(usuario: unknown): boolean {
+export function esAdministradorOEditor(usuario: unknown): boolean {
   const rol = rolDe(usuario);
   return rol === "administrador" || rol === "editor";
 }

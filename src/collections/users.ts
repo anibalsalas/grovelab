@@ -68,7 +68,10 @@ export const Users: CollectionConfig = {
     plural: "Usuarios",
   },
   admin: {
+    group: "Administración",
     useAsTitle: "email",
+    defaultColumns: ["email", "role", "updatedAt"],
+    description: "Cuentas del panel y su rol. Solo el administrador las crea y las gestiona.",
     hidden: ({ user }) => !isAdministrador(userFromAuth(user)),
   },
   auth: {
@@ -93,6 +96,7 @@ export const Users: CollectionConfig = {
       label: "Rol",
       required: true,
       defaultValue: "editor",
+      admin: { components: { Cell: "/components/panel/celda-rol-usuario#CeldaRolUsuario" } },
       options: [
         {
           label: "Administrador",
