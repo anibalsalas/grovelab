@@ -174,7 +174,10 @@ export function HeroCultivos({
                     alt={foto.imagen.alt?.trim() ?? ""}
                     fill
                     sizes="(min-width: 56rem) 18rem, 30vw"
-                    priority
+                    loading="eager"
+                    // Solo la foto central (índice 1, la más grande del mosaico) es candidata a
+                    // LCP; las otras dos no compiten por prioridad de descarga (plan 08, F3-T04).
+                    fetchPriority={indice === 1 ? "high" : undefined}
                     className={estilos.imagen}
                   />
                 </span>

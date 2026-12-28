@@ -81,7 +81,8 @@ export function HeroServicios({
                 src={foto.url}
                 alt={foto.alt}
                 fill
-                preload
+                loading="eager"
+                fetchPriority="high"
                 sizes="(min-width: 56rem) 38vw, 90vw"
                 className={estilos.foto}
                 data-asienta

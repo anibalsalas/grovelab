@@ -77,7 +77,8 @@ export function HeroNosotros({
                   src={principal.url}
                   alt={principal.alt}
                   fill
-                  preload
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(min-width: 56rem) 40vw, 90vw"
                   className={estilos.foto}
                   data-asienta
@@ -94,6 +95,7 @@ export function HeroNosotros({
                       src={secundaria.url}
                       alt={secundaria.alt}
                       fill
+                      loading="eager"
                       sizes="(min-width: 56rem) 18vw, 40vw"
                       className={estilos.foto}
                     />

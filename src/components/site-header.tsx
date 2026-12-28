@@ -33,7 +33,13 @@ export async function SiteHeader() {
           className={`focus-visible:rounded-sm ${estilos.logo}`}
           aria-label="Grovelab — Inicio"
         >
-          <Image src={logoGrovelab} alt="Grovelab" className="h-9 w-auto" priority />
+          <Image
+            src={logoGrovelab}
+            alt="Grovelab"
+            className="h-9 w-auto"
+            loading="eager"
+            fetchPriority="high"
+          />
         </Link>
         <div className="flex items-center gap-3">
           <MenuPrincipal
