@@ -7,6 +7,7 @@ import {
 import { hayCultivosPublicados } from "@/lib/hay-cultivos-publicados.ts";
 import { hayZonasPublicadas } from "@/lib/hay-zonas-publicadas.ts";
 import { getPayloadClient } from "@/lib/payload-client";
+import { slugsPublicados } from "@/lib/slugs-publicados.ts";
 
 // Sin esto Next genera el sitemap una sola vez al compilar y no ve las
 // noticias ni los cultivos publicados después.
@@ -27,18 +28,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const ahora = new Date();
 
   const payload = await getPayloadClient();
-  const [textos, noticias, hayCultivos, hayZonas] = await Promise.all([
-    obtenerTextosSitioPublico(),
-    payload.find({
-      overrideAccess: false,
-      collection: "noticias",
-      limit: 500,
-      depth: 0,
-      sort: "-fecha",
-    }),
-    hayCultivosPublicados(),
-    hayZonasPublicadas(),
-  ]);
+  const [textos, noticias, hayCultivos, hayZonas, productos, cultivos] =
+    await Promise.all([
+      obtenerTextosSitioPublico(),
+      payload.find({
+        overrideAccess: false,
+        collection: "noticias",
+        limit: 500,
+        depth: 0,
+        sort: "-fecha",
+      }),
+      hayCultivosPublicados(),
+      hayZonasPublicadas(),
+      slugsPublicados("productos"),
+      slugsPublicados("cultivos"),
+    ]);
 
   // Cultivos y Zonas solo se listan si hay algo publicado (si no, la ruta es 404).
   const rutas: string[] = [...rutasEstaticas];
@@ -72,6 +76,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
     });
+  }
+
+  for (const producto of productos) {
+    entradas.push({
+      url: `${base}/productos/${producto.slug}`,
+      lastModified: new Date(producto.updatedAt),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
+
+  if (hayCultivos) {
+    for (const cultivo of cultivos) {
+      entradas.push({
+        url: `${base}/cultivos/${cultivo.slug}`,
+        lastModified: new Date(cultivo.updatedAt),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
   }
 
   return entradas;
