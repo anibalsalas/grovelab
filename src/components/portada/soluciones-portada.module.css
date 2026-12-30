@@ -1,0 +1,52 @@
+/**
+ * Rejilla de «Nuestras soluciones»: hasta 3 productos que ocupan todo el ancho del
+ * contenido (mismos márgenes que el resto de la portada). Hasta 48 rem, una columna; desde
+ * 48 rem, una columna por producto (1, 2 o 3 según `data-cantidad`, así 1 o 2 productos
+ * tampoco dejan huecos).
+ */
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-4);
+  margin: var(--token-espacio-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada celda es el contenedor de su tarjeta (ver `tarjeta-solucion.module.css`). */
+.elemento {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* Un solo producto: una tarjeta centrada, no un bloque de ancho completo. */
+.rejilla[data-cantidad="1"] {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .rejilla {
+    gap: var(--token-espacio-5);
+  }
+
+  .rejilla[data-cantidad="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rejilla[data-cantidad="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .rejilla {
+    gap: var(--token-espacio-6);
+  }
+}
+
+.pie {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--token-espacio-8);
+}

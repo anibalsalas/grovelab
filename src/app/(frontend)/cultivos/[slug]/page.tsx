@@ -7,35 +7,42 @@ import { Migas } from "@/components/ui/migas";
 import { TarjetaProducto } from "@/components/ui/tarjeta-producto";
 import { TransicionPagina } from "@/components/animacion/transicion-pagina";
 import { clasesMain, idContenidoPrincipal } from "@/lib/clases-sitio";
-import { primeraImagen } from "@/lib/medio-populado.ts";
+import { obtenerCultivoPorSlug } from "@/lib/cultivos/obtener-cultivo-por-slug.ts";
+import { descripcionSeo, tituloSeo } from "@/lib/metadatos-seo.ts";
+import { medioPopulado, primeraImagen } from "@/lib/medio-populado.ts";
 import { nombreTransicionCultivo } from "@/lib/nombres-transicion.ts";
+import { openGraphBase } from "@/lib/open-graph-base.ts";
 import { getPayloadClient } from "@/lib/payload-client";
+import { slugsPublicados } from "@/lib/slugs-publicados.ts";
 import listado from "@/styles/listado.module.css";
 
-export const dynamic = "force-dynamic";
+/** Pregenerada: se refresca al guardar en el panel y, como respaldo, cada hora (plan 05). */
+export const revalidate = 3600;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+export async function generateStaticParams() {
+  return slugsPublicados("cultivos");
+}
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const payload = await getPayloadClient();
-  const resultado = await payload.find({
-    collection: "cultivos",
-    limit: 1,
-    where: { slug: { equals: slug } },
-    depth: 0,
-  });
-  const cultivo = resultado.docs[0];
+  const cultivo = await obtenerCultivoPorSlug(slug);
   if (!cultivo) {
     return { title: "Cultivo no encontrado" };
   }
+  const datosSeo = { tipo: "cultivo" as const, nombre: cultivo.nombre, resumen: cultivo.resumen };
+  const foto = medioPopulado(cultivo.imagen);
   return {
-    title: cultivo.nombre,
-    description: cultivo.resumen ?? undefined,
+    title: tituloSeo(datosSeo),
+    description: descripcionSeo(datosSeo),
+    openGraph: foto?.url
+      ? { ...openGraphBase, images: [{ url: foto.url, alt: foto.alt?.trim() || cultivo.nombre }] }
+      : undefined,
   };
 }
 
@@ -43,18 +50,13 @@ export default async function CultivoPage({ params }: PageProps) {
   const { slug } = await params;
   const payload = await getPayloadClient();
 
-  const cultivoResult = await payload.find({
-    collection: "cultivos",
-    limit: 1,
-    where: { slug: { equals: slug } },
-    depth: 0,
-  });
-  const cultivo = cultivoResult.docs[0];
+  const cultivo = await obtenerCultivoPorSlug(slug);
   if (!cultivo) {
     notFound();
   }
 
   const productosResult = await payload.find({
+    overrideAccess: false,
     collection: "productos",
     limit: 50,
     where: {

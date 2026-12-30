@@ -1,0 +1,326 @@
+/* Layout general en Tailwind (clases en el TSX); aquí solo lo que Tailwind no resuelve
+   con claridad: radios con aspecto de chip, selector de cantidad y contador.
+   Todo con var(--token-*). Sin movimiento: la confirmación es texto en aria-live. */
+
+.bloque {
+  display: grid;
+  gap: var(--token-espacio-4);
+  max-width: 28rem;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 25%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  padding: var(--token-espacio-5);
+}
+
+.grupo {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.leyenda {
+  /* Bloque: la etiqueta «Cantidad» es un <label> y, en línea, se pegaba al botón −. */
+  display: block;
+  padding: 0;
+  margin-bottom: var(--token-espacio-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* El input queda en el flujo (no display:none) para que el radio sea operable con teclado. */
+.opcion {
+  position: relative;
+}
+
+.opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcionTexto {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+  border-radius: var(--token-radio-s);
+  background: var(--token-color-fondo);
+  padding: 0 var(--token-espacio-4);
+  font-size: 0.9375rem;
+  color: var(--token-color-texto);
+}
+
+.opcion input:checked + .opcionTexto {
+  border-color: var(--token-color-marca);
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.opcion input:focus-visible + .opcionTexto {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+.cantidad {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.pasoCantidad,
+.campoCantidad {
+  min-height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+  background: var(--token-color-fondo);
+  color: var(--token-color-texto);
+  font: inherit;
+}
+
+.pasoCantidad {
+  min-width: 2.75rem;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.pasoCantidad:first-child {
+  border-radius: var(--token-radio-s) 0 0 var(--token-radio-s);
+}
+
+.pasoCantidad:last-child {
+  border-radius: 0 var(--token-radio-s) var(--token-radio-s) 0;
+}
+
+.campoCantidad {
+  width: 4.5rem;
+  border-inline: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pasoCantidad:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, var(--token-color-fondo));
+}
+
+.pasoCantidad:focus-visible,
+.campoCantidad:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+  position: relative;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--token-color-error);
+}
+
+.estado {
+  min-height: 1.5rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--token-color-texto);
+}
+
+.aviso {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--token-color-aviso);
+}
+
+.enlaceEstado {
+  color: var(--token-color-marca);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pasoCantidad:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Acción secundaria con aspecto de enlace (Quitar, Vaciar pedido, Entendido, Cancelar). */
+.accionTexto {
+  min-height: 2.75rem;
+  padding: 0 var(--token-espacio-2);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.accionTexto:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+  border-radius: var(--token-radio-s);
+}
+
+.bloqueAvisos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--token-espacio-3);
+  margin-bottom: var(--token-espacio-6);
+  border: 1px solid var(--token-color-aviso);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  padding: var(--token-espacio-4) var(--token-espacio-5);
+  font-size: 0.9375rem;
+  color: var(--token-color-texto);
+}
+
+/* Campo trampa del formulario: fuera de pantalla, sin ocupar espacio ni recibir foco. */
+.trampa {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.exito {
+  display: grid;
+  gap: var(--token-espacio-3);
+  max-width: 32rem;
+  border: 1px solid var(--token-color-exito);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  padding: var(--token-espacio-6);
+}
+
+/* Botón «Mi pedido» de la cabecera: abre el carrito lateral. */
+.contador {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--token-espacio-2);
+  border: 1px solid var(--token-color-marca);
+  border-radius: var(--token-radio-m);
+  background: transparent;
+  padding: 0 var(--token-espacio-3);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  cursor: pointer;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.contador:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
+}
+
+.contador:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+.iconoCarrito {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hasta 64 rem la cifra es una insignia sobre el icono: el botón no ensancha la cabecera. */
+.cifra {
+  position: absolute;
+  top: calc(-1 * var(--token-espacio-2));
+  right: calc(-1 * var(--token-espacio-2));
+  display: inline-flex;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--token-color-fondo);
+  border-radius: 999px;
+  background: var(--token-color-marca);
+  padding: 0 var(--token-espacio-1);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--token-color-fondo);
+  box-sizing: content-box;
+}
+
+@media (min-width: 64rem) {
+  .cifra {
+    position: static;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    padding: 0 var(--token-espacio-2);
+    font-size: inherit;
+    box-sizing: border-box;
+  }
+}
+
+/* Microanimación al agregar: la cifra «salta» una vez (transform, sin rebote largo). */
+.cifraSalta {
+  animation: cifra-salta var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@keyframes cifra-salta {
+  0% {
+    scale: 1;
+  }
+
+  40% {
+    scale: 1.3;
+  }
+
+  100% {
+    scale: 1;
+  }
+}
+
+/*
+ * Solo icono y cifra hasta 64 rem; el nombre accesible no cambia. Con la etiqueta, la
+ * navegación de escritorio (visible desde 48 rem) no cabe en una línea y la cabecera crece.
+ */
+.etiquetaContador {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .etiquetaContador {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contador {
+    transition: none;
+  }
+
+  .cifraSalta {
+    animation: none;
+  }
+}

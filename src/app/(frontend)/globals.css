@@ -18,6 +18,7 @@
   --color-exito: var(--token-color-exito);
   --color-error: var(--token-color-error);
   --color-aviso: var(--token-color-aviso);
+  --color-sobre-foto: var(--token-color-sobre-foto);
 
   --font-titular: var(--token-font-titular);
   --font-texto: var(--token-font-texto);

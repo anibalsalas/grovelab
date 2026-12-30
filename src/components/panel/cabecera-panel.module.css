@@ -1,0 +1,184 @@
+/*
+ * Encabezado del panel (plan 07, F4): ícono de inicio de las migas, «Ver sitio público» y menú
+ * de cuenta. CSS Module porque son componentes propios; solo tokens `--token-*`.
+ * Dirección visual: docs/Panel de control agrícola de Grovelab-3.png.
+ */
+
+.soloLectores {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.iconoInicio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--token-color-bosque-accion);
+}
+
+.iconoInicio svg,
+.verSitio svg {
+  inline-size: var(--token-espacio-5);
+  block-size: var(--token-espacio-5);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ——— Ver sitio público ——— */
+
+.verSitio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-block-size: var(--token-objetivo-tactil);
+  min-inline-size: var(--token-objetivo-tactil);
+  justify-content: center;
+  padding-inline: var(--token-espacio-3);
+  border-radius: var(--token-radio-m);
+  color: var(--token-color-texto);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.verSitio:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+/* ——— Menú de cuenta ——— */
+
+.cuenta {
+  position: relative;
+}
+
+.cuentaBoton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+  min-block-size: var(--token-objetivo-tactil);
+  min-inline-size: var(--token-objetivo-tactil);
+  justify-content: center;
+  padding: var(--token-espacio-1) var(--token-espacio-2);
+  border: 0;
+  border-radius: var(--token-radio-m);
+  background: none;
+  color: var(--token-color-texto);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.cuentaBoton:hover,
+.cuentaBoton[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--token-espacio-9);
+  block-size: var(--token-espacio-9);
+  border-radius: 50%;
+  background: var(--token-color-bosque-accion);
+  color: var(--token-color-superficie);
+  font-weight: 700;
+}
+
+.cuentaTextos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.cuentaNombre {
+  font-weight: 600;
+}
+
+.cuentaRol {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.flecha {
+  inline-size: var(--token-espacio-4);
+  block-size: var(--token-espacio-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cuentaMenu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--token-espacio-1));
+  inset-inline-end: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 15rem;
+  padding: var(--token-espacio-2);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 14%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  box-shadow: var(--token-sombra-m);
+}
+
+.cuentaCorreo {
+  margin: 0;
+  padding: var(--token-espacio-2) var(--token-espacio-3);
+  border-block-end: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+  overflow-wrap: anywhere;
+}
+
+.cuentaOpcion {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--token-objetivo-tactil);
+  padding-inline: var(--token-espacio-3);
+  border-radius: var(--token-radio-m);
+  color: var(--token-color-texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cuentaOpcion:hover,
+.cuentaOpcion:focus-visible {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+/* En celular solo queda el avatar y el ícono: el nombre y el texto de «Ver sitio» se ocultan a la vista. */
+@media (max-width: 40rem) {
+  .cuentaTextos,
+  .flecha {
+    display: none;
+  }
+
+  .verSitioTexto {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verSitio,
+  .cuentaBoton {
+    transition: none;
+  }
+}

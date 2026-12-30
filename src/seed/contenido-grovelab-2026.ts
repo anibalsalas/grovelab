@@ -14,7 +14,7 @@
 export const contenidoGrovelab2026 = {
   titularPortada: "Nutre y protege tus cultivos.",
   subtituloPortada:
-    "En GROVELAB trabajamos para brindar al agricultor soluciones especializadas que respondan a las necesidades de sus cultivos en cada etapa de desarrollo, contribuyendo a mejorar su desempeño productivo y enfrentar los desafíos de la agricultura moderna, productiva y sostenible.",
+    "Soluciones especializadas para una agricultura productiva y sostenible.",
   contacto: {
     telefono: "+51 987 524 473",
     correo: "ventas@grovelabperu.com.pe",

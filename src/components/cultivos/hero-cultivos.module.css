@@ -1,0 +1,260 @@
+/**
+ * Banner de /cultivos. Elección de estilos: CSS Module (mosaico con capas, regla de ocultación
+ * previa a GSAP y varios estados). Altura moderada: el catálogo queda cerca de la primera pantalla.
+ * Contraste: texto crema sobre el degradado de marca (≥ 5:1), igual que el cierre de la portada.
+ * Solo se anima `transform` y `opacity`.
+ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, var(--token-color-marca), var(--token-color-exito));
+  color: var(--token-color-fondo);
+}
+
+.rejilla {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--token-espacio-8);
+  padding-block: var(--token-espacio-10);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: var(--token-espacio-12);
+    padding-block: var(--token-espacio-12);
+  }
+}
+
+/* ——— Texto ——— */
+
+.etiqueta {
+  margin-bottom: var(--token-espacio-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--token-color-fondo) 85%, var(--token-color-acento));
+}
+
+.lead {
+  max-width: 34rem;
+  margin-top: var(--token-espacio-4);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--token-color-fondo) 95%, transparent);
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2) var(--token-espacio-6);
+  margin-top: var(--token-espacio-5);
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.cifras strong {
+  font-family: var(--token-font-titular);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-3);
+  margin-top: var(--token-espacio-6);
+}
+
+.botonClaro,
+.botonContorno {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-6);
+  border-radius: var(--token-radio-m);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.botonClaro {
+  background: var(--token-color-fondo);
+  color: var(--token-color-marca);
+  box-shadow: var(--token-sombra-s);
+}
+
+.botonClaro:hover {
+  background: color-mix(in srgb, var(--token-color-fondo) 90%, transparent);
+}
+
+.botonContorno {
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 70%, transparent);
+  color: var(--token-color-fondo);
+}
+
+.botonContorno:hover {
+  background: color-mix(in srgb, var(--token-color-fondo) 14%, transparent);
+}
+
+.botonClaro:focus-visible,
+.botonContorno:focus-visible {
+  outline: 3px solid var(--token-color-fondo);
+  outline-offset: 3px;
+}
+
+.icono {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+/* ——— Mosaico de fotos ——— */
+
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--token-espacio-3);
+}
+
+.foto {
+  position: relative;
+  top: 0;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--token-radio-l);
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 28%, transparent);
+  background: color-mix(in srgb, var(--token-color-fondo) 12%, transparent);
+  box-shadow: var(--token-sombra-m);
+}
+
+/* La capa es más alta que el marco: el parallax mueve la foto sin dejar bordes vacíos. */
+.capa {
+  position: absolute;
+  inset-block: calc(-1 * var(--token-espacio-8));
+  inset-inline: 0;
+}
+
+.imagen {
+  object-fit: cover;
+}
+
+.leyenda {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--token-espacio-6) var(--token-espacio-3) var(--token-espacio-2);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--token-color-texto) 75%, transparent),
+    transparent
+  );
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-fondo);
+}
+
+@media (min-width: 56rem) {
+  .mosaico {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--token-espacio-4);
+  }
+
+  /* Composición escalonada: la foto del centro es más alta y las de los lados quedan desfasadas. */
+  .foto {
+    aspect-ratio: 3 / 4.4;
+  }
+
+  /* Con `top` (y no `transform`) para no pelear con el `y` que anima GSAP en la entrada. */
+  .foto0 {
+    top: var(--token-espacio-6);
+  }
+
+  .foto1 {
+    aspect-ratio: 3 / 5;
+  }
+
+  .foto2 {
+    top: calc(-1 * var(--token-espacio-6));
+  }
+}
+
+/* ——— Decoración ——— */
+
+.resplandor {
+  position: absolute;
+  z-index: 0;
+  top: calc(-1 * var(--token-espacio-16));
+  right: 8%;
+  width: 22rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--token-color-acento) 34%, transparent),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.arco {
+  position: absolute;
+  z-index: 0;
+  bottom: calc(-1 * var(--token-espacio-4));
+  left: calc(-1 * var(--token-espacio-12));
+  width: 14rem;
+  height: 16rem;
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 22%, transparent);
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+  background: color-mix(in srgb, var(--token-color-fondo) 5%, transparent);
+  pointer-events: none;
+}
+
+/*
+ * Mientras GSAP no toma el control, el contenido se ve normal. Solo si hay JavaScript y no se
+ * pidió menos movimiento se oculta hasta su aparición; un respaldo lo revela a los 4 s.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero:not([data-listo]) [data-aparece],
+  .hero:not([data-listo]) [data-foto] {
+    opacity: 0;
+    animation: hero-seguro 0s linear 4s forwards;
+  }
+}
+
+@keyframes hero-seguro {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .botonClaro:hover,
+  .botonContorno:hover {
+    transform: translateY(calc(-1 * var(--token-espacio-1) / 2));
+  }
+
+  .botonClaro:hover .icono {
+    transform: translateX(var(--token-espacio-1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botonClaro,
+  .botonContorno,
+  .icono {
+    transition: none;
+  }
+}

@@ -1,0 +1,236 @@
+/**
+ * Hero de Nosotros. CSS Module: capas, cálculos y composición de fotos superpuestas.
+ * Fondo de marca oscurecido hacia la tinta del logo: el texto crema supera 5:1 en todo
+ * el degradado (marca sola ya da ≈ 5.3:1 contra fondo).
+ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--token-color-fondo);
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 85% 10%,
+      color-mix(in srgb, var(--token-color-acento) 22%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      var(--token-color-marca),
+      color-mix(in srgb, var(--token-color-marca) 55%, var(--token-color-texto))
+    );
+}
+
+/* Surcos tenues de fondo: líneas paralelas, como un campo visto desde arriba. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    -24deg,
+    transparent 0 var(--token-espacio-10),
+    color-mix(in srgb, var(--token-color-fondo) 5%, transparent) var(--token-espacio-10)
+      calc(var(--token-espacio-10) + 1px)
+  );
+  mask-image: linear-gradient(to left, black, transparent 70%);
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-12);
+  padding-block: var(--token-espacio-14) var(--token-espacio-16);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: var(--token-espacio-16);
+    min-height: min(42rem, 78svh);
+    padding-block: var(--token-espacio-16);
+  }
+}
+
+/* ——— Texto ——— */
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+  font-family: var(--token-font-texto);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.trazo {
+  display: block;
+  width: var(--token-espacio-10);
+  height: var(--token-grosor-surco);
+  background: color-mix(in srgb, var(--token-color-acento) 60%, var(--token-color-fondo));
+}
+
+.desde {
+  font-weight: 500;
+  color: color-mix(in srgb, var(--token-color-fondo) 85%, transparent);
+}
+
+.titular {
+  margin-top: var(--token-espacio-5);
+  max-width: 18ch;
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h1) * 1.3);
+  font-weight: 700;
+  line-height: var(--token-interlineado-h1);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.firma {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+  margin-top: var(--token-espacio-8);
+  padding: var(--token-espacio-3) var(--token-espacio-5) var(--token-espacio-3) var(--token-espacio-3);
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 25%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--token-color-fondo) 8%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.firmaIcono {
+  flex-shrink: 0;
+  width: var(--token-espacio-9);
+  height: var(--token-espacio-9);
+  padding: var(--token-espacio-2);
+  border-radius: 50%;
+  background: var(--token-color-fondo);
+  color: var(--token-color-marca);
+}
+
+.firmaNombre {
+  font-weight: 600;
+}
+
+.bajar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-11);
+  margin-top: var(--token-espacio-6);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: color-mix(in srgb, var(--token-color-fondo) 45%, transparent);
+  transition: text-decoration-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.bajar:hover {
+  text-decoration-color: currentColor;
+}
+
+.bajar:focus-visible {
+  outline-color: var(--token-color-fondo);
+}
+
+.bajarIcono {
+  width: var(--token-espacio-5);
+  height: var(--token-espacio-5);
+  transform: rotate(90deg);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bajar:hover .bajarIcono {
+    transform: rotate(90deg) translateX(var(--token-espacio-1));
+  }
+}
+
+/* ——— Composición de fotos ——— */
+
+.visual {
+  position: relative;
+  /* Reserva el alto antes de cargar la imagen: sin salto de diseño. */
+  aspect-ratio: 4 / 4.4;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.anioFondo {
+  position: absolute;
+  right: calc(-1 * var(--token-espacio-2));
+  bottom: calc(-1 * var(--token-espacio-4));
+  /* Encima de las fotos, solo en contorno: cruza el borde inferior de la composición. */
+  z-index: 3;
+  pointer-events: none;
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h1) * 2.6);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--token-color-fondo) 75%, transparent);
+  user-select: none;
+}
+
+.capaPrincipal {
+  position: absolute;
+  inset: 0 0 12% 14%;
+  z-index: 1;
+}
+
+.capaSecundaria {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 46%;
+  aspect-ratio: 4 / 5;
+}
+
+.marcoPrincipal,
+.marcoSecundario {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--token-radio-l);
+}
+
+.marcoPrincipal {
+  /* Forma de hoja: una esquina redondeada amplia que rompe el rectángulo. */
+  border-top-left-radius: calc(var(--token-radio-l) * 12);
+  box-shadow: var(--token-sombra-m);
+}
+
+.marcoSecundario {
+  border: var(--token-espacio-1) solid color-mix(in srgb, var(--token-color-marca) 70%, var(--token-color-texto));
+  box-shadow: var(--token-sombra-m);
+}
+
+.relleno {
+  position: absolute;
+  inset: 0;
+}
+
+.foto {
+  object-fit: cover;
+}
+
+@media (max-width: 55.99rem) {
+  .visual {
+    max-width: 26rem;
+  }
+}

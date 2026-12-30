@@ -1,0 +1,182 @@
+/**
+ * CTA final. La franja de color la pone CintaSeccion (tono marca); aquí van la
+ * composición, la decoración y el borde «surco» hacia el pie.
+ * Contraste: texto crema sobre marca (≥ 5:1) en todo el degradado.
+ */
+
+.banda {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.contenido {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--token-espacio-14) calc(var(--token-espacio-14) + var(--token-surco-alto));
+}
+
+@media (min-width: 56rem) {
+  .contenido {
+    padding-block: var(--token-espacio-16) calc(var(--token-espacio-16) + var(--token-surco-alto));
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-8);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: var(--token-espacio-16);
+  }
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-3);
+}
+
+@media (min-width: 56rem) {
+  .acciones {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ——— Botones ——— */
+
+.boton {
+  min-height: var(--token-espacio-12);
+  padding-inline: var(--token-espacio-8);
+  gap: var(--token-espacio-2);
+  font-weight: 600;
+  transition:
+    transform var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+/* Secundario sobre marca: contorno claro, sin relleno. */
+.botonContorno {
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 70%, transparent);
+  background: transparent;
+  color: var(--token-color-fondo);
+  box-shadow: none;
+}
+
+.botonContorno:hover {
+  background: color-mix(in srgb, var(--token-color-fondo) 14%, transparent);
+}
+
+.flecha {
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .boton:hover {
+    transform: translateY(calc(-1 * var(--token-espacio-1) / 2));
+  }
+
+  .boton:hover .flecha {
+    transform: translateX(var(--token-espacio-1));
+  }
+}
+
+/* ——— Decoración ——— */
+
+.decoracion {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.arcoGrande,
+.arcoMedio {
+  position: absolute;
+  bottom: calc(-1 * var(--token-espacio-4));
+  border: 1px solid color-mix(in srgb, var(--token-color-fondo) 22%, transparent);
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+}
+
+.arcoGrande {
+  right: calc(-1 * var(--token-espacio-12));
+  width: 16rem;
+  height: 19rem;
+  background: color-mix(in srgb, var(--token-color-fondo) 5%, transparent);
+}
+
+.arcoMedio {
+  right: var(--token-espacio-8);
+  width: 10rem;
+  height: 13rem;
+  border-color: color-mix(in srgb, var(--token-color-acento) 55%, var(--token-color-fondo));
+  opacity: 0.55;
+}
+
+@media (min-width: 56rem) {
+  .arcoGrande {
+    right: 6%;
+    width: 22rem;
+    height: 25rem;
+  }
+
+  .arcoMedio {
+    right: calc(6% + 6rem);
+    width: 14rem;
+    height: 17rem;
+  }
+}
+
+.resplandor {
+  position: absolute;
+  top: calc(-1 * var(--token-espacio-16));
+  right: 8%;
+  width: 20rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--token-color-acento) 38%, transparent),
+    transparent 68%
+  );
+}
+
+/* ——— Borde «surco» hacia el pie (lomos del color del pie, subiendo desde abajo) ——— */
+
+.borde {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: var(--token-surco-alto);
+  /* El mismo color del pie (fondo-banda-alt), para que la franja continúe sin costura. */
+  background: var(--token-color-fondo-banda-alt);
+  pointer-events: none;
+}
+
+@supports (mask-repeat: repeat-x) or (-webkit-mask-repeat: repeat-x) {
+  .borde {
+    -webkit-mask: var(--token-surco-forma) repeat-x left bottom / var(--token-surco-periodo) 100%;
+    mask: var(--token-surco-forma) repeat-x left bottom / var(--token-surco-periodo) 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .flecha {
+    transition: none;
+  }
+}

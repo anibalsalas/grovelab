@@ -23,6 +23,14 @@
   --token-color-superficie: #fffcf7; /* PROVISIONAL */
   --token-color-fondo-banda: #e8f0eb; /* PROVISIONAL — franja verde suave */
   --token-color-fondo-banda-alt: #efe9e0; /* PROVISIONAL — franja cálida */
+  /* Verdes profundos del panel de gestión, medidos de los mockups (docs/Panel de control agrícola de Grovelab-3.png y afines). */
+  /* El panel los usa en menú lateral y botón principal; en el sitio público, bosque es solo el velo y la franja del banner de portada. */
+  /* texto claro sobre bosque ≈ 11:1; sobre bosque-accion ≈ 9:1. */
+  --token-color-bosque: #193e28; /* PROVISIONAL — menú lateral del panel y velo del banner de portada */
+  --token-color-bosque-accion: #1f4d32; /* PROVISIONAL — botón principal y tarjeta destacada del panel */
+  /* Banner de portada (texto sobre foto con velo bosque). Contraste sobre bosque: sobre-foto ≈ 11:1; dorado ≈ 5.7:1. */
+  --token-color-sobre-foto: #faf6ee; /* PROVISIONAL — titular, subtítulo y botón de contorno sobre la foto */
+  --token-color-dorado: #d9ad55; /* PROVISIONAL — etiqueta «Ciencia agrícola», medido de docs/referencia_banner_inicio.jpeg */
 
   /* Tipografía. next/font define --font-archivo-* en <html>. */
   /* Titular: Fraunces (serif orgánica, sentido agrícola). Texto: Inter. */
@@ -58,6 +66,10 @@
 
   --token-anillo-foco: var(--token-color-marca);
 
+  /* Área táctil mínima (regla del proyecto: 44 px). En px y no en rem porque el panel */
+  /* de Payload usa otra fuente raíz (13 px) y un valor en rem se encogería allí. */
+  --token-objetivo-tactil: 44px;
+
   /* Escala tipográfica fluida (H1-H3), rango de viewport 360px-1440px (ver docs/DISENO.md). */
   /* Texto y rótulos se quedan en los tamaños fijos de Tailwind (text-base, text-sm): no necesitan fluidez. */
   --token-font-tamano-h1: clamp(1.875rem, 1.55rem + 1.45vw, 2.85rem);
@@ -65,6 +77,9 @@
   --token-font-tamano-h3: clamp(1.125rem, 1.04rem + 0.37vw, 1.375rem);
   /* Interlineado aparte (no como --text-*--line-height): Tailwind v4.3.3 descarta la clave --text-*
      completa en @theme inline cuando se declara junto a su pareja --text-*--line-height. Se aplica con leading-[...]. */
+  /* Titular del banner de portada: más grande que el H1 de las páginas internas (ver docs/referencia_banner_inicio.jpeg). */
+  --token-font-tamano-hero: clamp(2.25rem, 1.6rem + 2.9vw, 4.25rem);
+  --token-interlineado-hero: 1.05;
   --token-interlineado-h1: 1.1;
   --token-interlineado-h2: 1.2;
   --token-interlineado-h3: 1.3;

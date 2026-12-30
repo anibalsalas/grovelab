@@ -31,9 +31,15 @@ Producto, Presentación, Categoría, Cultivo, Plaga, ZonaComercial (con asesor y
 ## Fases
 1. Base: proyecto, reglas, despliegue de prueba, panel con login. La web pública solo muestra la portada provisional.
 2. Sitio público y catálogo: portada real (reemplaza el texto provisional), Nosotros, Servicios, Blog/Noticias y Contacto; más categorías, cultivos, fichas, tabla de dosis y buscador.
-3. Pedido por WhatsApp con registro en el panel, y la página de Zonas comerciales (el pedido usa la zona y el WhatsApp del asesor).
+3. Pedido por WhatsApp con registro en el panel, y la página de Zonas comerciales (el pedido usa la zona y el WhatsApp del asesor). **Construida** (plan `docs/planes/04-pedido-y-zonas.md`); quedan datos de Grovelab por confirmar (ver «Decisiones de la fase 3»).
 4. SEO, redirecciones y migración de productos.
 5. Experiencia "Del suelo a la cosecha".
+
+## Decisiones de la fase 3 (2026-11-27)
+- **Zona y WhatsApp:** el pedido sale al asesor de la zona elegida solo si su número está marcado «Número autorizado para publicar»; si no, al número general (`WHATSAPP_NUMBER`). Sin ningún destino, la función de pedido no aparece.
+- **Productos regulados (SENASA):** se reciben pedidos de todo producto publicado, porque el pedido es una cotización. Cada producto tiene el interruptor «Admite pedido» para apagarlo donde haga falta.
+- **Rol `ventas`:** ve Pedidos y cambia su estado, ve Zonas; no edita el catálogo ni ve Usuarios. El editor no ve Pedidos.
+- **Sin política de privacidad publicada:** el pedido no pide ni guarda nombre ni teléfono; se guarda sin datos personales.
 
 ## Pendientes con Grovelab
 - Lista final de productos, imágenes, fichas y registros SENASA.

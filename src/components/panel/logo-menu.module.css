@@ -1,0 +1,22 @@
+/* Logotipo del menú lateral del panel (CSS Module: componente propio, un solo enfoque). */
+
+.enlace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--token-espacio-3) var(--token-espacio-4);
+  margin-block-end: var(--token-espacio-4);
+  background: var(--token-color-superficie);
+  border-radius: var(--token-radio-l);
+}
+
+.enlace:focus-visible {
+  outline: var(--token-grosor-surco) solid var(--token-color-superficie);
+  outline-offset: var(--token-grosor-surco);
+}
+
+.logo {
+  display: block;
+  inline-size: auto;
+  block-size: var(--token-espacio-10);
+}

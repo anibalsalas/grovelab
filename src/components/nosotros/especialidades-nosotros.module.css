@@ -1,0 +1,226 @@
+/**
+ * Especialización. CSS Module: filas editoriales con hover de fila completa
+ * (el enlace del nombre se extiende a toda la fila con `::after`; las categorías
+ * quedan por encima y siguen siendo clicables).
+ */
+
+.seccion {
+  padding-block: var(--token-espacio-16);
+  background: var(--token-color-fondo-banda-alt);
+}
+
+@media (min-width: 56rem) {
+  .seccion {
+    padding-block: calc(var(--token-espacio-16) * 1.5);
+  }
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--token-espacio-10);
+}
+
+@media (min-width: 56rem) {
+  .rejilla {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--token-espacio-16);
+  }
+
+  .encabezado {
+    position: sticky;
+    top: calc(var(--token-espacio-16) + var(--token-espacio-8));
+    align-self: start;
+  }
+}
+
+.rotulo {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--token-color-acento);
+}
+
+.titulo {
+  margin-top: var(--token-espacio-2);
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h2) * 1.2);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-marca);
+  text-wrap: balance;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2) var(--token-espacio-6);
+  margin-top: var(--token-espacio-6);
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--token-espacio-2);
+  min-height: var(--token-espacio-11);
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: color-mix(in srgb, var(--token-color-marca) 40%, transparent);
+}
+
+.enlace:hover {
+  text-decoration-color: currentColor;
+}
+
+.flecha {
+  width: var(--token-espacio-4);
+  height: var(--token-espacio-4);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+/* ——— Filas ——— */
+
+.lista {
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+}
+
+.fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--token-espacio-4);
+  padding: var(--token-espacio-8) var(--token-espacio-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 28%, transparent);
+  transition: background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (min-width: 40rem) {
+  .fila {
+    grid-template-columns: var(--token-espacio-12) auto minmax(0, 1fr) auto;
+    gap: var(--token-espacio-6);
+    padding-inline: var(--token-espacio-4);
+  }
+}
+
+.fila:hover,
+.fila:has(:focus-visible) {
+  background: color-mix(in srgb, var(--token-color-superficie) 70%, transparent);
+}
+
+.numero {
+  padding-top: var(--token-espacio-2);
+  font-family: var(--token-font-titular);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--token-color-acento);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: var(--token-espacio-12);
+  height: var(--token-espacio-12);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 35%, transparent);
+  color: var(--token-color-marca);
+  transition:
+    background-color var(--token-movimiento-base) var(--token-curva-salida),
+    color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.fila:hover .icono {
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.iconoSvg {
+  width: var(--token-espacio-6);
+  height: var(--token-espacio-6);
+}
+
+.cuerpo {
+  min-width: 0;
+}
+
+.nombre {
+  font-family: var(--token-font-titular);
+  font-size: calc(var(--token-font-tamano-h2) * 1.1);
+  font-weight: 600;
+  line-height: var(--token-interlineado-h2);
+  letter-spacing: -0.01em;
+  color: var(--token-color-marca);
+}
+
+.nombreEnlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.nombreEnlace:focus-visible {
+  outline: none;
+}
+
+.nombreEnlace:focus-visible::after {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: -2px;
+  border-radius: var(--token-radio-m);
+}
+
+.categorias {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2);
+  margin-top: var(--token-espacio-4);
+}
+
+.categoria {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--token-espacio-11);
+  padding-inline: var(--token-espacio-4);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 30%, transparent);
+  background: var(--token-color-superficie);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--token-color-texto);
+  transition:
+    border-color var(--token-movimiento-base) var(--token-curva-salida),
+    color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.categoria:hover {
+  border-color: var(--token-color-marca);
+  color: var(--token-color-marca);
+}
+
+.flechaFila {
+  display: none;
+  width: var(--token-espacio-6);
+  height: var(--token-espacio-6);
+  margin-top: var(--token-espacio-2);
+  color: var(--token-color-marca);
+  transition: transform var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+@media (min-width: 40rem) {
+  .flechaFila {
+    display: block;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fila:hover .flechaFila,
+  .enlace:hover .flecha {
+    transform: translateX(var(--token-espacio-1));
+  }
+}

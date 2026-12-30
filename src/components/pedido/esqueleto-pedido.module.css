@@ -1,0 +1,94 @@
+/* Esqueleto de /pedido. Todo con var(--token-*). Movimiento: solo opacidad, lenta y suave;
+   con prefers-reduced-motion los bloques quedan quietos. */
+
+.raiz {
+  display: grid;
+  gap: var(--token-espacio-8);
+}
+
+.filas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--token-color-marca) 15%, transparent);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--token-espacio-4);
+  min-height: var(--token-espacio-16);
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-marca) 15%, transparent);
+  padding: var(--token-espacio-4) 0;
+}
+
+.textos {
+  display: grid;
+  flex: 1;
+  gap: var(--token-espacio-2);
+}
+
+.tarjeta {
+  display: grid;
+  gap: var(--token-espacio-4);
+  max-width: 36rem;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 20%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  padding: var(--token-espacio-5);
+}
+
+.bloque {
+  display: block;
+  border-radius: var(--token-radio-s);
+  background: color-mix(in srgb, var(--token-color-marca) 12%, transparent);
+  animation: respirar 1.6s ease-in-out infinite alternate;
+}
+
+.titulo {
+  width: min(14rem, 60%);
+  height: var(--token-espacio-5);
+}
+
+.subtitulo {
+  width: min(8rem, 40%);
+  height: var(--token-espacio-4);
+}
+
+.cantidad {
+  width: 8rem;
+  height: var(--token-espacio-11);
+  border-radius: var(--token-radio-m);
+}
+
+.tituloTarjeta {
+  width: 10rem;
+  height: var(--token-espacio-6);
+}
+
+.campo {
+  height: var(--token-espacio-11);
+  border-radius: var(--token-radio-m);
+}
+
+.boton {
+  width: 12rem;
+  height: var(--token-espacio-11);
+  border-radius: var(--token-radio-m);
+}
+
+@keyframes respirar {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloque {
+    animation: none;
+  }
+}

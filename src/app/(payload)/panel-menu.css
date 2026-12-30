@@ -1,0 +1,232 @@
+/**
+ * Menú lateral del panel de Payload (plan 07, F4): fondo verde bosque, logotipo
+ * blanco, grupos con separador, ítem activo en verde de marca e íconos por
+ * colección. Dirección visual: mockups en docs/ (Panel de control agrícola de
+ * Grovelab-3.png y afines).
+ *
+ * Se mantiene el menú NATIVO de Payload (grupos, permisos, teclado, celular):
+ * aquí solo se reviste su DOM. Los íconos son máscaras CSS con el `id` que
+ * Payload pone a cada enlace (`#nav-<colección>`), así un ícono nuevo es una
+ * línea y el color lo hereda del texto (`currentColor`).
+ *
+ * Sin capa, para ganar a `@layer payload-default` sin `!important`.
+ */
+
+aside.nav {
+  background: var(--token-color-bosque);
+  color: var(--token-color-superficie);
+  border: 0;
+}
+
+/* Texto base del menú: crema sobre bosque (≈ 11:1). */
+aside.nav .nav__link,
+aside.nav .nav__link-label {
+  color: color-mix(in srgb, var(--token-color-superficie) 90%, var(--token-color-bosque));
+}
+
+/* ——— Grupos ——— */
+
+aside.nav .nav-group {
+  margin-block-end: 0;
+  padding-block: var(--token-espacio-3);
+  border-block-start: 1px solid color-mix(in srgb, var(--token-color-superficie) 16%, transparent);
+}
+
+aside.nav .nav__wrap > .nav-group:first-of-type {
+  border-block-start: 0;
+}
+
+aside.nav .nav-group__toggle {
+  color: var(--token-color-superficie);
+  margin-block-end: var(--token-espacio-2);
+}
+
+aside.nav .nav-group__toggle:hover,
+aside.nav .nav-group__toggle:focus-visible {
+  color: var(--token-color-superficie);
+}
+
+aside.nav .nav-group__label {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+aside.nav .nav-group__indicator svg .stroke,
+aside.nav .nav-group__toggle:hover .stroke,
+aside.nav .nav-group__toggle:focus-visible .stroke {
+  stroke: color-mix(in srgb, var(--token-color-superficie) 70%, var(--token-color-bosque));
+}
+
+/* El grupo «General» (Inicio) no se pliega: su etiqueta es solo un título. */
+aside.nav #nav-group-General .nav-group__label {
+  margin-block-end: var(--token-espacio-2);
+  color: var(--token-color-superficie);
+}
+
+/* ——— Enlaces ——— */
+
+aside.nav .nav__link {
+  gap: var(--token-espacio-3);
+  min-block-size: var(--token-objetivo-tactil);
+  padding-block: var(--token-espacio-1);
+  padding-inline: var(--token-espacio-3);
+  margin-block-end: var(--token-espacio-1);
+  border-radius: var(--token-radio-m);
+  inline-size: 100%;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+aside.nav a.nav__link:hover,
+aside.nav a.nav__link:focus-visible {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--token-color-superficie) 12%, var(--token-color-bosque));
+}
+
+aside.nav a.nav__link:focus-visible {
+  outline: var(--token-grosor-surco) solid var(--token-color-superficie);
+  outline-offset: calc(var(--token-grosor-surco) * -1);
+}
+
+/* La página actual es un <div> con indicador (no un enlace): fondo de marca, texto claro. */
+aside.nav .nav__link:has(.nav__link-indicator),
+aside.nav .nav__link.active {
+  background: var(--token-color-marca);
+  font-weight: 600;
+}
+
+aside.nav .nav__link:has(.nav__link-indicator) .nav__link-label,
+aside.nav .nav__link.active .nav__link-label {
+  color: var(--token-color-superficie);
+}
+
+/* La barrita de Payload sobra: el fondo ya marca la página. */
+aside.nav .nav__link-indicator {
+  display: none;
+}
+
+/* ——— Cierre de sesión ——— */
+
+/* Payload deja un relleno inferior en el menú: se quita para que la barra quede pegada al borde y no deje ver ítems debajo. */
+aside.nav .nav__scroll {
+  padding-block-end: 0;
+}
+
+/* Siempre visible al pie del menú (pegado abajo aunque el menú se desplace), con texto y no solo ícono. */
+aside.nav .nav__controls {
+  position: sticky;
+  bottom: 0;
+  margin-block-start: auto;
+  padding-block: var(--token-espacio-3);
+  background: var(--token-color-bosque);
+  border-block-start: 1px solid color-mix(in srgb, var(--token-color-superficie) 16%, transparent);
+}
+
+aside.nav .nav__controls > :first-child {
+  margin-block-start: 0;
+}
+
+aside.nav .nav__controls a {
+  color: var(--token-color-superficie);
+}
+
+aside.nav .nav__log-out {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+  inline-size: 100%;
+  min-block-size: var(--token-objetivo-tactil);
+  padding-inline: var(--token-espacio-3);
+  border-radius: var(--token-radio-m);
+  text-decoration: none;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+/* El texto visible coincide con el nombre accesible del enlace (aria-label «Cerrar sesión»). */
+aside.nav .nav__log-out::after {
+  content: "Cerrar sesión";
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+aside.nav .nav__log-out:hover,
+aside.nav .nav__log-out:focus-visible {
+  background: color-mix(in srgb, var(--token-color-superficie) 12%, var(--token-color-bosque));
+}
+
+aside.nav .nav__log-out:focus-visible {
+  outline: var(--token-grosor-surco) solid var(--token-color-superficie);
+  outline-offset: calc(var(--token-grosor-surco) * -1);
+}
+
+aside.nav .nav__log-out svg,
+aside.nav .nav__log-out svg * {
+  stroke: currentColor;
+}
+
+/* ——— Íconos (máscara CSS; trazo de 1,8 sobre rejilla de 24) ——— */
+
+aside.nav .nav__link::before {
+  content: "";
+  flex: none;
+  inline-size: var(--token-espacio-6);
+  block-size: var(--token-espacio-6);
+  background: currentColor;
+  mask: var(--icono, none) center / contain no-repeat;
+}
+
+#nav-inicio {
+  --icono: var(--icono-inicio);
+}
+
+#nav-productos {
+  --icono: var(--icono-productos);
+}
+
+#nav-categorias {
+  --icono: var(--icono-categorias);
+}
+
+#nav-cultivos {
+  --icono: var(--icono-cultivos);
+}
+
+#nav-plagas {
+  --icono: var(--icono-plagas);
+}
+
+#nav-medios {
+  --icono: var(--icono-medios);
+}
+
+#nav-noticias {
+  --icono: var(--icono-noticias);
+}
+
+#nav-consultas {
+  --icono: var(--icono-consultas);
+}
+
+#nav-zonas-comerciales {
+  --icono: var(--icono-zonas);
+}
+
+#nav-pedidos {
+  --icono: var(--icono-pedidos);
+}
+
+#nav-global-textos-sitio {
+  --icono: var(--icono-textos);
+}
+
+#nav-users {
+  --icono: var(--icono-usuarios);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  aside.nav .nav__link,
+  aside.nav .nav__log-out {
+    transition: none;
+  }
+}

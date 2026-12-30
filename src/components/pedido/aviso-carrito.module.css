@@ -1,0 +1,127 @@
+/**
+ * Aviso discreto al agregar al carrito. Entra con `opacity` + `translate` (300 ms) abajo y al
+ * centro en celular, abajo a la derecha desde 40 rem. No tapa los controles de la tarjeta.
+ */
+
+.zona {
+  position: fixed;
+  inset: auto var(--token-espacio-4) var(--token-espacio-4);
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 40rem) {
+  .zona {
+    inset-inline: auto var(--token-espacio-6);
+    bottom: var(--token-espacio-6);
+    justify-content: flex-end;
+  }
+}
+
+.aviso {
+  display: flex;
+  width: min(100%, 26rem);
+  align-items: center;
+  gap: var(--token-espacio-3);
+  border: 1px solid color-mix(in srgb, var(--token-color-exito) 45%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+  padding: var(--token-espacio-3) var(--token-espacio-3) var(--token-espacio-3)
+    var(--token-espacio-4);
+  box-shadow: var(--token-sombra-m);
+  pointer-events: auto;
+  animation: aviso-entra var(--token-movimiento-base) var(--token-curva-salida) both;
+}
+
+@keyframes aviso-entra {
+  from {
+    opacity: 0;
+    translate: 0 var(--token-espacio-3);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.visto {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: var(--token-color-exito);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.texto {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--token-color-texto);
+}
+
+.accion {
+  flex: none;
+  min-height: var(--token-espacio-11);
+  border: 0;
+  border-radius: var(--token-radio-s);
+  background: none;
+  padding: 0 var(--token-espacio-2);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--token-color-marca);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.cerrar {
+  display: inline-grid;
+  width: var(--token-espacio-11);
+  height: var(--token-espacio-11);
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: var(--token-radio-m);
+  background: none;
+  color: color-mix(in srgb, var(--token-color-texto) 75%, transparent);
+  cursor: pointer;
+  transition: background-color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.cerrar:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 8%, transparent);
+}
+
+.cerrar svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.accion:focus-visible,
+.cerrar:focus-visible {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso {
+    animation: none;
+  }
+
+  .cerrar {
+    transition: none;
+  }
+}

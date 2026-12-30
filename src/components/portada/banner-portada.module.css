@@ -1,0 +1,329 @@
+/**
+ * Banner de portada (docs/planes/09-banner-portada.md, referencia docs/referencia_banner_inicio.jpeg).
+ * Celular: foto arriba y texto sobre bosque sólido. Escritorio: foto a todo el ancho con velo
+ * bosque desde la izquierda, que cubre siempre la columna de texto (contraste AA).
+ */
+
+.banner {
+  /* Reserva de la primera pantalla: cabecera fija + franja de líneas de trabajo. */
+  /* Con ellas el banner y la franja caben juntos sin desplazarse (escritorio). */
+  --alto-cabecera: 4.75rem;
+  --alto-franja: 7.25rem;
+
+  background: var(--token-color-fondo);
+}
+
+.escena {
+  /* El anillo verde de marca no se ve sobre bosque. */
+  --token-anillo-foco: var(--token-color-sobre-foto);
+  /* Ancho de la columna de texto; el velo de escritorio se calcula con él. */
+  --ancho-texto: 40rem;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  background: var(--token-color-bosque);
+  color: var(--token-color-sobre-foto);
+}
+
+/* En celular la foto es un bloque propio sobre el texto. */
+.marcoFoto {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+/* Velo: en celular solo funde el borde inferior de la foto con el bosque del texto. */
+.marcoFoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, var(--token-color-bosque) 100%);
+}
+
+.foto {
+  object-fit: cover;
+  /* La parra con uvas está a la derecha: en pantallas angostas no se recorta. */
+  object-position: 72% 45%;
+}
+
+.contenedor {
+  position: relative;
+  padding-top: var(--token-espacio-2);
+  padding-bottom: var(--token-espacio-12);
+}
+
+.contenido {
+  max-width: var(--ancho-texto);
+}
+
+.etiqueta {
+  font-family: var(--token-font-texto);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--token-color-dorado);
+}
+
+.titular {
+  margin-top: var(--token-espacio-4);
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-hero);
+  font-weight: 700;
+  line-height: var(--token-interlineado-hero);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--token-color-sobre-foto);
+}
+
+.subtitulo {
+  max-width: 30rem;
+  margin-top: var(--token-espacio-5);
+  font-family: var(--token-font-texto);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-wrap: balance;
+  color: var(--token-color-sobre-foto);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-4);
+  margin-top: var(--token-espacio-8);
+}
+
+.cta {
+  min-height: var(--token-espacio-13);
+  padding-inline: var(--token-espacio-7);
+  justify-content: center;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  transition:
+    transform var(--token-movimiento-base) var(--token-curva-salida),
+    background-color var(--token-movimiento-base) var(--token-curva-salida);
+}
+
+.cta:hover {
+  transform: translateY(calc(-1 * var(--token-espacio-1) / 2));
+}
+
+.cta:active {
+  transform: none;
+}
+
+@media (min-width: 52rem) {
+  .escena {
+    min-height: clamp(
+      22rem,
+      calc(100svh - var(--alto-cabecera) - var(--alto-franja)),
+      42rem
+    );
+    align-items: center;
+  }
+
+  .marcoFoto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    aspect-ratio: auto;
+  }
+
+  .foto {
+    object-position: center 45%;
+  }
+
+  /*
+   * Borde derecho de la columna de texto: margen del contenedor centrado (max-w-6xl = 72rem),
+   * su relleno lateral y el ancho de la columna de texto. El velo es casi opaco hasta ahí.
+   */
+  .marcoFoto::after {
+    --fin-texto: calc(max(0px, (100% - 72rem) / 2) + var(--token-espacio-10) + var(--ancho-texto));
+
+    background: linear-gradient(
+      90deg,
+      var(--token-color-bosque) 0%,
+      color-mix(in srgb, var(--token-color-bosque) 94%, transparent) calc(var(--fin-texto) - 14rem),
+      color-mix(in srgb, var(--token-color-bosque) 65%, transparent) calc(var(--fin-texto) - 4rem),
+      transparent calc(var(--fin-texto) + 14rem)
+    );
+  }
+
+  .contenedor {
+    padding-block: var(--token-espacio-16);
+  }
+
+  .etiqueta {
+    font-size: 0.9375rem;
+  }
+
+  .subtitulo {
+    font-size: 1.25rem;
+  }
+}
+
+/* ——— Franja de líneas de trabajo ——— */
+
+.franja {
+  border-bottom: 1px solid color-mix(in srgb, var(--token-color-bosque) 10%, transparent);
+}
+
+/* Celular angosto: lista vertical («Bioestimulación» no cabe en un tercio de 360 px). */
+.ejes {
+  display: grid;
+  padding-block: var(--token-espacio-3);
+}
+
+.eje {
+  display: flex;
+  align-items: center;
+  gap: var(--token-espacio-3);
+  padding-block: var(--token-espacio-3);
+  font-family: var(--token-font-titular);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--token-color-bosque);
+}
+
+.eje + .eje {
+  border-top: 1px solid color-mix(in srgb, var(--token-color-dorado) 50%, transparent);
+}
+
+.ejeIcono {
+  flex: none;
+  width: var(--token-espacio-8);
+  height: var(--token-espacio-8);
+  fill: none;
+  stroke: var(--token-color-marca);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 30rem) {
+  .ejes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-block: var(--token-espacio-6);
+  }
+
+  .eje {
+    flex-direction: column;
+    gap: var(--token-espacio-2);
+    padding-block: 0;
+    padding-inline: var(--token-espacio-2);
+    text-align: center;
+    font-size: 0.9375rem;
+  }
+
+  .eje + .eje {
+    border-top: 0;
+    border-left: 1px solid color-mix(in srgb, var(--token-color-dorado) 70%, transparent);
+  }
+}
+
+@media (min-width: 48rem) {
+  .ejes {
+    padding-block: var(--token-espacio-8);
+  }
+
+  .eje {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--token-espacio-4);
+    text-align: left;
+    font-size: var(--token-font-tamano-h3);
+  }
+
+  .ejeIcono {
+    width: var(--token-espacio-12);
+    height: var(--token-espacio-12);
+  }
+}
+
+/* ——— Pantallas bajas (portátiles a 100 %): todo el banner y la franja en la primera vista ——— */
+
+@media (min-width: 52rem) and (max-height: 50rem) {
+  .banner {
+    --alto-franja: 5.25rem;
+  }
+
+  .contenedor {
+    padding-block: var(--token-espacio-8);
+  }
+
+  .titular {
+    margin-top: var(--token-espacio-3);
+    font-size: clamp(2rem, 8svh, var(--token-font-tamano-hero));
+  }
+
+  .subtitulo {
+    margin-top: var(--token-espacio-3);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .acciones {
+    margin-top: var(--token-espacio-6);
+  }
+
+  .cta {
+    min-height: var(--token-espacio-12);
+  }
+
+  .ejes {
+    padding-block: var(--token-espacio-5);
+  }
+
+  .ejeIcono {
+    width: var(--token-espacio-10);
+    height: var(--token-espacio-10);
+  }
+}
+
+/* ——— Entrada escalonada del texto ——— */
+
+@media (prefers-reduced-motion: no-preference) {
+  .entra {
+    animation: banner-entra calc(var(--token-movimiento-base) * 2) var(--token-curva-salida) both;
+    animation-delay: calc(var(--orden, 0) * 2 * var(--token-movimiento-escalon));
+  }
+}
+
+.orden1 {
+  --orden: 1;
+}
+
+.orden2 {
+  --orden: 2;
+}
+
+.orden3 {
+  --orden: 3;
+}
+
+.orden4 {
+  --orden: 4;
+}
+
+@keyframes banner-entra {
+  from {
+    opacity: 0;
+    transform: translateY(var(--token-espacio-4));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra {
+    animation: none !important;
+  }
+
+  .cta {
+    transition: none;
+  }
+
+  .cta:hover {
+    transform: none;
+  }
+}

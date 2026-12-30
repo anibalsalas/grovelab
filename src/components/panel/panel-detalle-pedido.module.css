@@ -1,0 +1,230 @@
+/*
+ * Panel «Detalle de solicitud» del listado de Pedidos (plan 07, F7). Dirección visual:
+ * docs/Panel de pedidos agrícolas-4.png. CSS Module; solo tokens `--token-*`.
+ * La colocación en dos columnas (y como ventana en pantallas angostas) está en panel-edicion.css.
+ */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-3);
+  padding: var(--token-espacio-5);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+  border-radius: var(--token-radio-l);
+  background: var(--token-color-superficie);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--token-espacio-3);
+}
+
+.rotulo {
+  margin: 0;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.cerrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--token-objetivo-tactil);
+  block-size: var(--token-objetivo-tactil);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 25%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  color: var(--token-color-texto);
+  cursor: pointer;
+}
+
+.cerrar:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+.cerrar svg {
+  inline-size: var(--token-espacio-5);
+  block-size: var(--token-espacio-5);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.numero {
+  margin: 0;
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h2);
+  line-height: var(--token-interlineado-h2);
+  color: var(--token-color-bosque-accion);
+}
+
+.numero:focus-visible {
+  outline: var(--token-grosor-surco) solid var(--token-anillo-foco);
+  outline-offset: var(--token-grosor-surco);
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--token-espacio-3);
+  margin: 0;
+  padding-block: var(--token-espacio-3);
+  border-block: 1px solid color-mix(in srgb, var(--token-color-texto) 12%, transparent);
+}
+
+.datos dt,
+.lista dt {
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.datos dd {
+  margin: var(--token-espacio-1) 0 0;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--token-espacio-2);
+}
+
+.subtitulo {
+  margin: 0;
+  font-family: var(--token-font-titular);
+  font-size: var(--token-font-tamano-h3);
+  line-height: var(--token-interlineado-h3);
+  color: var(--token-color-bosque-accion);
+}
+
+.cliente {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.sinDatos {
+  margin: 0;
+  font-style: italic;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--token-espacio-2) var(--token-espacio-3);
+  margin: 0;
+}
+
+.lista dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tabla {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.tabla th {
+  padding: var(--token-espacio-2) var(--token-espacio-3);
+  text-align: start;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+.tabla td {
+  padding: var(--token-espacio-2) var(--token-espacio-3);
+  border-block-end: 1px solid color-mix(in srgb, var(--token-color-texto) 10%, transparent);
+}
+
+.tabla .derecha {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.presentacion {
+  display: block;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.etiqueta {
+  margin-block-start: var(--token-espacio-1);
+  font-weight: 600;
+}
+
+.campo {
+  inline-size: 100%;
+  min-block-size: var(--token-objetivo-tactil);
+  padding: var(--token-espacio-2) var(--token-espacio-3);
+  border: 1px solid color-mix(in srgb, var(--token-color-texto) 50%, var(--token-color-superficie));
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-superficie);
+  color: var(--token-color-texto);
+  font: inherit;
+}
+
+.ayuda {
+  margin: 0;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, var(--token-color-superficie));
+}
+
+.principal,
+.secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--token-objetivo-tactil);
+  padding-inline: var(--token-espacio-5);
+  border-radius: var(--token-radio-m);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.principal {
+  border: 0;
+  background: var(--token-color-bosque-accion);
+  color: var(--token-color-superficie);
+}
+
+.principal:hover:not(:disabled) {
+  background: var(--token-color-bosque);
+}
+
+.principal:disabled {
+  background: color-mix(in srgb, var(--token-color-texto) 14%, var(--token-color-superficie));
+  color: color-mix(in srgb, var(--token-color-texto) 75%, var(--token-color-superficie));
+  cursor: not-allowed;
+}
+
+.secundario {
+  border: 1px solid color-mix(in srgb, var(--token-color-bosque-accion) 60%, transparent);
+  background: var(--token-color-superficie);
+  color: var(--token-color-bosque-accion);
+}
+
+.secundario:hover {
+  background: color-mix(in srgb, var(--token-color-marca) 12%, var(--token-color-superficie));
+}
+
+.cargando,
+.exito,
+.error {
+  margin: 0;
+}
+
+.exito {
+  color: color-mix(in srgb, var(--token-color-exito) 85%, var(--token-color-texto));
+  font-weight: 600;
+}
+
+.error {
+  color: var(--token-color-error);
+  font-weight: 600;
+}

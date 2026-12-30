@@ -1,0 +1,80 @@
+/* Chips de presentación (tarjetas de producto). Solo transiciones de color y borde. */
+
+.grupo {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.leyenda {
+  padding: 0;
+  margin-bottom: var(--token-espacio-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--token-color-texto) 80%, transparent);
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--token-espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcion {
+  position: relative;
+}
+
+/* El radio cubre al chip: el clic y el foco caen sobre el control real. */
+.opcion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-flex;
+  min-height: var(--token-espacio-11);
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--token-color-marca) 35%, transparent);
+  border-radius: var(--token-radio-m);
+  background: var(--token-color-fondo);
+  padding: 0 var(--token-espacio-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--token-color-texto);
+  transition:
+    background-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    border-color var(--token-movimiento-rapido) var(--token-curva-salida),
+    color var(--token-movimiento-rapido) var(--token-curva-salida);
+}
+
+.opcion input:hover + .chip {
+  border-color: var(--token-color-marca);
+}
+
+.opcion input:checked + .chip {
+  border-color: var(--token-color-marca);
+  background: var(--token-color-marca);
+  color: var(--token-color-fondo);
+}
+
+.opcion input:focus-visible + .chip {
+  outline: 2px solid var(--token-anillo-foco);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+}
